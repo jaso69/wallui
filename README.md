@@ -1,6 +1,6 @@
 # WallUI · web del producto
 
-Web estática (HTML, CSS y un poco de JavaScript, sin compilación) servida con GitHub Pages.
+Web estática (HTML, CSS y un poco de JavaScript, sin compilación) publicada en Vercel: https://wallui.vercel.app/ (y https://wallui.es/ cuando propaguen los DNS). Cada push a `main` la vuelve a publicar.
 
 | Fichero | Qué es |
 |---|---|
