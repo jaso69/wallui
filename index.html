@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WallUI · Control de videowall con un solo PC</title>
+  <meta name="description" content="WallUI mueve un videowall completo desde un solo PC: cámaras, capturadoras, vídeos, documentos, páginas web, aplicaciones y escritorios remotos. Linux y Windows, sin atarse a ningún fabricante. Licencia perpetua por equipo.">
+  <meta property="og:title" content="WallUI · Control de videowall con un solo PC">
+  <meta property="og:description" content="Un PC, varias GPU y capturadoras, todo el muro. Linux y Windows, licencia perpetua sin límites de monitores ni cámaras.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#inicio"><img src="assets/logo.svg" alt="" width="30" height="30"> WallUI</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#fuentes">Fuentes</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#licencia">Licencia</a>
+      <a href="#descargas">Descargas</a>
+      <a class="btn btn--small" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <p class="eyebrow">Software de control de videowall</p>
+        <h1>Un solo PC.<br>Todo el muro.</h1>
+        <p class="lead">WallUI mueve todos los monitores de un videowall desde un único equipo con
+          varias tarjetas gráficas y capturadoras. Arrastra cámaras, vídeos, documentos, páginas web
+          y escritorios remotos a cualquier pantalla, desde el propio muro o desde otro puesto.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#descargas">Probar la demostración</a>
+          <a class="btn btn--ghost" href="#contacto">Pedir presupuesto</a>
+        </div>
+        <ul class="chips" aria-label="Plataformas">
+          <li>Linux (Wayland)</li><li>Windows</li><li>Intel · NVIDIA · AMD</li>
+        </ul>
+      </div>
+
+      <figure class="hero__art" aria-label="Ilustración de un muro de 3×2 monitores con la interfaz del operador">
+        <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-cam" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1d3a4d"/><stop offset="1" stop-color="#0f1d29"/>
+            </linearGradient>
+            <linearGradient id="g-map" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#173b36"/><stop offset="1" stop-color="#0e211f"/>
+            </linearGradient>
+          </defs>
+          <!-- muro -->
+          <rect x="10" y="10" width="540" height="300" rx="10" fill="#05080d" stroke="#1e2a3a"/>
+          <g class="wall">
+            <!-- fila 1 -->
+            <rect x="20" y="20" width="170" height="135" fill="url(#g-cam)"/>
+            <rect x="195" y="20" width="170" height="135" fill="url(#g-cam)"/>
+            <rect x="370" y="20" width="170" height="135" fill="#121a26"/>
+            <!-- fila 2: una fuente sobre dos monitores -->
+            <rect x="20" y="160" width="345" height="140" fill="url(#g-map)"/>
+            <rect x="370" y="160" width="170" height="140" fill="#121a26"/>
+          </g>
+          <!-- cámaras: cuadrícula 2x2 en el primer monitor -->
+          <g stroke="#05080d" stroke-width="3">
+            <line x1="105" y1="20" x2="105" y2="155"/><line x1="20" y1="87" x2="190" y2="87"/>
+          </g>
+          <g fill="#2fd3b5" opacity=".9">
+            <circle cx="30" cy="30" r="3" class="rec"/><circle cx="115" cy="30" r="3" class="rec"/>
+            <circle cx="30" cy="97" r="3" class="rec"/><circle cx="115" cy="97" r="3" class="rec"/>
+            <circle cx="205" cy="30" r="3" class="rec"/>
+          </g>
+          <g fill="#3c5b73">
+            <path d="M40 80 l20-22 l15 14 l12-9 l15 17z"/>
+            <path d="M125 80 l15-16 l20 16z"/>
+            <path d="M35 148 l25-28 l18 18 l20-12 l10 22z"/>
+            <path d="M120 148 l30-24 l30 24z"/>
+            <path d="M215 148 l45-60 l30 35 l25-20 l40 45z"/>
+          </g>
+          <!-- documento -->
+          <rect x="400" y="35" width="110" height="105" rx="3" fill="#e9eef4"/>
+          <g fill="#9aa8b8"><rect x="412" y="48" width="70" height="7"/><rect x="412" y="63" width="86" height="4"/><rect x="412" y="72" width="80" height="4"/><rect x="412" y="81" width="86" height="4"/></g>
+          <rect x="412" y="95" width="86" height="34" fill="#2fd3b5" opacity=".35"/>
+          <!-- mapa / web -->
+          <g stroke="#2fd3b5" stroke-width="2" fill="none" opacity=".55">
+            <path d="M40 260 C 110 200, 160 290, 230 230 S 330 200, 350 250"/>
+            <path d="M60 180 L 120 290 M 200 175 L 260 295 M 300 172 L 280 298"/>
+          </g>
+          <circle cx="230" cy="230" r="7" fill="#ffb547"/>
+          <circle cx="230" cy="230" r="16" fill="none" stroke="#ffb547" class="ping"/>
+          <!-- escritorio remoto -->
+          <rect x="380" y="172" width="150" height="16" fill="#1e2a3a"/>
+          <g fill="#2a3a4f"><rect x="385" y="198" width="60" height="40" rx="2"/><rect x="452" y="198" width="72" height="40" rx="2"/><rect x="385" y="245" width="139" height="45" rx="2"/></g>
+          <!-- marcos -->
+          <g stroke="#05080d" stroke-width="5">
+            <line x1="192.5" y1="20" x2="192.5" y2="300" class="bezel"/>
+            <line x1="367.5" y1="20" x2="367.5" y2="300"/>
+            <line x1="20" y1="157.5" x2="540" y2="157.5"/>
+          </g>
+          <!-- pie -->
+          <rect x="255" y="310" width="50" height="22" fill="#141c28"/>
+          <!-- operador -->
+          <g class="op">
+            <rect x="300" y="268" width="250" height="122" rx="10" fill="#0e1520" stroke="#2fd3b5" stroke-opacity=".6"/>
+            <rect x="300" y="268" width="250" height="20" rx="10" fill="#141f2e"/>
+            <circle cx="314" cy="278" r="3" fill="#ff6b6b"/><circle cx="324" cy="278" r="3" fill="#ffb547"/><circle cx="334" cy="278" r="3" fill="#2fd3b5"/>
+            <g fill="#1e2a3a"><rect x="312" y="298" width="70" height="10" rx="3"/><rect x="312" y="313" width="70" height="10" rx="3"/><rect x="312" y="328" width="70" height="10" rx="3"/><rect x="312" y="343" width="70" height="10" rx="3"/><rect x="312" y="358" width="70" height="10" rx="3"/></g>
+            <rect x="312" y="313" width="70" height="10" rx="3" fill="#2fd3b5" opacity=".7"/>
+            <g fill="#1a2433" stroke="#2b3b52"><rect x="395" y="298" width="44" height="34"/><rect x="441" y="298" width="44" height="34"/><rect x="487" y="298" width="44" height="34"/><rect x="395" y="334" width="90" height="34"/><rect x="487" y="334" width="44" height="34"/></g>
+            <rect x="395" y="334" width="90" height="34" fill="#2fd3b5" opacity=".25"/>
+            <path class="cursor" d="M0 0 l0 16 l4-4 l3 7 l3-1 l-3-7 l6 0z" fill="#fff" transform="translate(452 345)"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band__in">
+      <div><strong>Sin límites</strong><span>de monitores ni de cámaras</span></div>
+      <div><strong>Sin fabricante</strong><span>la GPU y la capturadora que tengas</span></div>
+      <div><strong>Licencia perpetua</strong><span>una por equipo, sin cuotas</span></div>
+      <div><strong>Linux y Windows</strong><span>con instaladores para los dos</span></div>
+    </div>
+  </section>
+
+  <section id="funciones" class="section">
+    <div class="wrap">
+      <h2>Lo que hace WallUI</h2>
+      <p class="section__lead">Pensado para salas de control, centros de seguridad, recepciones y cualquier
+        sitio donde un muro de pantallas tenga que mostrar muchas cosas a la vez sin complicarse.</p>
+      <div class="grid3">
+        <article class="card">
+          <h3>Un PC mueve todo el muro</h3>
+          <p>Varias GPU y capturadoras en el mismo equipo. WallUI detecta las salidas y los
+            decodificadores de cada tarjeta y reparte el trabajo entre ellos.</p>
+        </article>
+        <article class="card">
+          <h3>Arrastrar y soltar</h3>
+          <p>El operador ve una miniatura del muro, en vivo si quiere, y arrastra las fuentes a la
+            pantalla o a la celda que toque. Una fuente puede ocupar varias celdas o varios monitores.</p>
+        </article>
+        <article class="card">
+          <h3>Rejillas y layouts</h3>
+          <p>Cuadrículas por monitor o para todo el muro, con zonas unidas. Guarda cada disposición
+            como un layout y cambia entre ellos con un clic.</p>
+        </article>
+        <article class="card">
+          <h3>Compensación de marcos</h3>
+          <p>Ajusta lo que tapan los marcos entre pantallas para que una imagen que cruza varios
+            monitores se vea continua.</p>
+        </article>
+        <article class="card">
+          <h3>Vídeo en la GPU</h3>
+          <p>H.264 y H.265 se decodifican en la tarjeta gráfica (VA-API en Linux, Direct3D 12 en
+            Windows). Elige solo el stream principal o el secundario de cada cámara según el tamaño.</p>
+        </article>
+        <article class="card">
+          <h3>Operadores remotos</h3>
+          <p>Maneja el muro desde otro puesto de la red con la misma interfaz. Conexión cifrada (TLS)
+            y usuarios con contraseña gestionados desde el propio programa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fuentes" class="section section--alt">
+    <div class="wrap split">
+      <div>
+        <h2>Cualquier cosa, en cualquier pantalla</h2>
+        <p class="section__lead">Todo lo que se puede mostrar está en un catálogo. Se da de alta una vez y
+          queda a mano para el operador.</p>
+      </div>
+      <ul class="sources">
+        <li><span class="ico">◉</span><div><b>Cámaras IP (RTSP)</b><p>Alta a mano o importando una lista CSV/JSON, agrupadas por zonas.</p></div></li>
+        <li><span class="ico">▣</span><div><b>Capturadoras y webcams</b><p>Entradas HDMI/SDI de cualquier marca que reconozca el sistema.</p></div></li>
+        <li><span class="ico">▶</span><div><b>Vídeos locales</b><p>Ficheros del equipo del muro, con su explorador.</p></div></li>
+        <li><span class="ico">▤</span><div><b>Documentos e imágenes</b><p>PDF y fotos, para planos, procedimientos o cartelería.</p></div></li>
+        <li><span class="ico">◍</span><div><b>Páginas web</b><p>Paneles, mapas y cuadros de mando en un navegador colocado sobre el muro.</p></div></li>
+        <li><span class="ico">▦</span><div><b>Aplicaciones</b><p>Programas del propio equipo, abiertos directamente en una pantalla.</p></div></li>
+        <li><span class="ico">⇄</span><div><b>Escritorios remotos</b><p>Otros equipos por RDP o VNC, también en modo «solo ver».</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="como" class="section">
+    <div class="wrap">
+      <h2>Cómo funciona</h2>
+      <p class="section__lead">Dos programas separados: el muro, que pinta las pantallas, y el operador,
+        que lo maneja. Se instalan por separado para que siempre sepas qué versión hay en cada puesto.</p>
+      <ol class="steps">
+        <li>
+          <span class="steps__n">1</span>
+          <h3>El muro</h3>
+          <p>Se instala en el PC conectado a los monitores. Abre una ventana a pantalla completa en
+            cada monitor del muro; el resto quedan libres para el escritorio. Puede arrancar solo al
+            iniciar sesión.</p>
+        </li>
+        <li>
+          <span class="steps__n">2</span>
+          <h3>El operador</h3>
+          <p>La interfaz flota sobre el propio muro o se abre en cualquier otro equipo de la red,
+            Linux o Windows. Avisa si su versión no coincide con la del muro.</p>
+        </li>
+        <li>
+          <span class="steps__n">3</span>
+          <h3>Integración</h3>
+          <p>Un protocolo abierto y sencillo (JSON por TCP) deja que un sistema externo, como uno de
+            alarmas, coloque cámaras y mueva fuentes en el muro sin que intervenga nadie.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="licencia" class="section section--alt">
+    <div class="wrap">
+      <h2>Licencia clara, sin cuotas</h2>
+      <div class="grid2">
+        <div class="card card--plan">
+          <h3>Demostración</h3>
+          <p class="price">Gratis</p>
+          <ul class="ticks">
+            <li>El programa completo, sin funciones recortadas</li>
+            <li>Sin caducidad</li>
+            <li>Marca de agua «DEMO» en el centro de cada monitor</li>
+          </ul>
+          <a class="btn btn--ghost" href="#descargas">Descargar</a>
+        </div>
+        <div class="card card--plan card--hl">
+          <h3>Licencia por equipo</h3>
+          <p class="price">Perpetua</p>
+          <ul class="ticks">
+            <li>Una licencia por PC del muro, para siempre</li>
+            <li>Sin límite de monitores ni de cámaras</li>
+            <li>Actualizaciones incluidas hasta la fecha que indique la licencia</li>
+            <li>Se activa sin reinstalar: se pega el código o se abre el fichero</li>
+          </ul>
+          <a class="btn" href="#contacto">Pedir presupuesto</a>
+        </div>
+      </div>
+      <p class="note">Para pedir la licencia, abre «Licencia…» en la interfaz del operador y envíanos el
+        código de solicitud del equipo. Te devolvemos el fichero de licencia.</p>
+    </div>
+  </section>
+
+  <section id="descargas" class="section">
+    <div class="wrap">
+      <h2>Descargas</h2>
+      <p class="section__lead">Versión <span data-release-version>más reciente</span>. Sin licencia funciona en modo demostración.</p>
+      <div class="dl">
+        <div class="dl__col">
+          <h3>Windows</h3>
+          <a class="dl__item" data-asset="^videowall-[0-9][^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Muro</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.exe</em></a>
+          <a class="dl__item" data-asset="^videowall-operador-[^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Solo operador</b><span>Para manejar un muro desde otro puesto.</span><em>.exe</em></a>
+        </div>
+        <div class="dl__col">
+          <h3>Ubuntu / Kubuntu</h3>
+          <a class="dl__item" data-asset="^videowall_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Muro</b><span>Necesita también el paquete del operador.</span><em>.deb</em></a>
+          <a class="dl__item" data-asset="^videowall-operador_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Operador</b><span>Solo, o junto al muro.</span><em>.deb</em></a>
+        </div>
+        <div class="dl__col">
+          <h3>Fedora</h3>
+          <a class="dl__item" data-asset="^videowall-[0-9][^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Muro</b><span>Necesita también el paquete del operador.</span><em>.rpm</em></a>
+          <a class="dl__item" data-asset="^videowall-operador-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Operador</b><span>Solo, o junto al muro.</span><em>.rpm</em></a>
+        </div>
+      </div>
+      <div class="req">
+        <h3>Requisitos</h3>
+        <ul>
+          <li><b>Linux:</b> sesión Wayland (la normal en Ubuntu, Kubuntu y Fedora). Los paquetes instalan solos GStreamer y ffmpeg.</li>
+          <li><b>Windows:</b> Windows de 64 bits (probado en Windows 11). Todo lo necesario va dentro del instalador.</li>
+          <li><b>GPU:</b> Intel, NVIDIA o AMD; para muchas cámaras, una con decodificación de vídeo por hardware.</li>
+          <li><b>Red:</b> los operadores remotos entran por el puerto 7821 del equipo del muro.</li>
+        </ul>
+        <p class="note">Los instaladores de Windows aún no están firmados: Windows puede avisar de que no conoce
+          al editor. Pulsa «Más información» → «Ejecutar de todas formas».</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section section--cta">
+    <div class="wrap cta">
+      <h2>¿Tienes un muro que montar?</h2>
+      <p>Cuéntanos cuántos monitores, qué fuentes quieres mostrar y desde dónde se va a manejar.
+        Te ayudamos a elegir el equipo y te enviamos presupuesto.</p>
+      <a class="btn btn--big" data-mail href="mailto:CORREO@PENDIENTE?subject=WallUI%20-%20Informaci%C3%B3n">Escríbenos</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
+    <span>© <span data-year>2026</span> WallUI. Software de control de videowall.</span>
+  </div>
+</footer>
+
+</body>
+</html>

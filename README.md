@@ -1,0 +1,31 @@
+# WallUI · web del producto
+
+Web estática (HTML, CSS y un poco de JavaScript, sin compilación) servida con GitHub Pages.
+
+| Fichero | Qué es |
+|---|---|
+| `index.html` | La página entera |
+| `styles.css` | Estilos |
+| `main.js` | Enlaza las descargas con los ficheros de la última versión de GitHub Releases |
+| `assets/logo.svg` | Logotipo e icono de la pestaña |
+
+## Ver en local
+
+```sh
+python3 -m http.server 8000   # y abrir http://localhost:8000
+```
+
+## Publicar una versión
+
+Las descargas salen de la **última versión** de este repositorio en GitHub Releases. Cada
+enlace busca el fichero por su nombre (atributo `data-asset` en `index.html`), así que basta
+con subir los instaladores con el nombre que les dan los scripts del programa:
+
+```sh
+gh release create v0.1.0 --repo jaso69/wallui --title "WallUI 0.1.0" \
+  dist/videowall-0.1.0-instalador.exe dist/videowall-operador-0.1.0-instalador.exe \
+  dist/videowall_0.1.0_amd64.deb dist/videowall-operador_0.1.0_amd64.deb \
+  dist/videowall-0.1.0-1.fc44.x86_64.rpm dist/videowall-operador-0.1.0-1.fc44.x86_64.rpm
+```
+
+Si falta algún fichero, su enlace lleva a la página de la versión.
