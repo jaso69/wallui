@@ -8,6 +8,7 @@ Web estática (HTML, CSS y un poco de JavaScript, sin compilación) publicada en
 | `styles.css` | Estilos |
 | `main.js` | Enlaza las descargas con los ficheros de la última versión de GitHub Releases |
 | `assets/logo.svg` | Logotipo e icono de la pestaña |
+| `assets/capturas/` | Capturas del programa (WebP), hechas con un muro de demostración de 3×2 monitores en `--backend window` e imágenes de cámara simuladas |
 
 ## Ver en local
 

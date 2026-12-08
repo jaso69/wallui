@@ -8,6 +8,7 @@
   <meta property="og:title" content="WallUI · Control de videowall con un solo PC">
   <meta property="og:description" content="Un PC, varias GPU y capturadoras, todo el muro. Linux y Windows, licencia perpetua sin límites de monitores ni cámaras.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/capturas/muro.webp">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
@@ -18,9 +19,11 @@
   <div class="wrap top__in">
     <a class="brand" href="#inicio"><img src="assets/logo.svg" alt="" width="30" height="30"> WallUI</a>
     <nav class="nav" aria-label="Secciones">
+      <a href="#operador">El operador</a>
       <a href="#funciones">Funciones</a>
-      <a href="#fuentes">Fuentes</a>
-      <a href="#como">Cómo funciona</a>
+      <a class="opt" href="#camaras">Cámaras</a>
+      <a class="opt" href="#fuentes">Fuentes</a>
+      <a class="opt" href="#integracion">Integración</a>
       <a href="#licencia">Licencia</a>
       <a href="#descargas">Descargas</a>
       <a class="btn btn--small" href="#contacto">Contacto</a>
@@ -31,93 +34,28 @@
 <main id="inicio">
 
   <section class="hero">
-    <div class="wrap hero__in">
+    <div class="wrap">
       <div class="hero__text">
         <p class="eyebrow">Software de control de videowall</p>
         <h1>Un solo PC.<br>Todo el muro.</h1>
         <p class="lead">WallUI mueve todos los monitores de un videowall desde un único equipo con
-          varias tarjetas gráficas y capturadoras. Arrastra cámaras, vídeos, documentos, páginas web
-          y escritorios remotos a cualquier pantalla, desde el propio muro o desde otro puesto.</p>
+          varias tarjetas gráficas y capturadoras. Arrastra cámaras, vídeos, documentos, páginas web,
+          aplicaciones y escritorios remotos a cualquier pantalla, desde el propio muro o desde otro
+          puesto de la red.</p>
         <div class="hero__cta">
           <a class="btn" href="#descargas">Probar la demostración</a>
           <a class="btn btn--ghost" href="#contacto">Pedir presupuesto</a>
         </div>
         <ul class="chips" aria-label="Plataformas">
-          <li>Linux (Wayland)</li><li>Windows</li><li>Intel · NVIDIA · AMD</li>
+          <li>Linux (Wayland)</li><li>Windows</li><li>Intel · NVIDIA · AMD</li><li>Cualquier capturadora</li>
         </ul>
       </div>
-
-      <figure class="hero__art" aria-label="Ilustración de un muro de 3×2 monitores con la interfaz del operador">
-        <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="g-cam" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#1d3a4d"/><stop offset="1" stop-color="#0f1d29"/>
-            </linearGradient>
-            <linearGradient id="g-map" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#173b36"/><stop offset="1" stop-color="#0e211f"/>
-            </linearGradient>
-          </defs>
-          <!-- muro -->
-          <rect x="10" y="10" width="540" height="300" rx="10" fill="#05080d" stroke="#1e2a3a"/>
-          <g class="wall">
-            <!-- fila 1 -->
-            <rect x="20" y="20" width="170" height="135" fill="url(#g-cam)"/>
-            <rect x="195" y="20" width="170" height="135" fill="url(#g-cam)"/>
-            <rect x="370" y="20" width="170" height="135" fill="#121a26"/>
-            <!-- fila 2: una fuente sobre dos monitores -->
-            <rect x="20" y="160" width="345" height="140" fill="url(#g-map)"/>
-            <rect x="370" y="160" width="170" height="140" fill="#121a26"/>
-          </g>
-          <!-- cámaras: cuadrícula 2x2 en el primer monitor -->
-          <g stroke="#05080d" stroke-width="3">
-            <line x1="105" y1="20" x2="105" y2="155"/><line x1="20" y1="87" x2="190" y2="87"/>
-          </g>
-          <g fill="#2fd3b5" opacity=".9">
-            <circle cx="30" cy="30" r="3" class="rec"/><circle cx="115" cy="30" r="3" class="rec"/>
-            <circle cx="30" cy="97" r="3" class="rec"/><circle cx="115" cy="97" r="3" class="rec"/>
-            <circle cx="205" cy="30" r="3" class="rec"/>
-          </g>
-          <g fill="#3c5b73">
-            <path d="M40 80 l20-22 l15 14 l12-9 l15 17z"/>
-            <path d="M125 80 l15-16 l20 16z"/>
-            <path d="M35 148 l25-28 l18 18 l20-12 l10 22z"/>
-            <path d="M120 148 l30-24 l30 24z"/>
-            <path d="M215 148 l45-60 l30 35 l25-20 l40 45z"/>
-          </g>
-          <!-- documento -->
-          <rect x="400" y="35" width="110" height="105" rx="3" fill="#e9eef4"/>
-          <g fill="#9aa8b8"><rect x="412" y="48" width="70" height="7"/><rect x="412" y="63" width="86" height="4"/><rect x="412" y="72" width="80" height="4"/><rect x="412" y="81" width="86" height="4"/></g>
-          <rect x="412" y="95" width="86" height="34" fill="#2fd3b5" opacity=".35"/>
-          <!-- mapa / web -->
-          <g stroke="#2fd3b5" stroke-width="2" fill="none" opacity=".55">
-            <path d="M40 260 C 110 200, 160 290, 230 230 S 330 200, 350 250"/>
-            <path d="M60 180 L 120 290 M 200 175 L 260 295 M 300 172 L 280 298"/>
-          </g>
-          <circle cx="230" cy="230" r="7" fill="#ffb547"/>
-          <circle cx="230" cy="230" r="16" fill="none" stroke="#ffb547" class="ping"/>
-          <!-- escritorio remoto -->
-          <rect x="380" y="172" width="150" height="16" fill="#1e2a3a"/>
-          <g fill="#2a3a4f"><rect x="385" y="198" width="60" height="40" rx="2"/><rect x="452" y="198" width="72" height="40" rx="2"/><rect x="385" y="245" width="139" height="45" rx="2"/></g>
-          <!-- marcos -->
-          <g stroke="#05080d" stroke-width="5">
-            <line x1="192.5" y1="20" x2="192.5" y2="300" class="bezel"/>
-            <line x1="367.5" y1="20" x2="367.5" y2="300"/>
-            <line x1="20" y1="157.5" x2="540" y2="157.5"/>
-          </g>
-          <!-- pie -->
-          <rect x="255" y="310" width="50" height="22" fill="#141c28"/>
-          <!-- operador -->
-          <g class="op">
-            <rect x="300" y="268" width="250" height="122" rx="10" fill="#0e1520" stroke="#2fd3b5" stroke-opacity=".6"/>
-            <rect x="300" y="268" width="250" height="20" rx="10" fill="#141f2e"/>
-            <circle cx="314" cy="278" r="3" fill="#ff6b6b"/><circle cx="324" cy="278" r="3" fill="#ffb547"/><circle cx="334" cy="278" r="3" fill="#2fd3b5"/>
-            <g fill="#1e2a3a"><rect x="312" y="298" width="70" height="10" rx="3"/><rect x="312" y="313" width="70" height="10" rx="3"/><rect x="312" y="328" width="70" height="10" rx="3"/><rect x="312" y="343" width="70" height="10" rx="3"/><rect x="312" y="358" width="70" height="10" rx="3"/></g>
-            <rect x="312" y="313" width="70" height="10" rx="3" fill="#2fd3b5" opacity=".7"/>
-            <g fill="#1a2433" stroke="#2b3b52"><rect x="395" y="298" width="44" height="34"/><rect x="441" y="298" width="44" height="34"/><rect x="487" y="298" width="44" height="34"/><rect x="395" y="334" width="90" height="34"/><rect x="487" y="334" width="44" height="34"/></g>
-            <rect x="395" y="334" width="90" height="34" fill="#2fd3b5" opacity=".25"/>
-            <path class="cursor" d="M0 0 l0 16 l4-4 l3 7 l3-1 l-3-7 l6 0z" fill="#fff" transform="translate(452 345)"/>
-          </g>
-        </svg>
+      <figure class="shot shot--hero">
+        <a href="assets/capturas/muro.webp"><img src="assets/capturas/muro.webp" width="1920" height="722"
+          alt="Muro de 3×2 monitores: cuatro cámaras en un monitor, un panel de indicadores, un mapa, un plano de evacuación en PDF y una cámara panorámica que ocupa dos pantallas"></a>
+        <figcaption>Un muro de 3×2 monitores movido por un PC: cuatro cámaras en rejilla de 2×2, un panel
+          web con zoom, un mapa, un plano en PDF y una cámara panorámica sobre dos monitores con los
+          marcos compensados. <span>Imágenes de cámara simuladas para la demostración.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -131,95 +69,283 @@
     </div>
   </section>
 
-  <section id="funciones" class="section">
+  <section id="operador" class="section">
+    <div class="wrap">
+      <h2>El operador lo ve todo, en vivo</h2>
+      <p class="section__lead">La interfaz del operador enseña el muro tal y como está, con la imagen real de
+        cada pantalla, y a su izquierda el catálogo con todo lo que se puede mostrar. Se trabaja
+        arrastrando: del catálogo al muro, de una celda a otra, de un monitor a varios.</p>
+      <figure class="shot">
+        <a href="assets/capturas/operador.webp"><img src="assets/capturas/operador.webp" width="1700" height="1000" loading="lazy"
+          alt="Interfaz del operador: catálogo de fuentes agrupado por zonas a la izquierda, miniatura en vivo del muro en el centro y rejillas, marcos y cuadrículas por monitor abajo"></a>
+      </figure>
+      <ol class="callouts">
+        <li><b>Catálogo con buscador.</b> Cámaras agrupadas por zona, capturadoras, documentos, vídeos,
+          páginas web, escritorios remotos y aplicaciones instaladas. Un clic en una fuente guardada la
+          edita; arrastrarla la pone en el muro.</li>
+        <li><b>Miniatura en vivo.</b> La imagen real del muro unas cinco veces por segundo, con el nombre de
+          cada fuente. Se puede apagar si la red hasta el muro es lenta.</li>
+        <li><b>Mover e intercambiar.</b> Arrastrar una ficha a otra celda la mueve; si la celda está ocupada,
+          las dos se intercambian. La × roja o el clic derecho la quitan.</li>
+        <li><b>Estirar sobre varios monitores.</b> Tirando de un borde o una esquina, la fuente salta a la
+          línea de monitor o de celda más cercana y muestra el tamaño resultante («2×2 pantallas ·
+          3840×2160»). Con Mayús, al píxel.</li>
+        <li><b>Layouts.</b> Guarda la disposición del muro con un nombre y cambia entre layouts desde la
+          barra de arriba o desde el icono de la bandeja del sistema.</li>
+        <li><b>Rejillas y marcos.</b> Abajo, las cuadrículas de cada monitor (1×1 a 4×4), las rejillas de
+          todo el muro y la compensación de marcos, todo en caliente.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="funciones" class="section section--alt">
     <div class="wrap">
       <h2>Lo que hace WallUI</h2>
-      <p class="section__lead">Pensado para salas de control, centros de seguridad, recepciones y cualquier
-        sitio donde un muro de pantallas tenga que mostrar muchas cosas a la vez sin complicarse.</p>
+      <p class="section__lead">Pensado para salas de control, centros de seguridad, logística, recepciones y
+        cualquier sitio donde un muro de pantallas tenga que mostrar muchas cosas a la vez sin
+        complicarse.</p>
       <div class="grid3">
         <article class="card">
           <h3>Un PC mueve todo el muro</h3>
-          <p>Varias GPU y capturadoras en el mismo equipo. WallUI detecta las salidas y los
-            decodificadores de cada tarjeta y reparte el trabajo entre ellos.</p>
+          <p>Varias GPU y capturadoras en el mismo equipo. WallUI detecta las salidas, los monitores y los
+            decodificadores de vídeo de cada tarjeta, y cada fuente puede decodificarse en la GPU que
+            se elija para repartir la carga.</p>
         </article>
         <article class="card">
-          <h3>Arrastrar y soltar</h3>
-          <p>El operador ve una miniatura del muro, en vivo si quiere, y arrastra las fuentes a la
-            pantalla o a la celda que toque. Una fuente puede ocupar varias celdas o varios monitores.</p>
+          <h3>Vídeo en la tarjeta gráfica</h3>
+          <p>H.264 y H.265 se decodifican por hardware: VA-API en Linux, Direct3D 12 en Windows. En Linux,
+            con Intel o AMD, el vídeo va del decodificador a la pantalla sin pasar por la CPU.</p>
         </article>
         <article class="card">
-          <h3>Rejillas y layouts</h3>
-          <p>Cuadrículas por monitor o para todo el muro, con zonas unidas. Guarda cada disposición
-            como un layout y cambia entre ellos con un clic.</p>
+          <h3>Fuentes sobre varios monitores</h3>
+          <p>Una cámara a lo ancho de una fila, un 4K en un bloque de 2×2 o un mapa en todo el muro. La
+            imagen mantiene sus proporciones; las páginas web y las aplicaciones reciben el tamaño
+            completo.</p>
         </article>
         <article class="card">
           <h3>Compensación de marcos</h3>
-          <p>Ajusta lo que tapan los marcos entre pantallas para que una imagen que cruza varios
-            monitores se vea continua.</p>
+          <p>La imagen pasa por detrás de los marcos, como una ventana con montantes, y las líneas que
+            cruzan de un monitor a otro siguen rectas. Se ajusta en píxeles, en horizontal y en vertical,
+            y se ve el efecto al momento.</p>
         </article>
         <article class="card">
-          <h3>Vídeo en la GPU</h3>
-          <p>H.264 y H.265 se decodifican en la tarjeta gráfica (VA-API en Linux, Direct3D 12 en
-            Windows). Elige solo el stream principal o el secundario de cada cámara según el tamaño.</p>
+          <h3>Rejillas del muro</h3>
+          <p>Además de la cuadrícula de cada monitor, rejillas para todo el muro de hasta 12×12 con celdas
+            unidas en zonas, que pueden cruzar marcos. Lo que se suelta llena una zona y se pega a sus
+            bordes.</p>
         </article>
         <article class="card">
-          <h3>Operadores remotos</h3>
-          <p>Maneja el muro desde otro puesto de la red con la misma interfaz. Conexión cifrada (TLS)
-            y usuarios con contraseña gestionados desde el propio programa.</p>
+          <h3>Layouts</h3>
+          <p>Cada disposición se guarda con sus fuentes, cuadrículas, rejilla y marcos. Cambiar de layout
+            sustituye las fuentes sin tocar los monitores. El primer arranque crea uno con los monitores
+            conectados.</p>
+        </article>
+        <article class="card">
+          <h3>Operadores en la red</h3>
+          <p>Maneja el muro desde otro puesto, Linux o Windows, con la misma interfaz. Conexión cifrada con
+            TLS, usuarios con contraseña y hasta ocho operadores remotos a la vez.</p>
+        </article>
+        <article class="card">
+          <h3>Siempre en marcha</h3>
+          <p>El muro puede arrancar solo al iniciar sesión, vive en la bandeja del sistema y apunta en su
+            registro el uso de CPU y memoria. Las fuentes caídas se recuperan solas.</p>
+        </article>
+        <article class="card">
+          <h3>Manejo desde el propio muro</h3>
+          <p>La interfaz flota sobre el muro, se mueve, se redimensiona y se minimiza a una pestaña. Con
+            ratón en el muro: arrastrar mueve, la rueda agranda y Alt+1…4 cambia la cuadrícula.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="fuentes" class="section section--alt">
+  <section id="camaras" class="section">
     <div class="wrap split">
       <div>
-        <h2>Cualquier cosa, en cualquier pantalla</h2>
-        <p class="section__lead">Todo lo que se puede mostrar está en un catálogo. Se da de alta una vez y
-          queda a mano para el operador.</p>
+        <h2>Cámaras: cientos en el catálogo, las justas en el muro</h2>
+        <p class="section__lead">En las instalaciones grandes hay muchas más cámaras que pantallas. WallUI
+          guarda un directorio de cámaras agrupado por zonas, del que el operador (o un sistema de
+          alarmas) saca las que hacen falta en cada momento.</p>
       </div>
-      <ul class="sources">
-        <li><span class="ico">◉</span><div><b>Cámaras IP (RTSP)</b><p>Alta a mano o importando una lista CSV/JSON, agrupadas por zonas.</p></div></li>
-        <li><span class="ico">▣</span><div><b>Capturadoras y webcams</b><p>Entradas HDMI/SDI de cualquier marca que reconozca el sistema.</p></div></li>
-        <li><span class="ico">▶</span><div><b>Vídeos locales</b><p>Ficheros del equipo del muro, con su explorador.</p></div></li>
-        <li><span class="ico">▤</span><div><b>Documentos e imágenes</b><p>PDF y fotos, para planos, procedimientos o cartelería.</p></div></li>
-        <li><span class="ico">◍</span><div><b>Páginas web</b><p>Paneles, mapas y cuadros de mando en un navegador colocado sobre el muro.</p></div></li>
-        <li><span class="ico">▦</span><div><b>Aplicaciones</b><p>Programas del propio equipo, abiertos directamente en una pantalla.</p></div></li>
-        <li><span class="ico">⇄</span><div><b>Escritorios remotos</b><p>Otros equipos por RDP o VNC, también en modo «solo ver».</p></div></li>
+      <ul class="ticks ticks--wide">
+        <li><b>Alta a mano o importando.</b> Nombre, zona, dirección y credenciales desde la interfaz, o una
+          lista entera de golpe desde un fichero CSV o JSON.</li>
+        <li><b>RTSP, SRT y HTTP.</b> Cualquier cámara IP o grabador que dé un stream estándar, con latencia
+          ajustable (200 ms por defecto, pensado para vigilancia) y transporte por TCP cuando hay
+          cortafuegos o NAT de por medio.</li>
+        <li><b>Stream principal y secundario, automático.</b> Una ficha pequeña usa el stream de menos
+          resolución y, al agrandarla, pasa sola al principal: menos red y menos decodificación con
+          muchas cámaras. El botón «Deducir» rellena la ruta del secundario para los fabricantes
+          habituales. También se fija a mano.</li>
+        <li><b>Nunca una imagen congelada.</b> Si una cámara se cae, su celda se pone en rojo con «SIN SEÑAL
+          · reintentando» y el muro la vuelve a conectar solo en cuanto vuelve. Una cámara que deja de
+          mandar imágenes sin avisar también se reinicia.</li>
+        <li><b>Cámaras difíciles.</b> Si una cámara usa un RTSP poco estándar, WallUI lo intenta de nuevo
+          por otro camino, sin que el operador tenga que hacer nada.</li>
+        <li><b>Contraseñas fuera de la vista.</b> En la interfaz y en los registros salen como ***.</li>
       </ul>
     </div>
   </section>
 
-  <section id="como" class="section">
+  <section id="fuentes" class="section section--alt">
+    <div class="wrap">
+      <h2>Cualquier cosa, en cualquier pantalla</h2>
+      <p class="section__lead">Todo lo que se puede mostrar está en el catálogo. Se da de alta una vez y queda a
+        mano para el operador.</p>
+      <ul class="sources sources--grid">
+        <li><span class="ico">◉</span><div><b>Cámaras IP</b><p>RTSP, SRT o HTTP, con directorio por zonas, stream
+          secundario automático y reconexión sola.</p></div></li>
+        <li><span class="ico">▣</span><div><b>Capturadoras y webcams</b><p>Entradas HDMI/SDI de cualquier marca que
+          reconozca el sistema, con la proporción correcta también en señales SD.</p></div></li>
+        <li><span class="ico">▶</span><div><b>Vídeos locales</b><p>MP4, MKV, MOV, AVI, WebM, TS… en bucle y sin
+          sonido, decodificados por la GPU. Un 4K H.264 a 30 fps sin esfuerzo.</p></div></li>
+        <li><span class="ico">▤</span><div><b>Documentos PDF</b><p>Planos, procedimientos o turnos. Se pasa de
+          página desde la ficha y la página queda guardada con el layout.</p></div></li>
+        <li><span class="ico">▧</span><div><b>Imágenes</b><p>PNG, JPEG, WebP, GIF y BMP, centradas y con sus
+          proporciones, para cartelería o fotos de referencia.</p></div></li>
+        <li><span class="ico">◍</span><div><b>Páginas web</b><p>Paneles, mapas y cuadros de mando en un navegador sin
+          barras ni marco, con zoom nítido para leer de lejos y su propia sesión guardada.</p></div></li>
+        <li><span class="ico">▦</span><div><b>Aplicaciones</b><p>Programas del propio equipo abiertos directamente en
+          una celda, sin bordes, que se manejan con el ratón y el teclado del muro.</p></div></li>
+        <li><span class="ico">⇄</span><div><b>Escritorios remotos</b><p>Otros equipos por RDP o VNC, a la medida de la
+          celda, también en modo «solo ver».</p></div></li>
+      </ul>
+
+      <div class="detail">
+        <div>
+          <h3>Páginas web que se leen desde lejos</h3>
+          <p>Con el zoom al 150 %, la página se maqueta como si la celda fuera más pequeña y se pinta a
+            resolución completa: se ve nítida, no ampliada a trozos. Cada página tiene su perfil, así que
+            los inicios de sesión y las cookies se conservan entre arranques. Funciona con Edge, Chrome,
+            Brave, Chromium y Firefox, o con el primero que haya instalado.</p>
+        </div>
+        <div>
+          <h3>Escritorios remotos que esperan</h3>
+          <p>Si el equipo remoto está apagado, la ficha espera en el muro y se conecta sola en cuanto
+            responde: un layout con escritorios remotos se recupera aunque esos equipos arranquen más
+            tarde. En RDP el escritorio toma el tamaño de la celda y lo sigue al estirarla.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rejillas" class="section">
+    <div class="wrap split split--media">
+      <div>
+        <h2>Rejillas a la medida de la sala</h2>
+        <p class="section__lead">Cada monitor puede tener su cuadrícula de 1×1 a 4×4, o todo el muro una rejilla
+          propia con zonas unidas: una banda superior para un mapa, un bloque de 2×2 para la cámara
+          principal y el resto en celdas.</p>
+        <ul class="ticks">
+          <li>Se dibuja arrastrando el ratón sobre las celdas que se quieren unir</li>
+          <li>Se aplica arrastrándola a la miniatura del muro, sin mover lo que ya hay</li>
+          <li>Se guardan como plantillas para cada tipo de turno o incidencia</li>
+        </ul>
+      </div>
+      <figure class="shot shot--small">
+        <a href="assets/capturas/rejillas.webp"><img src="assets/capturas/rejillas.webp" width="586" height="370" loading="lazy"
+          alt="Editor de rejillas del muro: una rejilla de 4×4 con dos zonas de 2×2 unidas"></a>
+        <figcaption>Editor de rejillas: un 4×4 con dos zonas de 2×2.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap split split--media split--rev">
+      <figure class="shot shot--small">
+        <a href="assets/capturas/marcos.webp"><img src="assets/capturas/marcos.webp" width="960" height="360" loading="lazy"
+          alt="Una cámara panorámica sobre dos monitores: la imagen pasa por detrás del marco y la carretera y la valla siguen rectas"></a>
+        <figcaption>Una cámara panorámica sobre dos monitores, con los marcos compensados.</figcaption>
+      </figure>
+      <div>
+        <h2>Marcos que no rompen la imagen</h2>
+        <p class="section__lead">Sin compensar, una imagen que cruza varios monitores se ve partida y desplazada
+          en cada marco. WallUI separa las pantallas en el lienzo lo que tapan los marcos y la imagen
+          sigue recta a través de ellos.</p>
+        <p class="muted">El valor se calcula con la ficha del monitor (milímetros de marco × píxeles de ancho ÷
+          milímetros de imagen) o a ojo, subiéndolo con una imagen con líneas rectas hasta que encajen.
+          Se guarda con cada layout.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" class="section section--alt">
     <div class="wrap">
       <h2>Cómo funciona</h2>
-      <p class="section__lead">Dos programas separados: el muro, que pinta las pantallas, y el operador,
-        que lo maneja. Se instalan por separado para que siempre sepas qué versión hay en cada puesto.</p>
+      <p class="section__lead">Dos programas separados: el muro, que pinta las pantallas, y el operador, que lo
+        maneja. Se instalan por separado para que siempre sepas qué versión hay en cada puesto.</p>
       <ol class="steps">
         <li>
           <span class="steps__n">1</span>
           <h3>El muro</h3>
-          <p>Se instala en el PC conectado a los monitores. Abre una ventana a pantalla completa en
-            cada monitor del muro; el resto quedan libres para el escritorio. Puede arrancar solo al
-            iniciar sesión.</p>
+          <p>Se instala en el PC conectado a los monitores. Abre una ventana a pantalla completa en cada
+            monitor del muro; el resto quedan libres para el escritorio. Puede arrancar solo al iniciar
+            sesión y se controla también desde el icono de la bandeja.</p>
         </li>
         <li>
           <span class="steps__n">2</span>
           <h3>El operador</h3>
-          <p>La interfaz flota sobre el propio muro o se abre en cualquier otro equipo de la red,
-            Linux o Windows. Avisa si su versión no coincide con la del muro.</p>
+          <p>La interfaz flota sobre el propio muro o se abre en cualquier otro equipo de la red, Linux o
+            Windows. Avisa si su versión no coincide con la del muro.</p>
         </li>
         <li>
           <span class="steps__n">3</span>
-          <h3>Integración</h3>
-          <p>Un protocolo abierto y sencillo (JSON por TCP) deja que un sistema externo, como uno de
-            alarmas, coloque cámaras y mueva fuentes en el muro sin que intervenga nadie.</p>
+          <h3>La configuración</h3>
+          <p>Cámaras, documentos, vídeos, páginas, escritorios remotos, rejillas y layouts se guardan en
+            ficheros JSON legibles en el equipo del muro: fáciles de copiar a otra instalación.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section id="licencia" class="section section--alt">
+  <section id="seguridad" class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Operación remota segura</h2>
+        <p class="section__lead">El puerto de control del muro nunca se abre a la red. Los operadores remotos
+          entran por una puerta aparte, cifrada y con usuario.</p>
+      </div>
+      <ul class="ticks ticks--wide">
+        <li><b>Cifrado TLS</b> por el puerto 7821, con certificado propio del muro. La primera conexión
+          enseña su huella; si un día cambia, el operador avisa en rojo antes de mandar la contraseña.</li>
+        <li><b>Usuarios y administradores</b> gestionados desde la propia interfaz. Las contraseñas se
+          guardan derivadas con PBKDF2, nunca en claro. Borrar un usuario lo desconecta en el acto.</li>
+        <li><b>Protección contra intentos</b>: cada contraseña incorrecta tarda en contestarse.</li>
+        <li><b>Ficheros del muro, desde lejos</b>: al añadir un documento o un vídeo, el operador remoto
+          recorre las carpetas del equipo del muro, que es donde están.</li>
+        <li><b>Instalación protegida en Windows</b>: el programa queda en Archivos de programa, con su regla
+          de cortafuegos solo para redes privadas y de dominio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="integracion" class="section section--alt">
+    <div class="wrap split">
+      <div>
+        <h2>Integración con alarmas y automatismos</h2>
+        <p class="section__lead">Un protocolo abierto y sencillo, una línea JSON por orden sobre TCP, deja que un
+          sistema externo maneje el muro sin que intervenga nadie: un detector salta y su cámara ocupa la
+          pantalla central.</p>
+        <ul class="ticks">
+          <li>Colocar, mover, estirar y quitar fuentes</li>
+          <li>Cargar layouts y aplicar rejillas</li>
+          <li>Elegir el stream de cada cámara</li>
+          <li>Dar de alta cámaras, documentos y páginas</li>
+          <li>Recibir el estado del muro en cada cambio</li>
+        </ul>
+      </div>
+      <pre class="code"><code><span class="c"># Alarma en el muelle 3: su cámara, a toda la pantalla 2</span>
+{"cmd":"place","name":"Muelle 3",
+ "kind":{"uri":{"uri":"rtsp://10.0.0.53/stream1"}},
+ "x":2400,"y":500}
+
+<span class="c"># Estirarla sobre un bloque de 2×2 monitores</span>
+{"cmd":"set_rect","tile":7,
+ "rect":{"x":1920,"y":0,"width":3840,"height":2160}}
+
+<span class="c"># Fin de la alarma: volver al layout de siempre</span>
+{"cmd":"load_layout","name":"principal"}</code></pre>
+    </div>
+  </section>
+
+  <section id="licencia" class="section">
     <div class="wrap">
       <h2>Licencia clara, sin cuotas</h2>
       <div class="grid2">
@@ -239,18 +365,21 @@
           <ul class="ticks">
             <li>Una licencia por PC del muro, para siempre</li>
             <li>Sin límite de monitores ni de cámaras</li>
+            <li>Los operadores remotos no necesitan licencia</li>
             <li>Actualizaciones incluidas hasta la fecha que indique la licencia</li>
-            <li>Se activa sin reinstalar: se pega el código o se abre el fichero</li>
+            <li>Se activa sin reinstalar: se pega el código o se abre el fichero, y la marca de agua
+              desaparece al momento</li>
+            <li>Cambiar una pieza del equipo no la invalida</li>
           </ul>
           <a class="btn" href="#contacto">Pedir presupuesto</a>
         </div>
       </div>
-      <p class="note">Para pedir la licencia, abre «Licencia…» en la interfaz del operador y envíanos el
-        código de solicitud del equipo. Te devolvemos el fichero de licencia.</p>
+      <p class="note">Para pedir la licencia, abre «Licencia…» en la interfaz del operador y envíanos el código de
+        solicitud del equipo. Te devolvemos el fichero de licencia.</p>
     </div>
   </section>
 
-  <section id="descargas" class="section">
+  <section id="descargas" class="section section--alt">
     <div class="wrap">
       <h2>Descargas</h2>
       <p class="section__lead">Versión <span data-release-version>más reciente</span>. Sin licencia funciona en modo demostración.</p>
@@ -283,11 +412,52 @@
           <li><b>Linux:</b> sesión Wayland (la normal en Ubuntu, Kubuntu y Fedora). Los paquetes instalan solos GStreamer y ffmpeg.</li>
           <li><b>Windows:</b> Windows de 64 bits (probado en Windows 11). Todo lo necesario va dentro del instalador.</li>
           <li><b>GPU:</b> Intel, NVIDIA o AMD; para muchas cámaras, una con decodificación de vídeo por hardware.</li>
+          <li><b>Escritorios remotos:</b> en Linux, Remmina (se instala como recomendado); en Windows, el Escritorio remoto del sistema y, para VNC, TightVNC.</li>
           <li><b>Red:</b> los operadores remotos entran por el puerto 7821 del equipo del muro.</li>
         </ul>
         <p class="note">Los instaladores de Windows aún no están firmados: Windows puede avisar de que no conoce
           al editor. Pulsa «Más información» → «Ejecutar de todas formas».</p>
       </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="section">
+    <div class="wrap faq">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Necesito un hardware concreto?</summary>
+        <p>No. WallUI usa las tarjetas gráficas y capturadoras que tenga el equipo, de cualquier marca. Para
+          un muro grande basta con un PC con varias GPU; para muchas cámaras, conviene que decodifiquen
+          vídeo por hardware. Te ayudamos a elegir el equipo según el muro.</p>
+      </details>
+      <details>
+        <summary>¿Cuántos monitores y cámaras admite?</summary>
+        <p>La licencia no pone límites. El límite lo pone el hardware: salidas de las tarjetas y capacidad de
+          decodificación. Con el stream secundario automático, las cámaras pequeñas apenas cargan el
+          equipo.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si se cae una cámara o un equipo remoto?</summary>
+        <p>La ficha lo dice en rojo («SIN SEÑAL · reintentando») y el muro la recupera sola en cuanto vuelve.
+          Nunca se queda congelada la última imagen, para que nadie confunda una cámara caída con una
+          escena tranquila.</p>
+      </details>
+      <details>
+        <summary>¿Puedo probarlo antes de comprar?</summary>
+        <p>Sí. La descarga es el programa completo, sin caducidad; solo muestra una marca de agua «DEMO». Al
+          instalar la licencia desaparece sin reinstalar nada.</p>
+      </details>
+      <details>
+        <summary>¿Se puede integrar con nuestro sistema de alarmas?</summary>
+        <p>Sí, con el protocolo JSON por TCP: tu sistema coloca la cámara de la alarma, la estira, cambia de
+          layout o vuelve al de siempre. Las órdenes están documentadas y son las mismas que usa la propia
+          interfaz.</p>
+      </details>
+      <details>
+        <summary>¿Hay que tener a alguien delante del muro?</summary>
+        <p>No. Se maneja desde cualquier puesto de la red, y el muro puede arrancar solo con el equipo y
+          cargar su layout.</p>
+      </details>
     </div>
   </section>
 
