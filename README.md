@@ -5,6 +5,7 @@ Web estática (HTML, CSS y un poco de JavaScript, sin compilación) publicada en
 | Fichero | Qué es |
 |---|---|
 | `index.html` | La página entera |
+| `manual.html` | Manual técnico (instalación, red, protocolo, alarmas, problemas) |
 | `styles.css` | Estilos |
 | `main.js` | Enlaza las descargas con los ficheros de la última versión de GitHub Releases |
 | `assets/logo.svg` | Logotipo e icono de la pestaña |

@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual técnico · WallUI</title>
+  <meta name="description" content="Manual técnico de WallUI: instalación, puertos y red, operadores, fuentes, rejillas, marcos, layouts, integración con sistemas de alarmas, licencias y solución de problemas.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30"> WallUI</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="index.html#funciones">Funciones</a>
+      <a href="index.html#descargas">Descargas</a>
+      <a href="#problemas">Problemas</a>
+      <a class="btn btn--small" href="index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap manual">
+
+<nav class="toc" aria-label="Índice del manual">
+  <p>Índice</p>
+  <ol>
+    <li><a href="#conceptos">Conceptos</a></li>
+    <li><a href="#requisitos">Requisitos</a></li>
+    <li><a href="#instalacion">Instalación</a></li>
+    <li><a href="#primer-arranque">Primer arranque</a></li>
+    <li><a href="#red">Puertos y red</a></li>
+    <li><a href="#operador">La interfaz del operador</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+    <li><a href="#camaras">Cámaras IP</a></li>
+    <li><a href="#disposicion">Celdas, rejillas y monitores</a></li>
+    <li><a href="#marcos">Compensación de marcos</a></li>
+    <li><a href="#layouts">Layouts</a></li>
+    <li><a href="#remotos">Operadores remotos y usuarios</a></li>
+    <li><a href="#protocolo">Protocolo de control</a></li>
+    <li><a href="#alarmas">Integración con alarmas</a></li>
+    <li><a href="#atajos">Atajos de teclado</a></li>
+    <li><a href="#licencia">Licencia</a></li>
+    <li><a href="#ficheros">Ficheros y copias</a></li>
+    <li><a href="#rendimiento">Rendimiento</a></li>
+    <li><a href="#seguridad">Seguridad</a></li>
+    <li><a href="#problemas">Problemas y soluciones</a></li>
+    <li><a href="#opciones">Opciones de arranque</a></li>
+    <li><a href="#glosario">Glosario</a></li>
+  </ol>
+</nav>
+
+<article class="doc">
+<header>
+  <span class="eyebrow">Documentación</span>
+  <h1>Manual técnico de WallUI</h1>
+  <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
+    solución de problemas. Válido para la versión 0.1.4 en Linux y en Windows.</p>
+  <p class="muted">En los ejemplos, el equipo del muro tiene la dirección <code>192.168.10.20</code> y las
+    cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
+</header>
+
+<!-- ================================================================== -->
+<section id="conceptos">
+  <h2>Conceptos</h2>
+  <p>WallUI tiene dos programas, que pueden estar en el mismo equipo o en equipos distintos:</p>
+  <table class="tbl tbl--wrap">
+    <tr><th>Programa</th><th>Qué hace</th><th>Nombre del ejecutable</th></tr>
+    <tr><td><b>El muro</b></td><td>Pinta las fuentes en los monitores, decodifica el vídeo, lanza las
+      aplicaciones, páginas web y escritorios remotos, guarda la configuración y atiende a los
+      operadores. No tiene ventanas propias aparte de la pantalla de cada monitor.</td>
+      <td>Linux: <code>wallc</code><br>Windows: <code>videowall.exe</code></td></tr>
+    <tr><td><b>El operador</b></td><td>La interfaz con la que se maneja el muro: catálogo de fuentes,
+      miniatura del muro y controles. No guarda estado propio: dibuja lo que le manda el muro.</td>
+      <td>Linux: <code>wallui</code><br>Windows: <code>wallui.exe</code></td></tr>
+  </table>
+  <p>El muro abre su propia interfaz del operador, que flota siempre por encima de las fuentes en uno de
+    los monitores. Además, cualquier número de puestos de la red puede manejar el mismo muro con su propio
+    operador (ver <a href="#red">Puertos y red</a>).</p>
+  <h3>Vocabulario</h3>
+  <table class="tbl tbl--wrap">
+    <tr><th>Término</th><th>Significado</th></tr>
+    <tr><td>Lienzo</td><td>El muro entero visto como una sola imagen en píxeles. Todas las coordenadas
+      (de los layouts y del protocolo) son píxeles del lienzo, con el origen arriba a la izquierda.</td></tr>
+    <tr><td>Pantalla</td><td>Un monitor físico del muro y su rectángulo dentro del lienzo. Se nombra por la
+      GPU y el conector: <code>GPU1 DP-5</code> en Linux, <code>DISPLAY1</code> en Windows.</td></tr>
+    <tr><td>Cuadrícula</td><td>División de una pantalla en N×N celdas (de 1×1 a 8×8; la interfaz ofrece
+      hasta 4×4).</td></tr>
+    <tr><td>Rejilla del muro</td><td>División de todo el muro en filas y columnas (hasta 12×12), con celdas
+      unidas en zonas. Cuando hay una aplicada, sustituye a las cuadrículas de cada pantalla.</td></tr>
+    <tr><td>Fuente</td><td>Algo que se puede mostrar: cámara, capturadora, vídeo, documento, página web,
+      escritorio remoto, aplicación o señal de prueba.</td></tr>
+    <tr><td>Ficha</td><td>Una fuente colocada en el muro, con su rectángulo. Tiene un número
+      (<code>id</code>) que la identifica mientras está en el muro.</td></tr>
+    <tr><td>Catálogo</td><td>La lista de fuentes que se pueden arrastrar al muro, agrupada por tipo y por
+      zona.</td></tr>
+    <tr><td>Layout</td><td>Una disposición guardada del muro: fichas, cuadrículas, rejilla y marcos. Se
+      cambia de uno a otro con un clic o con una orden.</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================== -->
+<section id="requisitos">
+  <h2>Requisitos</h2>
+  <h3>Equipo del muro</h3>
+  <ul>
+    <li><b>Sistema:</b> Windows de 64 bits (probado en Windows 11), o Linux con sesión
+      <b>Wayland</b>: Ubuntu, Kubuntu (paquetes <code>.deb</code>) o Fedora (paquetes <code>.rpm</code>), con
+      KDE Plasma o GNOME. No funciona en sesiones X11.</li>
+    <li><b>GPU:</b> Intel, AMD o NVIDIA, una o varias. Un PC con varias tarjetas gráficas mueve todos sus
+      monitores como un solo muro. Para muchas cámaras, una GPU con decodificación de H.264/H.265 por
+      hardware (prácticamente todas las actuales).</li>
+    <li><b>Monitores:</b> sin límite por licencia. El límite lo pone el número de salidas de las GPU.</li>
+    <li><b>Memoria:</b> 8 GB para un muro de cámaras; 16 GB o más si se van a abrir varias páginas web o
+      escritorios remotos a la vez (cada navegador consume su propia memoria).</li>
+    <li><b>Red:</b> cableada, recomendada de 1 Gb/s si hay muchas cámaras a resolución completa.</li>
+  </ul>
+  <h3>Puesto del operador</h3>
+  <ul>
+    <li>Windows de 64 bits o Linux con Wayland. Muy ligero: no decodifica vídeo, solo recibe una imagen
+      JPEG reducida del muro unas 5 veces por segundo (unos 45 KB por imagen a 1280 píxeles de ancho).</li>
+    <li>Acceso por red al puerto TCP <b>7821</b> del equipo del muro.</li>
+  </ul>
+  <h3>Componentes opcionales</h3>
+  <table class="tbl tbl--wrap">
+    <tr><th>Para</th><th>Linux</th><th>Windows</th></tr>
+    <tr><td>Escritorios remotos RDP</td><td>Remmina con su complemento RDP (el paquete lo instala como
+      recomendado)</td><td>Escritorio remoto de Windows (<code>mstsc</code>), ya incluido</td></tr>
+    <tr><td>Escritorios remotos VNC</td><td>Remmina con su complemento VNC</td><td>Visor de TightVNC
+      (<code>tvnviewer.exe</code>), a instalar aparte</td></tr>
+    <tr><td>Páginas web</td><td>Chromium, Chrome, Brave, Edge o Firefox</td><td>Edge (incluido), Chrome,
+      Brave, Chromium o Firefox</td></tr>
+    <tr><td>Decodificación por GPU</td><td>Controladores VA-API (Intel, AMD) o NVIDIA</td><td>Incluido
+      (Direct3D 11/12)</td></tr>
+    <tr><td>PDF</td><td><code>poppler-utils</code> (dependencia del paquete)</td><td>Incluido</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================== -->
+<section id="instalacion">
+  <h2>Instalación</h2>
+  <p>Hay dos instaladores por sistema. Descárgalos de la <a href="index.html#descargas">página de
+    descargas</a>, siempre de la <b>misma versión</b> para el muro y los operadores.</p>
+  <table class="tbl tbl--wrap">
+    <tr><th>Instalador</th><th>Dónde se instala</th></tr>
+    <tr><td><code>videowall-VERSIÓN-instalador.exe</code><br><code>videowall_VERSIÓN_amd64.deb</code><br><code>videowall-VERSIÓN-1.fc44.x86_64.rpm</code></td>
+      <td>En el <b>equipo del muro</b>. Lleva el muro y su propia interfaz del operador.</td></tr>
+    <tr><td><code>videowall-operador-VERSIÓN-instalador.exe</code><br><code>videowall-operador_VERSIÓN_amd64.deb</code><br><code>videowall-operador-VERSIÓN-1.fc44.x86_64.rpm</code></td>
+      <td>En los <b>puestos de operador</b> que manejan el muro por la red. Solo la interfaz, sin
+        decodificadores ni nada del muro.</td></tr>
+  </table>
+
+  <h3>Windows</h3>
+  <ol>
+    <li>Ejecuta el instalador del muro y acepta el permiso de administrador. Como el instalador aún no está
+      firmado, Windows puede mostrar «Windows protegió su PC»: pulsa <b>Más información → Ejecutar de todas
+      formas</b>.</li>
+    <li>Opciones del instalador: <b>Arrancar el muro al iniciar sesión en Windows</b> (marcada) y
+      <b>Acceso directo en el escritorio</b>.</li>
+    <li>Qué deja instalado:
+      <ul>
+        <li>el programa en <code>C:\Program Files\WallUI</code>, protegido contra cambios sin permisos de
+          administrador (GStreamer, ffmpeg y las herramientas de PDF van dentro);</li>
+        <li>en el menú Inicio: <b>WallUI</b> (el muro), <b>Interfaz del operador</b> y <b>Desinstalar
+          WallUI</b>;</li>
+        <li>una regla del Firewall de Windows que abre el puerto 7821 al muro en redes <b>privadas y de
+          dominio</b> (no en redes públicas).</li>
+      </ul></li>
+    <li>Para actualizar, instala la versión nueva encima: cierra el muro si está abierto y conserva toda la
+      configuración.</li>
+    <li>Para desinstalar: <b>Configuración → Aplicaciones → Aplicaciones instaladas → WallUI</b>. Quita el
+      programa, los accesos, la regla del cortafuegos y el arranque automático. La configuración
+      (<code>%APPDATA%\wall-monitors</code>) se conserva.</li>
+  </ol>
+  <p>El instalador del operador deja la interfaz en <code>C:\Program Files\WallUI operador</code>, con su
+    acceso en el menú Inicio y (opcional) en el escritorio. No abre nada en el cortafuegos.</p>
+
+  <h3>Ubuntu y Kubuntu</h3>
+<pre class="code"><code><span class="c"># Equipo del muro: los dos paquetes juntos (el muro depende del operador de su misma versión)</span>
+sudo apt install ./videowall_0.1.4_amd64.deb ./videowall-operador_0.1.4_amd64.deb
+
+<span class="c"># Puesto de operador</span>
+sudo apt install ./videowall-operador_0.1.4_amd64.deb</code></pre>
+  <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
+    controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
+    operador</b>. Se desinstalan con <code>sudo apt remove videowall videowall-operador</code>; la
+    configuración del usuario se conserva.</p>
+
+  <h3>Fedora</h3>
+<pre class="code"><code>sudo dnf install ./videowall-0.1.4-1.fc44.x86_64.rpm ./videowall-operador-0.1.4-1.fc44.x86_64.rpm</code></pre>
+  <div class="box"><b>Códecs en Fedora</b>
+    <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
+      Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
+      ellos, muchas cámaras no se verán o se decodificarán por CPU.</p></div>
+
+  <h3>Comprobar la versión</h3>
+  <p>El título de la ventana del operador lleva su versión, y al conectarse el muro le dice la suya. Si no
+    coinciden, la barra superior del operador lo avisa en naranja (por ejemplo, «⚠ muro 0.1.3, interfaz
+    0.1.4»). Funciona, pero conviene actualizar los dos.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="primer-arranque">
+  <h2>Primer arranque</h2>
+  <ol>
+    <li><b>Abre WallUI.</b> Aparece una ventana sin bordes a pantalla completa en cada monitor y, encima, la
+      interfaz del operador. En Linux, inicia antes la sesión en modo Wayland (en Kubuntu, «Plasma
+      (Wayland)» en la pantalla de inicio de sesión).</li>
+    <li><b>Layout inicial.</b> La primera vez se crea el layout <code>principal</code> con los monitores
+      conectados, colocados como estén en la configuración de pantallas del sistema. Si los monitores no
+      están en el orden físico del muro, ordénalos primero en <b>Configuración → Pantalla</b> (Windows) o en
+      la configuración de pantallas de KDE/GNOME.</li>
+    <li><b>Modo demostración.</b> Sin licencia, el muro funciona completo con el rótulo «DEMO · WallUI · sin
+      licencia» en cada monitor. Ver <a href="#licencia">Licencia</a>.</li>
+    <li><b>Primer usuario remoto.</b> Si el muro se va a manejar desde otros puestos, crea un usuario
+      administrador en la interfaz del propio muro: <b>Usuarios…</b> en la barra superior. Mientras no hay
+      usuarios, la puerta remota rechaza todas las conexiones.</li>
+    <li><b>Arranque automático.</b> En Windows, el instalador lo deja activado; se cambia en el menú del
+      icono de la bandeja, <b>Arrancar con Windows</b>. En Linux: clic derecho en <b>WallUI</b> en el menú de
+      aplicaciones → <b>Arrancar el muro al iniciar sesión</b> (o <code>wallc --autostart si</code>).</li>
+    <li><b>Configura las fuentes</b> (cámaras, páginas, escritorios…), colócalas y pulsa
+      <b>Guardar</b>. Al siguiente arranque el muro carga el layout tal cual, solo.</li>
+  </ol>
+  <div class="box"><b>Muro desatendido</b>
+    <p>Para un muro que debe arrancar solo tras un corte de luz: configura la BIOS para encender el PC al
+      volver la corriente, inicio de sesión automático en el sistema y arranque automático del muro. Las
+      cámaras y los escritorios remotos que aún no respondan se quedan en «sin señal · reintentando» y
+      aparecen solos en cuanto están disponibles.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="red">
+  <h2>Puertos y red</h2>
+  <p>El muro usa dos puertos TCP. Ninguno es configurable desde la interfaz; se cambian con opciones de
+    arranque (ver <a href="#opciones">Opciones de arranque</a>).</p>
+  <table class="tbl tbl--wrap">
+    <tr><th>Puerto</th><th>Dirección</th><th>Cifrado</th><th>Quién lo usa</th></tr>
+    <tr><td><b>7820</b>/TCP</td><td>Solo <code>127.0.0.1</code> (el propio equipo del muro). Nunca se abre a
+      la red.</td><td>No, y sin contraseña</td><td>La interfaz del operador del propio muro y los programas
+      que corren en ese mismo equipo (scripts, pasarelas de alarmas).</td></tr>
+    <tr><td><b>7821</b>/TCP</td><td><code>0.0.0.0</code> (todas las interfaces de red)</td><td>TLS, con
+      usuario y contraseña</td><td>Operadores remotos y sistemas externos que están en otros equipos.</td></tr>
+  </table>
+  <p>Además, el muro abre conexiones <b>salientes</b> hacia las fuentes: RTSP (normalmente 554/TCP y UDP
+    para el vídeo, o solo TCP con la opción TCP), SRT, HTTP/HTTPS, RDP (3389/TCP) y VNC (5900/TCP).</p>
+
+  <h3>Varios operadores a la vez</h3>
+  <p>Todos los operadores se conectan al <b>mismo puerto</b>: los de la red al 7821 del muro y la interfaz
+    del propio muro al 7820. No hace falta un puerto por operador.</p>
+  <ul>
+    <li>Caben <b>8 operadores remotos simultáneos</b> por la puerta 7821. El noveno se rechaza (el registro
+      del muro lo indica: «ya hay 8 operadores»). Las conexiones locales por el 7820 no cuentan en ese
+      límite.</li>
+    <li>Todos ven lo mismo en tiempo real: el muro manda el estado a cada operador cada vez que cambia
+      (comprueba cambios cada 100 ms).</li>
+    <li>No hay bloqueo entre operadores: si dos mueven la misma ficha, gana la última orden. Organiza los
+      turnos o reparte los monitores entre puestos.</li>
+    <li>Cada operador elige si recibe la imagen en vivo (casilla <b>En vivo</b>). El muro pinta una sola
+      miniatura, al ancho mayor que se haya pedido, y la reparte.</li>
+  </ul>
+
+  <h3>Un puesto que maneja varios muros</h3>
+  <p>Cada muro está en su propio PC y escucha en su propio 7821. Desde un mismo puesto se abre una ventana
+    del operador por muro:</p>
+<pre class="code"><code><span class="c"># Linux</span>
+wallui 192.168.10.20 &amp;
+wallui 192.168.10.21 &amp;
+
+<span class="c"># Windows (o desde el acceso del menú Inicio y el botón «Muro…»)</span>
+"C:\Program Files\WallUI operador\wallui.exe" 192.168.10.20
+"C:\Program Files\WallUI operador\wallui.exe" 192.168.10.21</code></pre>
+  <p>Sin puerto, el operador usa el 7821 para una dirección de la red y el 7820 para
+    <code>127.0.0.1</code>/<code>localhost</code>. Cada muro tiene su certificado; el operador recuerda la
+    huella de cada uno por separado.</p>
+
+  <h3>Dos muros en el mismo PC (avanzado)</h3>
+  <p>Lo normal es un PC por muro. Si en un mismo equipo hace falta otra instancia (por ejemplo, para
+    pruebas), cada una necesita sus propios puertos y su propia carpeta de configuración; si no, la segunda
+    no arranca («no se pudo abrir el puerto de control 7820»):</p>
+<pre class="code"><code>wallc --config ~/muro-b --port 7830 --remote 0.0.0.0:7831 --only DP-3 --only DP-4</code></pre>
+  <p><code>--only</code> reserva para esa instancia solo esos monitores. Los operadores se conectan entonces a
+    <code>192.168.10.20:7831</code>.</p>
+  <p><code>--config</code> separa los layouts y las listas de fuentes, pero no los usuarios remotos, el
+    certificado ni la licencia, que van siempre en la carpeta de configuración del usuario del sistema
+    (<code>~/.config/wall-monitors</code> o <code>%APPDATA%\wall-monitors</code>). Las dos instancias los
+    comparten. Para separarlos del todo, ejecuta cada muro con un usuario del sistema distinto.</p>
+
+  <h3>Cortafuegos</h3>
+  <table class="tbl tbl--wrap">
+    <tr><th>Sistema</th><th>Qué hacer</th></tr>
+    <tr><td>Windows</td><td>El instalador crea la regla para redes privadas y de dominio. Si el equipo está en
+      una red marcada como <b>Pública</b>, los operadores no podrán entrar: cámbiala a privada en
+      <b>Configuración → Red e Internet → Ethernet → Tipo de perfil de red</b>.</td></tr>
+    <tr><td>Ubuntu / Kubuntu (ufw)</td><td><code>sudo ufw allow 7821/tcp</code></td></tr>
+    <tr><td>Fedora (firewalld)</td><td><code>sudo firewall-cmd --permanent --add-port=7821/tcp &amp;&amp; sudo firewall-cmd --reload</code></td></tr>
+    <tr><td>Cortafuegos de red</td><td>Permitir 7821/TCP desde los puestos de operador hacia el muro, y
+      del muro hacia las cámaras (554 y el vídeo RTP si no se usa TCP).</td></tr>
+  </table>
+  <p>Para limitar la puerta remota a una sola tarjeta de red (por ejemplo, la de la red de operación y no la
+    de cámaras), arranca el muro con <code>--remote 192.168.10.20:7821</code>. Para cerrarla del todo,
+    <code>--no-remote</code>.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="operador">
+  <h2>La interfaz del operador</h2>
+  <h3>Barra superior</h3>
+  <table class="tbl tbl--wrap">
+    <tr><th>Elemento</th><th>Función</th></tr>
+    <tr><td>Estado de la conexión</td><td>«Conectado a …» en verde, o el motivo por el que no conecta.</td></tr>
+    <tr><td>Muro…</td><td>Elegir a qué muro conectarse (dirección, usuario y contraseña).</td></tr>
+    <tr><td>Usuarios…</td><td>Gestionar los usuarios remotos (solo el propio muro o un administrador).</td></tr>
+    <tr><td>Licencia…</td><td>Estado de la licencia, código de solicitud e instalación del fichero
+      <code>.lic</code>.</td></tr>
+    <tr><td>En vivo</td><td>Muestra la imagen real del muro en la miniatura. Desactívala si la red hasta el
+      muro es lenta: el muro deja de mandarla.</td></tr>
+    <tr><td>Layout</td><td>Cambiar de layout. Pide confirmación y ofrece guardar el actual antes.</td></tr>
+    <tr><td>Guardar / Guardar como…</td><td>Guardar el muro en el layout actual o en uno nuevo.</td></tr>
+    <tr><td>Cerrar muro</td><td>Para todo, cierra las aplicaciones del muro y devuelve los monitores al
+      escritorio. Pide confirmación.</td></tr>
+    <tr><td>Minimizar</td><td>Solo en la interfaz del propio muro: deja una pestaña naranja arriba en el centro
+      de su monitor. Un clic en ella o <kbd>Alt</kbd>+<kbd>O</kbd> la recuperan.</td></tr>
+  </table>
+  <h3>Catálogo (izquierda)</h3>
+  <ul>
+    <li>Buscador por nombre y grupos plegables: capturadoras y cámaras detectadas, señales de prueba,
+      aplicaciones instaladas, cámaras del directorio por zona, documentos e imágenes, vídeos, escritorios
+      remotos y páginas web.</li>
+    <li><b>Arrastrar</b> una fuente a la miniatura la pone en el muro.</li>
+    <li><b>Un clic</b> en una fuente guardada abre su cuadro para editarla o eliminarla (con confirmación).
+      Renombrar no cambia lo que ya está en el muro hasta que se vuelve a poner.</li>
+    <li>Campo de dirección (<code>rtsp://</code>, <code>srt://</code>, <code>http://</code>,
+      <code>file:///</code>) con botón <b>Arrastrar</b>, para poner una fuente suelta sin guardarla.</li>
+    <li>Formularios desplegables: <b>Añadir página web</b>, <b>Añadir escritorio remoto</b>, <b>Añadir cámara
+      al directorio</b>; y los botones <b>Añadir documento o imagen…</b> y <b>Añadir vídeo…</b>.</li>
+  </ul>
+  <h3>Miniatura del muro (centro)</h3>
+  <ul>
+    <li>Las pantallas con sus celdas y, encima, las fichas con su nombre. Con <b>En vivo</b>, la imagen real.</li>
+    <li>Arrastrar una ficha a otra celda la mueve; si la celda está ocupada, las dos se intercambian.</li>
+    <li><b>×</b> roja o clic derecho → quitar. Las aplicaciones se cierran.</li>
+    <li>Bordes y esquinas de una ficha: estirarla sobre varias celdas o monitores. Con <kbd>Mayús</kbd>, al
+      píxel.</li>
+    <li>Clic derecho: <b>Ocupar su pantalla</b>, <b>Ocupar todo el muro</b>, <b>Volver a una celda</b>; en
+      cámaras con dos streams, <b>Automático / Principal / Secundario</b>; en PDF, <b>Página siguiente /
+      anterior</b>.</li>
+    <li>Marcas: <b>SD</b> (la cámara va por el stream secundario), «página N de M» en los PDF, y en rojo
+      «SIN SEÑAL · reintentando» cuando una fuente se ha caído.</li>
+  </ul>
+  <h3>Panel inferior</h3>
+  <ul>
+    <li><b>Rejillas del muro</b>: las plantillas guardadas, <b>Nueva…</b> y <b>Por monitor</b>.</li>
+    <li><b>Marcos</b>: <b>Horiz.</b> y <b>Vert.</b> en píxeles.</li>
+    <li><b>Rejilla por monitor</b>: 1×1, 2×2, 3×3 y 4×4 para cada pantalla.</li>
+  </ul>
+  <p>Dentro del muro, la interfaz se mueve arrastrando su barra superior y cambia de tamaño desde cualquier
+    borde o esquina (mínimo 760×460).</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="fuentes">
+  <h2>Fuentes</h2>
+  <p>Todas se ponen igual: arrastrándolas del catálogo a una celda. Las de vídeo (cámaras, capturadoras,
+    vídeos, documentos) las pinta el muro y conservan su proporción con bandas negras. Las de aplicación
+    (páginas web, escritorios remotos, aplicaciones) son ventanas reales que reciben el tamaño completo de la
+    ficha y se pueden usar con el ratón y el teclado del muro.</p>
+
+  <h3>Capturadoras y webcams</h3>
+  <p>Las que ve el sistema aparecen solas en el catálogo (Linux: V4L2; Windows: Media Foundation, grupo
+    «Capturadoras y cámaras»). El registro apunta, al arrancar cada una, los formatos que ofrece.</p>
+
+  <h3>Documentos e imágenes</h3>
+  <ul>
+    <li>Formatos: PDF, PNG, JPEG, WebP, GIF, BMP, SVG y SVGZ.</li>
+    <li><b>Añadir documento o imagen…</b> abre un explorador de las carpetas <b>del equipo del muro</b>
+      (también desde un puesto remoto). Un clic en un fichero lo añade al grupo «Documentos e imágenes».</li>
+    <li><b>PDF</b>: cada página se dibuja a 2160 píxeles por el lado largo. Se pasa de página con
+      <b>&lt;</b> y <b>&gt;</b> en la miniatura, con el clic derecho o con las flechas que aparecen al pasar
+      el ratón por el propio muro. La página se guarda con el layout.</li>
+    <li>Las imágenes de más de 4096 píxeles se reducen. Las partes transparentes se ven en negro; los SVG se
+      dibujan sobre fondo blanco, como una página.</li>
+    <li>Quitar de la lista no borra el fichero. Si el fichero se mueve o se borra, la ficha pasa a «SIN
+      SEÑAL» y se reintenta.</li>
+  </ul>
+
+  <h3>Vídeos locales</h3>
+  <p>MP4, MKV, MOV, AVI, WebM, TS, MPEG, WMV, FLV y otros. Se reproducen <b>en bucle y sin sonido</b>, con
+    decodificación por GPU si es posible. Se añaden con <b>Añadir vídeo…</b>, igual que los documentos.</p>
+
+  <h3>Páginas web</h3>
+  <ul>
+    <li><b>Añadir página web</b>: nombre, dirección (sin <code>https://</code> también vale; se corrige
+      <code>hhtps://</code>), zoom en % y navegador.</li>
+    <li>Se abren en una ventana de navegador sin barras ni marco, con <b>perfil propio por página</b>: las
+      sesiones iniciadas y las cookies se conservan entre arranques. Si la misma página está dos veces, la
+      segunda usa otro perfil.</li>
+    <li><b>Zoom</b>: al 150 % la página se maqueta como si la ficha fuera 1,5 veces más pequeña y se pinta a
+      resolución completa, nítida, para leerse de lejos.</li>
+    <li><b>Navegador</b>: el elegido, si está instalado; en «Automático», el primero que haya. En Linux:
+      Chromium, Chrome, Brave o Edge, y si no Firefox. En Windows: Edge, Chrome, Brave, Chromium y
+      Firefox.</li>
+    <li>Carpeta de perfiles: Linux <code>~/.local/share/wall-monitors/web/&lt;nombre&gt;</code>; Windows
+      <code>%LOCALAPPDATA%\wall-monitors\web</code>. Para cerrar la sesión de una página, borra su
+      carpeta con la página quitada del muro.</li>
+  </ul>
+
+  <h3>Escritorios remotos (RDP y VNC)</h3>
+  <ul>
+    <li><b>Añadir escritorio remoto</b>: nombre, protocolo, equipo (IP o nombre, con <code>:puerto</code> si
+      no es 3389/5900), usuario (en RDP vale <code>DOMINIO\usuario</code>), contraseña y, en VNC, <b>Solo
+      ver</b> (se ve, pero el ratón y el teclado del muro no le llegan).</li>
+    <li>En <b>RDP</b>, el escritorio remoto toma la resolución de la ficha y la sigue al estirarla. En
+      <b>VNC</b> la resolución la pone el servidor y se escala con bandas negras.</li>
+    <li>Linux usa Remmina; Windows usa el Escritorio remoto del sistema (RDP) y TightVNC (VNC).</li>
+    <li><b>Si el equipo está apagado</b>, la ficha queda en «conectando…» y luego «sin señal ·
+      reintentando», y el muro prueba cada pocos segundos. En cuanto responde, se conecta solo.</li>
+    <li><b>Si la sesión se corta ya conectada</b> (alguien inicia sesión en ese PC, se apaga), la ficha se
+      quita para no echar a quien se acaba de sentar. Se vuelve a poner a mano.</li>
+    <li>El destino Windows debe ser <b>Pro o superior</b> con el Escritorio remoto activado. Windows 10/11
+      admite una sola sesión: al conectar el muro, la pantalla del PC se bloquea.</li>
+    <li>Los certificados RDP se aceptan sin preguntar (nadie está delante del muro para responder).</li>
+  </ul>
+
+  <h3>Aplicaciones</h3>
+  <ul>
+    <li>El catálogo trae las aplicaciones instaladas (Linux: accesos <code>.desktop</code>; Windows: menú
+      Inicio). Se abren <b>dentro</b> del muro, ajustadas a la ficha.</li>
+    <li>Linux: una aplicación ya abierta en el escritorio no se puede trasladar al muro; hay que abrirla desde
+      el catálogo. Los diálogos (guardar, abrir) salen centrados sobre su aplicación.</li>
+    <li>Windows: el muro abre el programa, busca su ventana y le quita el marco. Si en 45 s no aparece
+      ventana, la ficha se quita.</li>
+    <li>Al quitarla se le pide que se cierre (puede preguntar si guardar). En Linux, si a los 4 s sigue
+      abierta, se fuerza el cierre.</li>
+  </ul>
+
+  <h3>Señales de prueba</h3>
+  <p>Dos señales H.264 (1080p y 720p) generadas por el propio muro. Sirven para comprobar la decodificación
+    por GPU, la colocación de pantallas y los marcos sin depender de la red.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="camaras">
+  <h2>Cámaras IP</h2>
+  <h3>Direcciones admitidas</h3>
+  <p><code>rtsp://</code>, <code>srt://</code>, <code>http://</code> y <code>https://</code>, en H.264, H.265
+    y los demás códecs habituales. La ruta del stream depende del fabricante; algunos ejemplos habituales:</p>
+  <table class="tbl tbl--wrap">
+    <tr><th>Tipo de ruta</th><th>Principal</th><th>Secundario</th></tr>
+    <tr><td>Channels</td><td><code>rtsp://usuario:clave@IP:554/Streaming/Channels/101</code></td><td><code>…/Streaming/Channels/102</code></td></tr>
+    <tr><td>realmonitor</td><td><code>rtsp://usuario:clave@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code></td><td><code>…subtype=1</code></td></tr>
+    <tr><td>ch0</td><td><code>rtsp://usuario:clave@IP:554/ch0_0.264</code></td><td><code>…/ch0_1.264</code></td></tr>
+    <tr><td>main/sub</td><td><code>rtsp://usuario:clave@IP:554/main</code></td><td><code>…/sub</code></td></tr>
+  </table>
+  <p>Comprueba la dirección antes con VLC o con <code>ffplay rtsp://…</code> desde el equipo del muro.</p>
+
+  <h3>Directorio de cámaras</h3>
+  <p>En instalaciones con muchas más cámaras que celdas, las cámaras se guardan en un directorio, agrupadas
+    por zona y con buscador, y se sacan al muro cuando hacen falta (a mano o desde un sistema de alarmas).</p>
+  <ul>
+    <li><b>Alta</b>: <b>Añadir cámara al directorio</b> → nombre, zona, URL, usuario, contraseña, TCP y
+      secundario → <b>Guardar cámara</b>.</li>
+    <li><b>Importación masiva</b>: en el mismo panel, ruta de un fichero <b>del equipo del muro</b> y
+      <b>Importar</b>. Admite JSON (<code>{"cameras":[…]}</code> o una lista) y CSV con cabecera.</li>
+  </ul>
+<pre class="code"><code><span class="c"># camaras.csv — columnas obligatorias: name, uri; opcionales: zone, tcp, latency_ms, sub_uri</span>
+name,zone,uri,tcp,sub_uri
+Acceso norte,Exterior,rtsp://visor:clave@192.168.10.101:554/Streaming/Channels/101,true,rtsp://visor:clave@192.168.10.101:554/Streaming/Channels/102
+Perímetro este,Exterior,rtsp://visor:clave@192.168.10.102:554/Streaming/Channels/101,true,
+Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?channel=1&amp;subtype=0,true,</code></pre>
+  <p>Una cámara con el mismo nombre que otra ya guardada la sustituye.</p>
+
+  <h3>Opciones de cada cámara</h3>
+  <table class="tbl tbl--wrap">
+    <tr><th>Opción</th><th>Por defecto</th><th>Cuándo cambiarla</th></tr>
+    <tr><td><code>tcp</code></td><td>no (UDP)</td><td>Actívala si hay cortafuegos o NAT de por medio, o si la
+      imagen llega a trozos o con artefactos. En redes de cámaras es lo más fiable.</td></tr>
+    <tr><td><code>latency_ms</code></td><td>200 ms</td><td>Búfer de recepción. Súbelo (500–1000) si la red
+      pierde paquetes; bájalo para menos retardo en redes limpias.</td></tr>
+    <tr><td><code>sub_uri</code></td><td>—</td><td>Dirección del stream secundario (ver abajo).</td></tr>
+  </table>
+
+  <h3>Stream principal y secundario</h3>
+  <ul>
+    <li>Con el secundario dado de alta (el botón <b>Deducir</b> lo rellena para las rutas habituales), el
+      muro elige solo: una ficha de <b>menos de 1280 píxeles de ancho</b> usa el secundario; al agrandarla
+      pasa al principal y al achicarla vuelve. Ahorra red y decodificación sin perder calidad visible.</li>
+    <li>Se puede fijar por ficha: clic derecho → Automático, Principal o Secundario. Se guarda con el
+      layout.</li>
+    <li>Al cambiar de stream, la última imagen se mantiene hasta que llega la nueva (1–2 s).</li>
+  </ul>
+
+  <h3>Comportamiento ante caídas</h3>
+  <ul>
+    <li>Si la cámara deja de mandar, la ficha se pone en rojo oscuro con «SIN SEÑAL · reintentando». <b>Nunca
+      se deja congelada la última imagen</b>.</li>
+    <li>Reintento automático con espera creciente de 1 a 10 s, hasta que vuelve.</li>
+    <li>Una fuente que deja de dar imágenes 5 s sin dar error también se reinicia.</li>
+    <li>Cámaras con un RTSP poco estándar que el cliente principal no abre se reintentan solas con ffmpeg
+      (en el registro: «se prueba con ffmpeg»).</li>
+    <li>El audio y las pistas extra se descartan.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section id="disposicion">
+  <h2>Celdas, rejillas y monitores</h2>
+  <h3>Cuadrícula por monitor</h3>
+  <p>Cada pantalla tiene su cuadrícula de N×N celdas: botones del panel inferior, o <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>4</kbd>
+    con el puntero sobre el monitor en el propio muro.</p>
+  <h3>Fuentes sobre varios monitores</h3>
+  <ul>
+    <li>Estira la ficha por un borde o una esquina: salta a la línea de monitor o de celda más cercana y
+      muestra el resultado, por ejemplo «2×2 pantallas · 3840×2160». Con <kbd>Mayús</kbd>, libre.</li>
+    <li>Una ficha grande conserva su tamaño al moverla y nunca se sale del muro.</li>
+    <li>Las cámaras mantienen su proporción a través de los monitores; las aplicaciones reciben el tamaño
+      completo.</li>
+  </ul>
+  <h3>Rejillas del muro</h3>
+  <p>Dividen <b>todo el muro</b> en filas y columnas (hasta 12×12) con zonas unidas: por ejemplo, una banda
+    superior para un mapa, un bloque de 2×2 para la cámara principal y el resto en celdas. Las zonas pueden
+    cruzar los marcos de los monitores.</p>
+  <ol>
+    <li><b>Nueva…</b> en «Rejillas del muro»: nombre, filas y columnas.</li>
+    <li>Arrastra el ratón sobre varias celdas para unirlas; un clic en una zona unida la separa.</li>
+    <li><b>Guardar</b>, o <b>Guardar y aplicar al muro</b>.</li>
+    <li>Para aplicarla después, arrástrala a la miniatura. Las fichas que ya están no se mueven.</li>
+    <li><b>Por monitor</b> vuelve a las cuadrículas de cada pantalla.</li>
+  </ol>
+  <h3>Colocación de las pantallas</h3>
+  <p>El muro coloca las pantallas en el lienzo como las tenga la configuración de pantallas del sistema:
+    misma posición relativa, mismo desplazamiento y tamaño real de cada monitor. En Linux sigue los cambios
+    con el muro en marcha; en Windows se leen al arrancar. Una pantalla del layout cuyo monitor no está
+    conectado aparece como «(sin monitor)» y no recibe fuentes nuevas.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="marcos">
+  <h2>Compensación de marcos</h2>
+  <p>Sin compensar, una imagen que cruza varios monitores se ve desplazada en cada marco. Con la
+    compensación, la imagen pasa <b>por detrás</b> de los marcos y las líneas siguen rectas; se pierde la
+    franja que tapa cada marco, como en una ventana con montantes.</p>
+  <h3>Calcular el valor</h3>
+  <p>El valor es el número de píxeles de imagen que cabrían en el hueco entre las imágenes de dos monitores
+    vecinos (los dos marcos juntos):</p>
+<pre class="code"><code>píxeles = mm de marco a marco × píxeles de ancho del monitor ÷ mm de ancho de la imagen
+
+<span class="c"># Monitor de videowall 55" 1080p: imagen de 1209 mm, 3,5 mm de marco a marco</span>
+3,5 × 1920 ÷ 1209 ≈ 6 px
+
+<span class="c"># Monitores de oficina 27" 1080p: imagen de 598 mm, 2 × 9 mm de marco</span>
+18 × 1920 ÷ 598 ≈ 58 px</code></pre>
+  <p>Introdúcelo en <b>Marcos → Horiz.</b> (monitores lado a lado) y <b>Vert.</b> (uno encima de otro). Se
+    aplica en caliente. Para ajustarlo a ojo, pon una fuente con líneas rectas (una señal de prueba, una hoja
+    de cálculo) sobre dos monitores y sube el valor hasta que las líneas queden alineadas.</p>
+  <p>Las fichas que ocupan varios monitores se recolocan solas para seguir cubriendo los mismos. El valor se
+    guarda con el layout (<code>"bezel": {"x": 6, "y": 6}</code>).</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="layouts">
+  <h2>Layouts</h2>
+  <p>Un layout es un fichero JSON en la carpeta <code>layouts</code> de la configuración. Se crean con
+    <b>Guardar como…</b> y se cambian con el selector, el menú de la bandeja o la orden
+    <code>load_layout</code>. Al cambiar de layout se sustituyen las fichas, las cuadrículas y la rejilla;
+    los monitores no cambian.</p>
+  <p>Caso típico: un layout por turno o situación (<code>principal</code>, <code>noche</code>,
+    <code>incidencia</code>, <code>visita</code>) y un sistema externo o una tarea programada que los cambia.</p>
+  <h3>Formato</h3>
+<pre class="code"><code>{
+  "canvas": { "width": 3840, "height": 1080 },
+  "bezel":  { "x": 6, "y": 0 },
+  "screens": [
+    { "name": "GPU0 DP-1", "x": 0,    "y": 0, "width": 1920, "height": 1080, "grid": 2 },
+    { "name": "GPU0 DP-2", "x": 1926, "y": 0, "width": 1920, "height": 1080, "grid": 1 }
+  ],
+  "sources": [
+    { "name": "Acceso norte",
+      "kind": { "uri": { "uri": "rtsp://visor:clave@192.168.10.101:554/Streaming/Channels/101",
+                         "tcp": true, "latency_ms": 300,
+                         "sub_uri": "rtsp://visor:clave@192.168.10.101:554/Streaming/Channels/102" } },
+      "x": 0, "y": 0, "width": 960, "height": 540 },
+    { "name": "SCADA · Bombeo",
+      "kind": { "remote": { "protocol": "rdp", "host": "192.168.10.50", "user": "PLANTA\\operador", "password": "…" } },
+      "x": 1926, "y": 0, "width": 1920, "height": 1080 },
+    { "name": "Panel", "kind": { "web": { "url": "https://panel.local", "zoom": 150 } },
+      "x": 960, "y": 0, "width": 960, "height": 540 },
+    { "name": "Procedimiento", "kind": { "document": { "path": "/home/muro/Documentos/arranque.pdf", "page": 2 } },
+      "x": 0, "y": 540, "width": 960, "height": 540 }
+  ]
+}</code></pre>
+  <table class="tbl tbl--wrap">
+    <tr><th>Campo de una fuente</th><th>Significado</th></tr>
+    <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td><td>Rectángulo en píxeles del lienzo.</td></tr>
+    <tr><td><code>stretch</code></td><td><code>true</code> estira el vídeo para llenar la ficha sin bandas negras.</td></tr>
+    <tr><td><code>decode_gpu</code></td><td>Número de la GPU que decodifica esa fuente. Sin él, la que pinta el muro.</td></tr>
+  </table>
+  <p>Tipos de <code>kind</code>: <code>uri</code> (cámaras, vídeos con <code>file:///</code>),
+    <code>v4l2</code> (capturadora en Linux, <code>{"device":"/dev/video0"}</code>), <code>test_h264</code>,
+    <code>app</code> (<code>{"command":"…"}</code>), <code>web</code>, <code>remote</code> y
+    <code>document</code>. Edita los ficheros con el muro cerrado, o guarda desde la interfaz después: el
+    muro reescribe el layout al guardar.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="remotos">
+  <h2>Operadores remotos y usuarios</h2>
+  <h3>Usuarios</h3>
+  <ul>
+    <li>Se gestionan en <b>Usuarios…</b>: crear (nombre, contraseña de al menos 6 caracteres y si es
+      administrador), cambiar contraseña, dar o quitar el permiso de administrador y borrar.</li>
+    <li>Pueden gestionarlos la interfaz del propio muro, siempre, y los operadores remotos administradores.
+      Nadie puede borrarse a sí mismo ni quitarse el permiso, y siempre queda al menos un administrador.</li>
+    <li>Borrar un usuario conectado lo desconecta en el acto.</li>
+    <li>Sin interfaz a mano (Linux): <code>wallc --set-remote-user NOMBRE</code> crea el usuario como
+      administrador, o cambia su contraseña, y pide la contraseña por la terminal.</li>
+  </ul>
+  <table class="tbl tbl--wrap">
+    <tr><th>Permiso</th><th>Operador</th><th>Administrador</th></tr>
+    <tr><td>Manejar el muro, fuentes, layouts, rejillas y marcos</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Gestionar usuarios</td><td>No</td><td>Sí</td></tr>
+    <tr><td>Instalar la licencia</td><td>No</td><td>Sí</td></tr>
+  </table>
+  <h3>Conectarse desde un puesto</h3>
+  <ol>
+    <li>Abre el operador y pulsa <b>Muro…</b> (o en Linux, <code>wallui 192.168.10.20</code>).</li>
+    <li>Introduce la dirección del muro, el usuario y la contraseña. Marca <b>Recordar la contraseña</b> si el
+      puesto es de confianza.</li>
+    <li>La primera vez aparece la <b>huella del certificado</b> del muro. Compárala con la que apunta el
+      registro del muro al arrancar («remoto: … huella del certificado: B9:00:08:…») y pulsa <b>Confiar y
+      conectar</b>.</li>
+  </ol>
+  <p>El operador recuerda la huella. Si un día cambia (porque se reinstaló el muro o se borró su certificado,
+    o porque otro equipo se hace pasar por él), avisa en rojo <b>antes</b> de mandar la contraseña.</p>
+  <p>Desde un puesto remoto todo funciona igual que en el muro. Los exploradores de «Añadir documento» y
+    «Añadir vídeo» recorren las carpetas <b>del equipo del muro</b>.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="protocolo">
+  <h2>Protocolo de control</h2>
+  <p>Todo lo que hace la interfaz del operador lo hace con este protocolo, y cualquier sistema externo
+    puede usarlo igual: un sistema de alarmas, un SCADA, un script programado o una pasarela propia.</p>
+  <h3>Transporte</h3>
+  <ul>
+    <li><b>TCP, un objeto JSON por línea</b>, en UTF-8, terminado en <code>\n</code> (también se acepta
+      <code>\r\n</code>).</li>
+    <li><b>Desde el propio equipo del muro</b>: <code>127.0.0.1:7820</code>, sin autenticación.</li>
+    <li><b>Desde otro equipo</b>: <code>IP-del-muro:7821</code> con TLS. Tras el saludo TLS se manda una
+      línea <code>{"user":"…","password":"…"}</code> y el muro contesta <code>{"ok":true}</code> o
+      <code>{"ok":false,"error":"…"}</code> (un segundo después, si falla). Hay 10 s para completar la
+      entrada. A partir de ahí, el mismo protocolo que en local.</li>
+    <li>El certificado del muro es propio (autofirmado): el cliente lo verifica comparando la huella SHA-256
+      del certificado con la que muestra el registro del muro.</li>
+    <li>Las órdenes que no se entienden se ignoran; el registro del muro lo apunta («control: orden no
+      válida: …»).</li>
+    <li>Al conectar, el muro manda <code>hello</code>, <code>catalog</code>, <code>state</code> y
+      <code>layouts</code>; después, un <code>state</code> nuevo cada vez que cambia el muro.</li>
+  </ul>
+
+  <h3>Órdenes (cliente → muro)</h3>
+  <p>Cada orden lleva su nombre en el campo <code>cmd</code>.</p>
+  <table class="tbl tbl--wrap">
+    <tr><th>Orden</th><th>Campos</th><th>Efecto</th></tr>
+    <tr><td><code>place</code></td><td><code>name</code>, <code>kind</code>, <code>x</code>, <code>y</code></td><td>Pone una fuente en la celda bajo el punto (x, y) del lienzo, o en toda la pantalla si no hay celda.</td></tr>
+    <tr><td><code>move</code></td><td><code>tile</code>, <code>x</code>, <code>y</code></td><td>Mueve una ficha a la celda bajo (x, y); si está ocupada, intercambia.</td></tr>
+    <tr><td><code>set_rect</code></td><td><code>tile</code>, <code>rect</code></td><td>Nueva posición y tamaño <code>{x,y,width,height}</code>. Se mantiene dentro del lienzo y cada borde encaja en el de un monitor o celda a menos de 32 píxeles.</td></tr>
+    <tr><td><code>remove</code></td><td><code>tile</code></td><td>Quita una ficha. Las aplicaciones se cierran.</td></tr>
+    <tr><td><code>grid</code></td><td><code>screen</code>, <code>n</code></td><td>Cuadrícula n×n (1 a 8) en la pantalla <code>screen</code>: su posición en <code>state.screens</code>, empezando en 0.</td></tr>
+    <tr><td><code>apply_grid</code></td><td><code>grid</code></td><td>Aplica una rejilla del muro (<code>name</code>, <code>rows</code>, <code>cols</code>, <code>merged</code>: lista de <code>{row,col,rows,cols}</code> desde 0), o con <code>null</code> vuelve a la de cada monitor.</td></tr>
+    <tr><td><code>add_grid</code> / <code>remove_grid</code></td><td><code>grid</code> / <code>name</code></td><td>Guarda o quita una plantilla de rejilla.</td></tr>
+    <tr><td><code>set_bezel</code></td><td><code>x</code>, <code>y</code></td><td>Compensación de marcos en píxeles (0 a 1000).</td></tr>
+    <tr><td><code>save</code></td><td></td><td>Guarda el muro en el layout actual.</td></tr>
+    <tr><td><code>save_as</code></td><td><code>name</code></td><td>Guarda como layout nuevo (letras, números, espacios, <code>-</code>, <code>_</code>) y lo hace actual.</td></tr>
+    <tr><td><code>load_layout</code></td><td><code>name</code></td><td>Carga un layout.</td></tr>
+    <tr><td><code>set_stream</code></td><td><code>tile</code>, <code>stream</code></td><td><code>auto</code>, <code>main</code> o <code>sub</code>.</td></tr>
+    <tr><td><code>set_page</code></td><td><code>tile</code>, <code>page</code></td><td>Página de un PDF (desde 1).</td></tr>
+    <tr><td><code>add_camera</code> / <code>remove_camera</code></td><td><code>camera</code> / <code>name</code></td><td>Alta o baja en el directorio. <code>camera</code>: <code>name</code>, <code>uri</code> y opcionales <code>zone</code>, <code>tcp</code>, <code>latency_ms</code>, <code>sub_uri</code>.</td></tr>
+    <tr><td><code>import_cameras</code></td><td><code>path</code></td><td>Importa un JSON o CSV del equipo del muro.</td></tr>
+    <tr><td><code>add_document</code> / <code>remove_document</code></td><td><code>path</code> / <code>name</code></td><td>Lista de documentos.</td></tr>
+    <tr><td><code>add_video</code> / <code>remove_video</code></td><td><code>path</code> / <code>name</code></td><td>Lista de vídeos.</td></tr>
+    <tr><td><code>add_remote</code> / <code>remove_remote</code></td><td><code>desktop</code> / <code>name</code></td><td>Escritorios remotos. <code>desktop</code>: <code>name</code>, <code>protocol</code> (<code>rdp</code>/<code>vnc</code>), <code>host</code>, y opcionales <code>user</code>, <code>password</code>, <code>view_only</code>.</td></tr>
+    <tr><td><code>add_web_page</code> / <code>remove_web_page</code></td><td><code>page</code> / <code>name</code></td><td>Páginas web. <code>page</code>: <code>name</code>, <code>url</code>, y opcionales <code>zoom</code> y <code>browser</code> (<code>edge</code>, <code>chrome</code>, <code>brave</code>, <code>chromium</code>, <code>firefox</code>).</td></tr>
+    <tr><td><code>preview</code></td><td><code>width</code></td><td>Pide la imagen en vivo a ese ancho (máx. 3840), o <code>0</code> para dejar de recibirla.</td></tr>
+    <tr><td><code>quit</code></td><td></td><td>Cierra el muro.</td></tr>
+  </table>
+  <p>Tipos de <code>kind</code> (igual que en los layouts):</p>
+<pre class="code"><code>{"uri":{"uri":"rtsp://…","tcp":true,"latency_ms":300,"sub_uri":"rtsp://…","stream":"auto"}}
+{"v4l2":{"device":"/dev/video0"}}
+{"test_h264":{"width":1920,"height":1080}}
+{"app":{"command":"kate -n"}}
+{"web":{"url":"https://…","zoom":150,"browser":"chrome"}}
+{"remote":{"protocol":"rdp","host":"192.168.10.50","user":"usuario","password":"…","view_only":false}}
+{"document":{"path":"C:\\Planos\\planta.pdf","page":1}}</code></pre>
+  <p>Lo más práctico es no escribir el <code>kind</code> a mano: tomarlo del evento <code>catalog</code>,
+    que trae todas las fuentes guardadas con su <code>group</code>, <code>name</code> y <code>kind</code> listos
+    para usar en <code>place</code>.</p>
+
+  <h3>Eventos (muro → cliente)</h3>
+  <p>Cada evento lleva su tipo en el campo <code>event</code>.</p>
+  <table class="tbl tbl--wrap">
+    <tr><th>Evento</th><th>Contenido</th></tr>
+    <tr><td><code>hello</code></td><td><code>version</code> del muro.</td></tr>
+    <tr><td><code>catalog</code></td><td><code>entries[]</code>: <code>group</code>, <code>name</code>, <code>kind</code>.</td></tr>
+    <tr><td><code>state</code></td><td><code>canvas</code> (<code>width</code>, <code>height</code>), <code>bezel</code>, <code>grid</code> (rejilla aplicada o ausente), <code>screens[]</code> (<code>screen</code>: <code>name</code>, <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>grid</code>; y <code>visible</code>) y <code>tiles[]</code> de abajo arriba (<code>id</code>, <code>name</code>, <code>app</code>, <code>rect</code>, <code>signal</code>, y según el caso <code>page</code>, <code>pages</code>, <code>stream</code>, <code>on_sub</code>).</td></tr>
+    <tr><td><code>layouts</code></td><td><code>current</code> y <code>available[]</code>.</td></tr>
+    <tr><td><code>grids</code></td><td>Plantillas de rejilla guardadas.</td></tr>
+    <tr><td><code>preview</code></td><td><code>width</code>, <code>height</code>, <code>jpeg</code> (base64). Solo si se pidió.</td></tr>
+    <tr><td><code>notice</code></td><td><code>message</code>: aviso para el operador (layout guardado, error…).</td></tr>
+  </table>
+  <p><code>signal</code> vale <code>ok</code>, <code>connecting</code> (abriendo, antes de la primera imagen) o
+    <code>lost</code> (sin imágenes; el muro reintenta solo). Un sistema externo puede vigilar este campo para
+    generar su propia alarma de «cámara caída».</p>
+
+  <h3>Probar desde la línea de órdenes</h3>
+<pre class="code"><code><span class="c"># Linux, en el equipo del muro</span>
+(printf '%s\n' '{"cmd":"load_layout","name":"noche"}'; sleep 1) | nc 127.0.0.1 7820 &gt; /dev/null
+
+<span class="c"># Lo mismo con Python, sin depender de la versión de nc</span>
+python3 -c 'import socket,sys,time; s=socket.create_connection(("127.0.0.1",7820)); s.sendall((sys.argv[1]+"\n").encode()); time.sleep(0.5)' '{"cmd":"load_layout","name":"noche"}'
+
+<span class="c"># Ver los eventos que manda el muro (Ctrl+C para salir)</span>
+nc 127.0.0.1 7820</code></pre>
+<pre class="code"><code><span class="c"># Windows PowerShell, en el equipo del muro</span>
+$c = New-Object Net.Sockets.TcpClient('127.0.0.1', 7820)
+$w = New-Object IO.StreamWriter($c.GetStream())
+$w.WriteLine('{"cmd":"load_layout","name":"noche"}'); $w.Flush()
+Start-Sleep -Milliseconds 500; $c.Close()</code></pre>
+  <div class="box box--warn"><b>No cierres la conexión nada más mandar la orden</b>
+    <p>Al conectar, el muro empieza mandando su estado. Si el cliente cierra la conexión en ese mismo
+      instante (por ejemplo, <code>printf … &gt; /dev/tcp/127.0.0.1/7820</code>), la orden puede perderse y
+      el registro dice «no se pudo enviar el estado inicial». Mantén la conexión abierta medio segundo después
+      de la última orden, como en los ejemplos.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="alarmas">
+  <h2>Integración con sistemas de alarmas</h2>
+  <p>WallUI no decide qué mostrar ante una alarma: lo decide el sistema que conoce la alarma (central de
+    intrusión, control de accesos, VMS, SCADA, detección de incendios…) y se lo ordena al muro. El patrón es
+    siempre el mismo:</p>
+  <ol>
+    <li>Llega la alarma con una zona o un detector.</li>
+    <li>Se traduce a una cámara (o página, o escritorio remoto) y a un monitor.</li>
+    <li>Se manda <code>place</code> y, si hace falta, <code>set_rect</code> para ocuparlo entero.</li>
+    <li>Al reconocerse o terminar la alarma, se quita la ficha (<code>remove</code>) o se vuelve al layout
+      habitual (<code>load_layout</code>).</li>
+  </ol>
+  <table class="tbl tbl--wrap">
+    <tr><th>Dónde corre la integración</th><th>Cómo se conecta</th></tr>
+    <tr><td>En el equipo del muro</td><td><code>127.0.0.1:7820</code>, sin contraseña. Lo más sencillo.</td></tr>
+    <tr><td>En otro servidor</td><td><code>IP-del-muro:7821</code> por TLS, con un usuario propio (por ejemplo
+      <code>alarmas</code>, no administrador) y la huella del muro.</td></tr>
+    <tr><td>El sistema de alarmas solo sabe mandar peticiones HTTP</td><td>Una pequeña pasarela HTTP → muro
+      (ejemplo 3) en el equipo del muro o en un servidor.</td></tr>
+  </table>
+
+  <h3>Ejemplo 1 · Librería mínima en Python</h3>
+  <p>Sin dependencias externas (Python 3.8 o posterior). Guárdala como <code>muro.py</code>; los ejemplos
+    siguientes la usan.</p>
+<pre class="code"><code>"""muro.py — cliente mínimo del protocolo de control de WallUI."""
+import hashlib, json, socket, ssl, time
+
+
+class Muro:
+    def __init__(self, sock, pendiente=b""):
+        self.sock, self.buf = sock, pendiente
+        self.state, self.catalog, self.layouts = None, [], None
+        self.sock.settimeout(0.2)
+        self.leer(1.0)                       # al conectar llegan hello, catalog, state y layouts
+
+    # --- conexión -------------------------------------------------------------------
+    @classmethod
+    def local(cls, puerto=7820):
+        """Desde el propio equipo del muro."""
+        return cls(socket.create_connection(("127.0.0.1", puerto), timeout=5))
+
+    @classmethod
+    def remoto(cls, host, usuario, clave, huella, puerto=7821):
+        """Desde otro equipo: TLS, huella del certificado y usuario."""
+        ctx = ssl.create_default_context()
+        ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE   # se comprueba la huella a mano
+        s = ctx.wrap_socket(socket.create_connection((host, puerto), timeout=10))
+        der = s.getpeercert(binary_form=True)
+        if ":".join(f"{b:02X}" for b in hashlib.sha256(der).digest()) != huella.upper():
+            s.close()
+            raise ConnectionError("la huella del muro no coincide: no se manda la contraseña")
+        s.sendall((json.dumps({"user": usuario, "password": clave}) + "\n").encode())
+        datos = b""
+        while b"\n" not in datos:
+            trozo = s.recv(4096)
+            if not trozo:
+                raise ConnectionError("el muro cerró la conexión")
+            datos += trozo
+        linea, resto = datos.split(b"\n", 1)
+        respuesta = json.loads(linea)
+        if not respuesta.get("ok"):
+            raise ConnectionError(respuesta.get("error", "entrada rechazada"))
+        return cls(s, resto)
+
+    def cerrar(self):
+        self.sock.close()
+
+    # --- órdenes y eventos ----------------------------------------------------------
+    def orden(self, **cmd):
+        self.sock.sendall((json.dumps(cmd) + "\n").encode())
+
+    def leer(self, segundos=0.5):
+        """Lee eventos durante unos segundos y guarda el último de cada tipo."""
+        self._procesar()
+        fin = time.time() + segundos
+        while time.time() &lt; fin:
+            try:
+                datos = self.sock.recv(65536)
+            except (socket.timeout, TimeoutError):
+                continue
+            if not datos:
+                raise ConnectionError("el muro cerró la conexión")
+            self.buf += datos
+            self._procesar()
+
+    def _procesar(self):
+        while b"\n" in self.buf:
+            linea, self.buf = self.buf.split(b"\n", 1)
+            ev = json.loads(linea)
+            tipo = ev.get("event")
+            if tipo == "state":
+                self.state = ev
+            elif tipo == "catalog":
+                self.catalog = ev["entries"]
+            elif tipo == "layouts":
+                self.layouts = ev
+            elif tipo == "notice":
+                print("aviso del muro:", ev["message"])
+
+    # --- ayudas ---------------------------------------------------------------------
+    def fuente(self, nombre):
+        """El kind de una fuente guardada (cámara del directorio, página, escritorio…)."""
+        for e in self.catalog:
+            if e["name"] == nombre:
+                return e["kind"]
+        raise KeyError(f"«{nombre}» no está en el catálogo del muro")
+
+    def pantalla(self, i):
+        s = self.state["screens"][i]["screen"]
+        return {"x": s["x"], "y": s["y"], "width": s["width"], "height": s["height"]}
+
+    def fichas(self):
+        return self.state["tiles"] if self.state else []
+
+    def mostrar(self, nombre, pantalla, entera=True, kind=None):
+        """Pone una fuente en una pantalla (entera o en la celda central). Devuelve el id de la ficha."""
+        antes = {t["id"] for t in self.fichas()}
+        r = self.pantalla(pantalla)
+        self.orden(cmd="place", name=nombre, kind=kind or self.fuente(nombre),
+                   x=r["x"] + r["width"] / 2, y=r["y"] + r["height"] / 2)
+        for _ in range(20):                  # espera al estado con la ficha nueva
+            self.leer(0.1)
+            nuevas = [t for t in self.fichas() if t["id"] not in antes and t["name"] == nombre]
+            if nuevas:
+                ficha = nuevas[-1]["id"]
+                if entera:
+                    self.orden(cmd="set_rect", tile=ficha, rect=r)
+                    self.leer(0.2)
+                return ficha
+        raise TimeoutError("el muro no mostró la ficha")
+
+    def quitar(self, ficha):
+        self.orden(cmd="remove", tile=ficha)
+        self.leer(0.2)
+
+    def layout(self, nombre):
+        self.orden(cmd="load_layout", name=nombre)
+        self.leer(0.5)</code></pre>
+
+  <h3>Ejemplo 2 · Alarma desde un script</h3>
+<pre class="code"><code>from muro import Muro
+import time
+
+muro = Muro.local()                                  # en el equipo del muro
+# muro = Muro.remoto("192.168.10.20", "alarmas", "clave-larga",
+#                    "B9:00:08:…")                    # desde otro servidor
+
+# La cámara «Acceso norte» del directorio, a toda la segunda pantalla
+ficha = muro.mostrar("Acceso norte", pantalla=1)
+
+time.sleep(120)                                      # o hasta que se reconozca la alarma
+muro.quitar(ficha)                                   # o: muro.layout("principal")
+muro.cerrar()</code></pre>
+
+  <h3>Ejemplo 3 · Pasarela HTTP para centrales y VMS</h3>
+  <p>Muchas centrales de alarmas, VMS, controles de accesos, Node-RED y SCADA pueden hacer una petición HTTP
+    al dispararse un evento. Esta pasarela recibe <code>POST /alarma</code> con un JSON y maneja el muro.
+    Cada zona tiene su cámara y su monitor; al llegar el fin de la alarma, o pasados 5 minutos, se quita.</p>
+<pre class="code"><code>"""pasarela.py — POST /alarma {"zona": "acceso-norte", "estado": "activa" | "fin"}"""
+import json, threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from muro import Muro
+
+ZONAS = {                       # zona → (fuente del catálogo, pantalla del muro)
+    "acceso-norte":  ("Acceso norte",   1),
+    "perimetro-este": ("Perímetro este", 1),
+    "sala-bombas":   ("Sala de bombas", 2),
+}
+DURACION = 300                  # segundos máximos en pantalla
+activas, cerrojo = {}, threading.Lock()
+
+
+def con_muro(funcion):
+    muro = Muro.local()         # una conexión por evento: sencillo y robusto
+    try:
+        return funcion(muro)
+    finally:
+        muro.cerrar()
+
+
+def fin(zona):
+    with cerrojo:
+        ficha = activas.pop(zona, None)
+    if ficha is not None:
+        con_muro(lambda m: m.quitar(ficha))
+
+
+class Alarmas(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if self.path != "/alarma":
+            return self.send_error(404)
+        datos = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        zona, estado = datos.get("zona"), datos.get("estado", "activa")
+        if zona not in ZONAS:
+            return self.send_error(400, "zona desconocida")
+        if estado == "fin":
+            fin(zona)
+        else:
+            with cerrojo:
+                ya = zona in activas
+            if not ya:
+                fuente, pantalla = ZONAS[zona]
+                ficha = con_muro(lambda m: m.mostrar(fuente, pantalla))
+                with cerrojo:
+                    activas[zona] = ficha
+                threading.Timer(DURACION, fin, args=[zona]).start()
+        self.send_response(204)
+        self.end_headers()
+
+
+ThreadingHTTPServer(("0.0.0.0", 8080), Alarmas).serve_forever()</code></pre>
+<pre class="code"><code><span class="c"># Prueba</span>
+curl -X POST http://192.168.10.20:8080/alarma -d '{"zona":"acceso-norte"}'
+curl -X POST http://192.168.10.20:8080/alarma -d '{"zona":"acceso-norte","estado":"fin"}'</code></pre>
+  <div class="box box--warn"><b>Protege la pasarela</b>
+    <p>Este ejemplo no tiene autenticación. Escúchala solo en la red de seguridad, limita en el cortafuegos
+      qué equipos pueden llamarla (la central de alarmas) o añade un token en una cabecera.</p></div>
+
+  <h3>Ejemplo 4 · Vigilar caídas de cámaras</h3>
+<pre class="code"><code>from muro import Muro
+muro, avisadas = Muro.local(), set()
+while True:
+    muro.leer(1.0)
+    for t in muro.fichas():
+        if t["signal"] == "lost" and t["id"] not in avisadas:
+            avisadas.add(t["id"])
+            print("SIN SEÑAL:", t["name"])         # aquí: correo, SNMP, aviso al SCADA…
+        elif t["signal"] == "ok":
+            avisadas.discard(t["id"])</code></pre>
+
+  <h3>Ejemplo 5 · Layouts por horario</h3>
+<pre class="code"><code><span class="c"># Linux: crontab -e  (día a las 7:00, noche a las 22:00)</span>
+0 7  * * * (printf '%s\n' '{"cmd":"load_layout","name":"principal"}'; sleep 1) | nc 127.0.0.1 7820 &gt;/dev/null
+0 22 * * * (printf '%s\n' '{"cmd":"load_layout","name":"noche"}'; sleep 1)     | nc 127.0.0.1 7820 &gt;/dev/null</code></pre>
+  <p>En Windows, crea una tarea en el <b>Programador de tareas</b> que ejecute un script de PowerShell como el
+    del apartado anterior, con el usuario que tiene abierto el muro.</p>
+
+  <h3>Recomendaciones</h3>
+  <ul>
+    <li>Da de alta las cámaras en el directorio y refiérete a ellas por nombre: si cambia una IP o una
+      contraseña, se corrige en un solo sitio.</li>
+    <li>Reserva un monitor (o una zona de la rejilla) para alarmas, para no tapar lo que vigila el operador.</li>
+    <li>Pon delante del nombre algo que se distinga en el muro, como «ALARMA · Acceso norte»
+      (<code>mostrar(..., kind=muro.fuente("Acceso norte"))</code> con otro <code>name</code>).</li>
+    <li>No guardes el layout con las fichas de alarma puestas; si se guarda, el layout las conservará.</li>
+    <li>Para conexiones remotas, crea un usuario solo para la integración, no administrador, con una
+      contraseña larga.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section id="atajos">
+  <h2>Atajos de teclado</h2>
+  <p>Se usan con el ratón sobre el propio muro.</p>
+  <table class="tbl tbl--wrap">
+    <tr><th>Atajo</th><th>Acción</th></tr>
+    <tr><td>Arrastrar una fuente de vídeo</td><td>Moverla; al soltar encaja en la celda bajo el puntero.</td></tr>
+    <tr><td><kbd>Mayús</kbd> al soltar</td><td>Colocación libre, sin encajar.</td></tr>
+    <tr><td>Rueda</td><td>Agrandar o reducir la fuente.</td></tr>
+    <tr><td><kbd>Alt</kbd> + arrastrar / <kbd>Alt</kbd> + rueda</td><td>Lo mismo sobre una aplicación (sin Alt, el ratón va a la aplicación). Linux.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>4</kbd></td><td>Cuadrícula de la pantalla bajo el puntero.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>S</kbd></td><td>Guardar el layout.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>O</kbd></td><td>Mostrar u ocultar la interfaz del operador.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Q</kbd></td><td>Cerrar el muro. En Windows, <kbd>Alt</kbd>+<kbd>F4</kbd> no lo cierra, a propósito.</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Cerrar el muro, solo si ninguna aplicación tiene el foco (Linux).</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Retroceso</kbd></td><td>Salida de emergencia, siempre (Linux).</td></tr>
+  </table>
+  <p>En Linux, sin ninguna aplicación con el foco, los atajos de Alt funcionan también sin Alt.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="licencia">
+  <h2>Licencia</h2>
+  <ul>
+    <li><b>Perpetua, por equipo</b>, sin límite de monitores, cámaras ni operadores. Cubre todas las
+      versiones publicadas hasta su fecha de «actualizaciones hasta».</li>
+    <li>Sin licencia válida, el muro funciona completo en <b>modo demostración</b>: rótulo «DEMO» en cada
+      monitor y en la barra del operador. Nunca se bloquea.</li>
+  </ul>
+  <h3>Activar</h3>
+  <ol>
+    <li>En el operador, <b>Licencia…</b>: copia el <b>código de solicitud</b> del equipo del muro (por
+      ejemplo <code>5SY2-VPXP-GDHV-…</code>) y envíalo a <a href="mailto:info@wallui.es">info@wallui.es</a>.</li>
+    <li>Recibirás un fichero <code>.lic</code>. En <b>Licencia…</b>, pega su contenido y pulsa
+      <b>Instalar</b>, o <b>Abrir fichero del muro…</b> para elegirlo en las carpetas del equipo del muro. El
+      rótulo desaparece al momento.</li>
+  </ol>
+  <p>Solo pueden instalarla la interfaz del propio muro y los operadores remotos administradores. En Linux
+    también: <code>wallc --license-request</code> (muestra el código) y <code>wallc --set-license
+    fichero.lic</code>.</p>
+  <h3>Cambios de hardware</h3>
+  <p>El código se calcula con varios identificadores del equipo (Linux: identificador de la instalación,
+    disco y tarjeta de red cableada; Windows: placa base e identificador de la instalación). Cambiar una
+    pieza no invalida la licencia; cambiar de equipo o reinstalar el sistema puede hacerlo. En ese caso,
+    pide una licencia nueva con el código nuevo.</p>
+  <h3>Actualizaciones</h3>
+  <p>Una versión publicada después de la fecha de «actualizaciones hasta» vuelve al modo demostración hasta
+    renovar. Antes de actualizar, comprueba la fecha en <b>Licencia…</b>.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="ficheros">
+  <h2>Ficheros y copias de seguridad</h2>
+  <table class="tbl tbl--wrap">
+    <tr><th>Qué</th><th>Linux</th><th>Windows</th></tr>
+    <tr><td>Configuración</td><td><code>~/.config/wall-monitors/</code> (o <code>$XDG_CONFIG_HOME/wall-monitors</code>)</td><td><code>%APPDATA%\wall-monitors\</code></td></tr>
+    <tr><td>Registro del muro</td><td>Salida de <code>wallc</code> (terminal o diario del sistema); con
+      <code>--backend drm</code>, <code>/tmp/wallc.log</code></td><td><code>videowall.log</code> y
+      <code>videowall.anterior.log</code> en la carpeta de configuración (bandeja → <b>Ver el registro</b>)</td></tr>
+    <tr><td>Perfiles de páginas web y escritorios remotos</td><td><code>~/.local/share/wall-monitors/</code></td><td><code>%LOCALAPPDATA%\wall-monitors\</code></td></tr>
+  </table>
+  <p>Contenido de la carpeta de configuración:</p>
+  <table class="tbl tbl--wrap">
+    <tr><th>Fichero</th><th>Contenido</th></tr>
+    <tr><td><code>layouts/*.json</code></td><td>Layouts. <code>principal.json</code> es el que se carga al arrancar.</td></tr>
+    <tr><td><code>cameras.json</code></td><td>Directorio de cámaras (con sus contraseñas).</td></tr>
+    <tr><td><code>documents.json</code>, <code>videos.json</code></td><td>Listas de documentos y vídeos (rutas absolutas).</td></tr>
+    <tr><td><code>remotes.json</code></td><td>Escritorios remotos (con sus contraseñas).</td></tr>
+    <tr><td><code>web.json</code></td><td>Páginas web.</td></tr>
+    <tr><td><code>grids.json</code></td><td>Plantillas de rejilla.</td></tr>
+    <tr><td><code>remote-users.json</code></td><td>Usuarios remotos (contraseñas derivadas con PBKDF2, nunca en claro).</td></tr>
+    <tr><td><code>remote-cert.der</code>, <code>remote-key.der</code></td><td>Certificado y clave de la puerta remota.</td></tr>
+    <tr><td><code>licencia.lic</code></td><td>Licencia instalada.</td></tr>
+    <tr><td><code>wallui.json</code></td><td>Preferencias del operador: último muro, usuario, huellas confiadas y, si se pidió, la contraseña.</td></tr>
+  </table>
+  <h3>Copia y traslado</h3>
+  <ul>
+    <li>Con el muro cerrado, copia la carpeta de configuración entera. Restaurarla en el mismo equipo deja el
+      muro como estaba.</li>
+    <li>Para clonar la configuración en otro muro, copia los layouts y las listas, pero <b>no</b>
+      <code>licencia.lic</code> (es de cada equipo) ni <code>remote-cert.der</code>/<code>remote-key.der</code>
+      (cada muro debe tener su certificado). Revisa los nombres de las pantallas de los layouts si los
+      monitores van en otros conectores.</li>
+    <li>La copia contiene contraseñas de cámaras y escritorios: guárdala en un sitio protegido.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section id="rendimiento">
+  <h2>Rendimiento y dimensionado</h2>
+  <ul>
+    <li><b>Decodificación por GPU.</b> El muro elige para cada GPU el mejor decodificador disponible (VA-API,
+      NVDEC, Direct3D 11/12, Quick Sync…) y pasa al siguiente si uno falla. Sin decodificación por hardware,
+      cada cámara 1080p consume un núcleo de CPU o más.</li>
+    <li><b>Vídeo sin copias</b> (Linux, Intel y AMD): con VA-API en la misma GPU que pinta el muro, el vídeo
+      va del decodificador a la pantalla sin pasar por la CPU. Medido: 4 vídeos 1080p30 con el 21 % de un
+      núcleo, frente al 233 % copiando. El registro lo indica en cada fuente: «→ dmabuf, sin copias» o «→
+      memoria del sistema». En Windows el vídeo llega en NV12 y el color se convierte en la GPU.</li>
+    <li><b>Stream secundario.</b> En muros con muchas cámaras pequeñas, la medida que más ahorra: una cámara
+      2880×1620 en una celda de 960 píxeles se decodifica igual de bien con su secundario a una fracción del
+      coste.</li>
+    <li><b>Varias GPU.</b> Cada fuente puede decodificarse en una GPU distinta (<code>decode_gpu</code> en el
+      layout) para repartir la carga.</li>
+    <li><b>Imagen en vivo para los operadores.</b> Cuesta en torno al 5 % de un núcleo y solo se genera si
+      algún operador la pide y el muro ha cambiado.</li>
+    <li><b>Navegadores.</b> Cada página web es un navegador con su propio perfil y su memoria. Con muchas
+      páginas abiertas, la memoria es el primer límite (16 GB o más).</li>
+    <li><b>Seguimiento.</b> El muro apunta en el registro su consumo de memoria y CPU al minuto de arrancar y
+      cada 10 minutos.</li>
+  </ul>
+  <h3>Herramienta de diagnóstico (Linux)</h3>
+<pre class="code"><code>wallprobe        <span class="c"># GPU, salidas, decodificadores por GPU y capturadoras</span>
+wallprobe -v     <span class="c"># con todos los decodificadores</span>
+wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</span></code></pre>
+</section>
+
+<!-- ================================================================== -->
+<section id="seguridad">
+  <h2>Seguridad</h2>
+  <ul>
+    <li>El puerto 7820 solo acepta conexiones del propio equipo y <b>no pide contraseña</b>: cualquier
+      programa que corra en el equipo del muro puede manejarlo. Usa una cuenta del sistema dedicada al muro y
+      no instales en él software ajeno.</li>
+    <li>La puerta 7821 cifra con TLS y pide usuario y contraseña. Cada contraseña incorrecta tarda un segundo
+      en contestarse, para frenar los intentos.</li>
+    <li>Las contraseñas de los usuarios remotos se guardan derivadas (PBKDF2). Las de cámaras, escritorios
+      remotos y páginas con usuario se guardan tal cual en los ficheros de configuración, porque el muro las
+      necesita para conectarse; en el registro y en la interfaz salen como <code>***</code>.</li>
+    <li>Usa en las cámaras un usuario de solo visualización, nunca el de administración.</li>
+    <li>Separa la red de cámaras de la de operación si puedes, y limita la puerta remota a la interfaz de
+      operación con <code>--remote IP:7821</code>.</li>
+    <li>Comprueba la huella del certificado la primera vez que conectes cada puesto. Un aviso de huella
+      distinta que no tenga explicación (reinstalación) debe investigarse antes de confiar.</li>
+    <li>Borra los usuarios de quien deja de necesitar acceso: se le desconecta al momento.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section id="problemas">
+  <h2>Problemas y soluciones</h2>
+  <p>Antes de nada, mira el <b>registro del muro</b> (ver <a href="#ficheros">Ficheros</a>): casi todos los
+    problemas aparecen ahí en lenguaje claro. En Linux, para verlo en directo, arranca el muro desde una
+    terminal (<code>wallc</code>); para más detalle, <code>RUST_LOG=debug wallc</code>.</p>
+
+  <h3>Arranque e instalación</h3>
+  <div class="fault"><h4>Windows avisa «Windows protegió su PC» o «Editor desconocido»</h4>
+    <p><span>Causa</span>El instalador aún no está firmado digitalmente.</p>
+    <p><span>Solución</span>«Más información» → «Ejecutar de todas formas». Lo mismo ocurre al abrir
+      escritorios remotos RDP la primera vez.</p></div>
+  <div class="fault"><h4>El muro no arranca: «no se pudo abrir el puerto de control 7820»</h4>
+    <p><span>Causa</span>Ya hay un muro abierto (quizá con el arranque automático) u otro programa usa el
+      puerto.</p>
+    <p><span>Solución</span>Busca el icono de WallUI en la bandeja (en Windows puede estar en la flecha «^») y
+      usa ese muro, o ciérralo. Si es otro programa, arranca el muro con <code>--port</code> y otro número.</p></div>
+  <div class="fault"><h4>Linux: el muro no arranca o dice que no hay Wayland</h4>
+    <p><span>Causa</span>La sesión es X11.</p>
+    <p><span>Solución</span>Cierra sesión y elige la sesión Wayland (en Kubuntu, «Plasma (Wayland)»; en Ubuntu,
+      la normal «Ubuntu»).</p></div>
+  <div class="fault"><h4>apt no deja instalar el muro</h4>
+    <p><span>Causa</span>El paquete del muro depende del operador de su misma versión.</p>
+    <p><span>Solución</span>Instala los dos paquetes en la misma orden <code>apt install</code>.</p></div>
+  <div class="fault"><h4>No sé dónde está la interfaz del operador</h4>
+    <p><span>Causa</span>Está minimizada o se cerró.</p>
+    <p><span>Solución</span>Busca la pestaña naranja arriba en el centro de un monitor, pulsa
+      <kbd>Alt</kbd>+<kbd>O</kbd> con el ratón sobre el muro, o clic en el icono de la bandeja.</p></div>
+  <div class="fault"><h4>No puedo cerrar el muro</h4>
+    <p><span>Solución</span><b>Cerrar muro</b> en la interfaz, <kbd>Alt</kbd>+<kbd>Q</kbd>, el menú de la bandeja o,
+      en Linux, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Retroceso</kbd>. En Windows, <kbd>Alt</kbd>+<kbd>F4</kbd> no lo
+      cierra a propósito.</p></div>
+
+  <h3>Monitores y pantallas</h3>
+  <div class="fault"><h4>Las pantallas salen en otro orden que en el muro físico</h4>
+    <p><span>Causa</span>El muro copia la disposición de la configuración de pantallas del sistema.</p>
+    <p><span>Solución</span>Ordena los monitores en la configuración de pantallas del sistema. En Windows,
+      reinicia después el muro.</p></div>
+  <div class="fault"><h4>Una pantalla aparece como «(sin monitor)»</h4>
+    <p><span>Causa</span>El layout se hizo con el monitor en otro conector (otro cable, otra GPU) o el monitor
+      está apagado o desconectado.</p>
+    <p><span>Solución</span>Comprueba el cable y la entrada del monitor. Si el cambio de conector es
+      definitivo, corrige el nombre de la pantalla en el layout (<code>"name"</code>) o crea un layout nuevo.</p></div>
+  <div class="fault"><h4>Las líneas se ven partidas o desplazadas al cruzar los marcos</h4>
+    <p><span>Solución</span>Ajusta <b>Marcos</b> (ver <a href="#marcos">Compensación de marcos</a>).</p></div>
+  <div class="fault"><h4>La imagen sale estirada o con bandas negras</h4>
+    <p><span>Causa</span>El vídeo conserva su proporción por defecto.</p>
+    <p><span>Solución</span>Ajusta la ficha a la proporción de la imagen (16:9) o pon <code>"stretch": true</code>
+      en esa fuente del layout.</p></div>
+
+  <h3>Cámaras</h3>
+  <div class="fault"><h4>La cámara sale «SIN SEÑAL · reintentando»</h4>
+    <p><span>Causas</span>Dirección o ruta incorrecta, usuario o contraseña, cámara apagada, cortafuegos, o la
+      cámara ha llegado a su límite de conexiones simultáneas.</p>
+    <p><span>Solución</span>Prueba la misma dirección con VLC o <code>ffplay</code> desde el equipo del muro.
+      Mira en el registro la línea de esa cámara (el motivo y el tiempo del siguiente reintento). Activa
+      <b>TCP</b>. Cierra otros clientes que estén viendo esa cámara (grabador, navegadores) si tiene pocas
+      conexiones.</p></div>
+  <div class="fault"><h4>La imagen llega a trozos, con manchas grises o verdes</h4>
+    <p><span>Causa</span>Pérdida de paquetes UDP.</p>
+    <p><span>Solución</span>Activa <b>TCP</b> en la cámara. Si persiste, sube <code>latency_ms</code> a 500–1000
+      y revisa la red (dúplex, switch saturado, wifi).</p></div>
+  <div class="fault"><h4>Mucho retardo en la imagen</h4>
+    <p><span>Solución</span>Baja <code>latency_ms</code> (por defecto 200 ms). En la cámara, reduce el GOP
+      (intervalo de fotogramas clave) y desactiva modos de compresión «inteligentes» que alargan el GOP.</p></div>
+  <div class="fault"><h4>La cámara funciona en VLC pero no en el muro</h4>
+    <p><span>Causa</span>Algunas cámaras usan un RTSP poco estándar.</p>
+    <p><span>Solución</span>El muro reintenta solo con ffmpeg («se prueba con ffmpeg» en el registro). En Linux
+      comprueba que <code>ffmpeg</code> está instalado (en Fedora, el completo de RPM Fusion).</p></div>
+  <div class="fault"><h4>El stream secundario no se usa</h4>
+    <p><span>Solución</span>Comprueba que la cámara tiene <b>Secundario</b> en el directorio y que la ficha
+      mide menos de 1280 píxeles de ancho. Mira si la ficha está fijada a «Principal» (clic derecho). Se ve la
+      marca <b>SD</b> cuando va por el secundario.</p></div>
+
+  <h3>Rendimiento</h3>
+  <div class="fault"><h4>CPU muy alta o vídeo a saltos</h4>
+    <p><span>Causa</span>Decodificación por software, o demasiados streams principales.</p>
+    <p><span>Solución</span>Ejecuta <code>wallprobe</code> (Linux) y comprueba que la GPU tiene decodificador de
+      H.264/H.265. Instala los controladores (Linux: VA-API, <code>intel-media-driver</code> para Intel
+      recientes; NVIDIA: el controlador propietario). Da de alta los streams secundarios. Reparte cámaras
+      entre GPU con <code>decode_gpu</code>.</p></div>
+  <div class="fault"><h4>El equipo se queda sin memoria</h4>
+    <p><span>Causa</span>Muchas páginas web o escritorios remotos abiertos.</p>
+    <p><span>Solución</span>Reduce el número de navegadores en el muro, agrupa paneles en una sola página, o
+      amplía la memoria. El registro apunta el consumo cada 10 minutos.</p></div>
+
+  <h3>Operadores remotos</h3>
+  <div class="fault"><h4>«ahí no hay una puerta remota de wallc (¿puerto 7821?)»</h4>
+    <p><span>Causa</span>Puerto equivocado, o se apunta al 7820 desde otro equipo.</p>
+    <p><span>Solución</span>Usa la IP del muro sin puerto, o con <code>:7821</code>.</p></div>
+  <div class="fault"><h4>No conecta: tiempo agotado o conexión rechazada</h4>
+    <p><span>Causas</span>Cortafuegos, red de Windows marcada como Pública, muro arrancado con
+      <code>--no-remote</code>, o la puerta escucha en otra interfaz (<code>--remote</code>).</p>
+    <p><span>Solución</span>Revisa el <a href="#red">cortafuegos</a>. Busca en el registro del muro la línea
+      «remoto: operadores remotos en …» (si el puerto estaba ocupado, el muro arranca igual y lo avisa ahí).
+      Comprueba desde el puesto: <code>Test-NetConnection 192.168.10.20 -Port 7821</code> (PowerShell) o
+      <code>nc -vz 192.168.10.20 7821</code> (Linux).</p></div>
+  <div class="fault"><h4>«El muro no tiene usuarios remotos»</h4>
+    <p><span>Solución</span>Crea al menos uno en la interfaz del propio muro, <b>Usuarios…</b>.</p></div>
+  <div class="fault"><h4>«Usuario o contraseña incorrectos»</h4>
+    <p><span>Solución</span>Desde el muro, en <b>Usuarios…</b>, cambia la contraseña de ese usuario. Si el puesto
+      tenía la contraseña recordada, vuelve a escribirla en <b>Muro…</b>.</p></div>
+  <div class="fault"><h4>Aviso en rojo: la huella del muro ha cambiado</h4>
+    <p><span>Causa</span>Se reinstaló el muro desde cero, se borraron <code>remote-cert.der</code> y
+      <code>remote-key.der</code>, o hay otro equipo haciéndose pasar por el muro.</p>
+    <p><span>Solución</span>Compara la huella nueva con la del registro del muro. Si coinciden y hay una
+      explicación, confía de nuevo; si no, no conectes e investígalo.</p></div>
+  <div class="fault"><h4>Un operador más no puede entrar</h4>
+    <p><span>Causa</span>Ya hay 8 operadores remotos («ya hay 8 operadores» en el registro).</p>
+    <p><span>Solución</span>Cierra operadores que no se usen. La interfaz del propio muro no cuenta.</p></div>
+  <div class="fault"><h4>Aviso naranja «⚠ muro X, interfaz Y»</h4>
+    <p><span>Solución</span>Instala la misma versión en el muro y en los puestos.</p></div>
+  <div class="fault"><h4>La miniatura va lenta o no se actualiza</h4>
+    <p><span>Solución</span>En redes lentas, desactiva <b>En vivo</b>: el control sigue funcionando y la red
+      queda libre. La imagen no se manda con la interfaz minimizada.</p></div>
+  <div class="fault"><h4>«Usuarios…» o «Licencia…» dicen que solo un administrador puede</h4>
+    <p><span>Solución</span>Entra con un usuario administrador o hazlo desde la interfaz del propio muro.</p></div>
+
+  <h3>Páginas web, escritorios remotos y aplicaciones</h3>
+  <div class="fault"><h4>La página web no aparece</h4>
+    <p><span>Causa</span>No hay ningún navegador compatible instalado, o el elegido no está.</p>
+    <p><span>Solución</span>Instala Chromium, Chrome, Brave o Firefox (en Windows, Edge ya viene) o pon
+      «Automático» en la página.</p></div>
+  <div class="fault"><h4>La página pide iniciar sesión cada vez, o quiero cerrar su sesión</h4>
+    <p><span>Solución</span>Inicia sesión una vez con el ratón y el teclado del muro: el perfil de la página la
+      conserva. Para olvidarla, quita la página del muro y borra su carpeta de perfil.</p></div>
+  <div class="fault"><h4>Escritorio remoto en «sin señal · reintentando»</h4>
+    <p><span>Causas</span>Equipo apagado, Escritorio remoto desactivado, Windows Home (no admite RDP), puerto
+      3389/5900 cerrado en su cortafuegos.</p>
+    <p><span>Solución</span>Activa en el destino <b>Configuración → Sistema → Escritorio remoto</b>. Comprueba el
+      puerto desde el muro. En cuanto responda, la ficha se conecta sola.</p></div>
+  <div class="fault"><h4>RDP rechaza el usuario con cuenta de empresa</h4>
+    <p><span>Solución</span>Escribe el usuario con el dominio, <code>DOMINIO\usuario</code> (se ve en
+      <b>Configuración → Cuentas → Tu información</b> del equipo destino).</p></div>
+  <div class="fault"><h4>El escritorio remoto desaparece del muro</h4>
+    <p><span>Causa</span>Alguien inició sesión en ese PC (Windows admite una sola sesión) o se apagó.</p>
+    <p><span>Solución</span>Vuelve a ponerlo cuando el equipo esté libre. Para pantallas que solo se vigilan,
+      VNC con <b>Solo ver</b> no interfiere con el usuario del PC.</p></div>
+  <div class="fault"><h4>VNC: el muro avisa de que el servidor no es compatible</h4>
+    <p><span>Causa</span>RealVNC Server con su cifrado propio.</p>
+    <p><span>Solución</span>En RealVNC: <b>Opciones → Seguridad</b>, autenticación «Contraseña VNC» y cifrado
+      «Preferir desactivado»; o usa TightVNC o UltraVNC. El muro vuelve a mirar cada 30 s y conecta solo.</p></div>
+  <div class="fault"><h4>Una aplicación no aparece en el muro</h4>
+    <p><span>Causas</span>Linux: ya estaba abierta en el escritorio (se abre allí). Navegadores lanzados como
+      aplicación: comparten perfil con el del escritorio. Windows: no abrió ventana en 45 s.</p>
+    <p><span>Solución</span>Ciérrala en el escritorio y ábrela desde el catálogo. Para navegadores, usa una
+      fuente «Página web» (perfil propio automático) o añade <code>--user-data-dir=…</code> a la orden.</p></div>
+  <div class="fault"><h4>Los menús de una aplicación no se cierran al hacer clic fuera (Linux)</h4>
+    <p><span>Solución</span>Ciérralos con <kbd>Esc</kbd> o eligiendo una opción. Es una limitación conocida.</p></div>
+  <div class="fault"><h4>Copiar y pegar entre el muro y el escritorio no funciona (Linux)</h4>
+    <p><span>Causa</span>El portapapeles no se comparte entre el muro y el escritorio.</p></div>
+
+  <h3>Documentos y vídeos</h3>
+  <div class="fault"><h4>Un documento o vídeo pasa a «SIN SEÑAL»</h4>
+    <p><span>Causa</span>El fichero se movió, se renombró o se borró (las listas guardan la ruta absoluta).</p>
+    <p><span>Solución</span>Devuélvelo a su sitio o añádelo de nuevo desde su ubicación actual.</p></div>
+  <div class="fault"><h4>Los PDF no se ven (Linux)</h4>
+    <p><span>Solución</span>Instala <code>poppler-utils</code> (<code>pdftoppm</code>).</p></div>
+  <div class="fault"><h4>No encuentro mis ficheros al añadir un documento desde un puesto remoto</h4>
+    <p><span>Causa</span>El explorador recorre el equipo <b>del muro</b>, que es quien los muestra.</p>
+    <p><span>Solución</span>Copia los ficheros al equipo del muro (o a una carpeta compartida montada en él).</p></div>
+
+  <h3>Licencia</h3>
+  <div class="fault"><h4>Sigue apareciendo «DEMO» tras instalar la licencia</h4>
+    <p><span>Causas</span>La licencia es de otro equipo, está mal copiada, o la versión instalada es posterior a
+      su fecha de «actualizaciones hasta».</p>
+    <p><span>Solución</span><b>Licencia…</b> explica el motivo. Comprueba que el código de solicitud es el de
+      este equipo y la fecha de actualizaciones; si hace falta, pide renovación o vuelve a la versión
+      cubierta.</p></div>
+  <div class="fault"><h4>Volvió a «DEMO» tras cambiar hardware o reinstalar</h4>
+    <p><span>Solución</span>Envía el código de solicitud nuevo a <a href="mailto:info@wallui.es">info@wallui.es</a>.</p></div>
+
+  <h3>Integración</h3>
+  <div class="fault"><h4>Mi sistema no puede conectar al 7820 desde otro servidor</h4>
+    <p><span>Causa</span>El 7820 solo escucha en <code>127.0.0.1</code>.</p>
+    <p><span>Solución</span>Usa la puerta 7821 con TLS y un usuario (ejemplo <code>Muro.remoto</code>), o pon
+      la pasarela en el equipo del muro.</p></div>
+  <div class="fault"><h4>Las órdenes no hacen nada</h4>
+    <p><span>Causas</span>JSON mal formado, falta el salto de línea final, el campo <code>cmd</code> o el tipo
+      de algún campo es incorrecto, o el <code>tile</code> ya no existe.</p>
+    <p><span>Solución</span>Busca «control: orden no válida» en el registro. Cada orden debe ir en una sola
+      línea terminada en <code>\n</code>. Los <code>id</code> de las fichas cambian al cargar un layout: léelos
+      del último <code>state</code>.</p></div>
+  <div class="fault"><h4>La cámara de la alarma sale en una celda y no en toda la pantalla</h4>
+    <p><span>Solución</span><code>place</code> la pone en la celda bajo el punto. Después manda
+      <code>set_rect</code> con el rectángulo de la pantalla (lo hace <code>mostrar()</code> del ejemplo).</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="opciones">
+  <h2>Opciones de arranque</h2>
+  <h3>El muro en Linux: <code>wallc</code></h3>
+  <table class="tbl tbl--wrap">
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>--config CARPETA</code></td><td>Carpeta de los layouts y las listas de fuentes (por defecto <code>~/.config/wall-monitors</code>). Los usuarios remotos, el certificado y la licencia van siempre en la carpeta del usuario.</td></tr>
+    <tr><td><code>--layout FICHERO</code></td><td>Layout a cargar (por defecto <code>layouts/principal.json</code>). Si no existe, se crea con los monitores detectados.</td></tr>
+    <tr><td><code>--backend screens|window|drm</code></td><td><code>screens</code>: una ventana a pantalla completa por monitor dentro del escritorio (lo normal). <code>window</code>: todo el muro reducido en una ventana, para preparar layouts. <code>drm</code>: sin escritorio, para un PC dedicado (experimental).</td></tr>
+    <tr><td><code>--only CONECTOR</code></td><td>Usar solo ese monitor para el muro (se repite), por ejemplo <code>--only DP-1 --only DP-2</code>. Los demás quedan para el escritorio.</td></tr>
+    <tr><td><code>--app "ORDEN"</code></td><td>Lanzar una aplicación más en el muro (se repite).</td></tr>
+    <tr><td><code>--port N</code></td><td>Puerto de control local (por defecto 7820).</td></tr>
+    <tr><td><code>--remote IP:PUERTO</code></td><td>Dirección de la puerta remota (por defecto <code>0.0.0.0:7821</code>).</td></tr>
+    <tr><td><code>--no-remote</code></td><td>No abrir la puerta remota.</td></tr>
+    <tr><td><code>--no-operator</code></td><td>No abrir la interfaz del operador dentro del muro (se maneja desde otros puestos).</td></tr>
+    <tr><td><code>--set-remote-user NOMBRE</code></td><td>Crear ese usuario remoto como administrador (o cambiar su contraseña) y salir.</td></tr>
+    <tr><td><code>--autostart si|no</code></td><td>Activar o quitar el arranque al iniciar sesión, y salir.</td></tr>
+    <tr><td><code>--license-request</code></td><td>Mostrar el estado de la licencia y el código de solicitud, y salir.</td></tr>
+    <tr><td><code>--set-license FICHERO</code></td><td>Instalar una licencia <code>.lic</code> y salir.</td></tr>
+    <tr><td><code>--cameras</code>, <code>--documents</code>, <code>--videos</code>, <code>--remotes</code>, <code>--grids</code>, <code>--web</code></td><td>Usar otro fichero para cada lista.</td></tr>
+  </table>
+  <p>Variables de entorno: <code>RUST_LOG=debug</code> (registro detallado), <code>WALLC_BROWSER=firefox</code>
+    (navegador para las páginas en «Automático»), <code>WALLC_NO_DMABUF=1</code> (desactiva el vídeo sin copias,
+    para comparar).</p>
+  <h3>El muro en Windows: <code>videowall.exe</code></h3>
+  <p>Admite <code>--config</code>, <code>--layout</code>, <code>--port</code>, <code>--remote</code>,
+    <code>--no-remote</code>, <code>--no-operator</code>, <code>--set-remote-user</code>,
+    <code>--license-request</code> y <code>--set-license</code>, con el mismo significado. Se añaden en las propiedades del acceso directo o en la tarea de arranque.</p>
+  <h3>El operador: <code>wallui</code> / <code>wallui.exe</code></h3>
+<pre class="code"><code>wallui                       <span class="c"># el último muro usado (o el local, 127.0.0.1:7820)</span>
+wallui 192.168.10.20         <span class="c"># un muro de la red, por la puerta 7821</span>
+wallui 192.168.10.20:7831    <span class="c"># otra puerta</span></code></pre>
+</section>
+
+<!-- ================================================================== -->
+<section id="glosario">
+  <h2>Glosario</h2>
+  <table class="tbl tbl--wrap">
+    <tr><td><b>Bezel</b></td><td>Marco del monitor. Compensarlo es hacer que la imagen pase por detrás.</td></tr>
+    <tr><td><b>dmabuf</b></td><td>Mecanismo de Linux para compartir imágenes entre el decodificador y la GPU sin copiarlas.</td></tr>
+    <tr><td><b>GOP</b></td><td>Distancia entre fotogramas completos de un vídeo. Un GOP largo ahorra red pero tarda más en mostrar imagen al conectar.</td></tr>
+    <tr><td><b>Huella</b></td><td>Resumen SHA-256 del certificado del muro, que identifica al muro ante los operadores.</td></tr>
+    <tr><td><b>NV12 / P010</b></td><td>Formatos de imagen de los decodificadores de vídeo, de 8 y 10 bits.</td></tr>
+    <tr><td><b>RDP / VNC</b></td><td>Protocolos de escritorio remoto: RDP de Windows; VNC, multiplataforma.</td></tr>
+    <tr><td><b>RTSP / SRT</b></td><td>Protocolos de transmisión de vídeo en directo usados por las cámaras IP y codificadores.</td></tr>
+    <tr><td><b>Stream secundario</b></td><td>Segunda emisión de una cámara, a menor resolución.</td></tr>
+    <tr><td><b>TLS</b></td><td>Cifrado de la conexión entre los operadores remotos y el muro.</td></tr>
+    <tr><td><b>VA-API</b></td><td>Interfaz de decodificación de vídeo por hardware de Intel y AMD en Linux.</td></tr>
+    <tr><td><b>Wayland</b></td><td>Sistema gráfico moderno de Linux, necesario para el muro.</td></tr>
+  </table>
+  <p class="note">¿Algo que no está en este manual? Escríbenos a <a href="mailto:info@wallui.es">info@wallui.es</a>.</p>
+</section>
+
+</article>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
+    <span>© 2026 WallUI. Manual técnico, versión 0.1.4.</span>
+  </div>
+</footer>
+
+</body>
+</html>
