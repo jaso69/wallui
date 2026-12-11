@@ -57,8 +57,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido desde la versión 0.1.4 en Linux y en Windows; donde la 0.1.5 cambia algo,
-    se indica.</p>
+    solución de problemas. Válido para la versión 0.1.5 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del muro tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -180,17 +179,17 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del muro: los dos paquetes juntos (el muro depende del operador de su misma versión)</span>
-sudo apt install ./videowall_0.1.4_amd64.deb ./videowall-operador_0.1.4_amd64.deb
+sudo apt install ./videowall_0.1.5_amd64.deb ./videowall-operador_0.1.5_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.4_amd64.deb</code></pre>
+sudo apt install ./videowall-operador_0.1.5_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstalan con <code>sudo apt remove videowall videowall-operador</code>; la
     configuración del usuario se conserva.</p>
 
   <h3>Fedora</h3>
-<pre class="code"><code>sudo dnf install ./videowall-0.1.4-1.fc44.x86_64.rpm ./videowall-operador-0.1.4-1.fc44.x86_64.rpm</code></pre>
+<pre class="code"><code>sudo dnf install ./videowall-0.1.5-1.fc44.x86_64.rpm ./videowall-operador-0.1.5-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -198,8 +197,8 @@ sudo apt install ./videowall-operador_0.1.4_amd64.deb</code></pre>
 
   <h3>Comprobar la versión</h3>
   <p>El título de la ventana del operador lleva su versión, y al conectarse el muro le dice la suya. Si no
-    coinciden, la barra superior del operador lo avisa en naranja (por ejemplo, «⚠ muro 0.1.3, interfaz
-    0.1.4»). Funciona, pero conviene actualizar los dos.</p>
+    coinciden, la barra superior del operador lo avisa en naranja (por ejemplo, «⚠ muro 0.1.4, interfaz
+    0.1.5»). Funciona, pero conviene actualizar los dos.</p>
 </section>
 
 <!-- ================================================================== -->
@@ -283,13 +282,9 @@ wallui 192.168.10.21 &amp;
 <pre class="code"><code>wallc --config ~/muro-b --port 7830 --remote 0.0.0.0:7831 --only DP-3 --only DP-4</code></pre>
   <p><code>--only</code> reserva para esa instancia solo esos monitores. Los operadores se conectan entonces a
     <code>192.168.10.20:7831</code>.</p>
-  <p>Desde la versión 0.1.5, <code>--config</code> lo separa todo: layouts, listas de fuentes, usuarios
-    remotos, certificado y licencia. Cada instancia necesita entonces su propia licencia en su carpeta, y sus
-    usuarios se crean con <code>--set-remote-user</code> junto con la misma opción <code>--config</code>.</p>
-  <p>En la 0.1.4, <code>--config</code> solo separa los layouts y las listas. Los usuarios remotos, el
-    certificado y la licencia van siempre en la carpeta del usuario del sistema
-    (<code>~/.config/wall-monitors</code> o <code>%APPDATA%\wall-monitors</code>), y las dos instancias los
-    comparten. Para separarlos del todo, ejecuta cada muro con un usuario del sistema distinto.</p>
+  <p><code>--config</code> lo separa todo: layouts, listas de fuentes, usuarios remotos, certificado y
+    licencia. Cada instancia necesita su propia licencia en su carpeta, y sus usuarios se crean con
+    <code>--set-remote-user</code> junto con la misma opción <code>--config</code>.</p>
 
   <h3>Cortafuegos</h3>
   <table class="tbl tbl--wrap">
@@ -731,13 +726,11 @@ $c = New-Object Net.Sockets.TcpClient('127.0.0.1', 7820)
 $w = New-Object IO.StreamWriter($c.GetStream())
 $w.WriteLine('{"cmd":"load_layout","name":"noche"}'); $w.Flush()
 Start-Sleep -Milliseconds 500; $c.Close()</code></pre>
-  <div class="box box--warn"><b>Clientes que cierran nada más mandar la orden</b>
-    <p>Al conectar, el muro empieza mandando su estado. Desde la versión 0.1.5, si el cliente cierra la
-      conexión en ese mismo instante (por ejemplo, <code>printf … &gt; /dev/tcp/127.0.0.1/7820</code>), el muro
-      lee igualmente sus órdenes; el registro dice «ya no escucha; se leen sus órdenes sin contestarle».</p>
-    <p>En la 0.1.4 esas órdenes se pierden («no se pudo enviar el estado inicial» en el registro). Para que
-      funcione con cualquier versión, mantén la conexión abierta medio segundo después de la última orden,
-      como en los ejemplos.</p></div>
+  <div class="box"><b>Clientes que solo mandan órdenes</b>
+    <p>Un script puede mandar su orden y cerrar la conexión en el acto (por ejemplo,
+      <code>printf '%s\n' '{"cmd":"load_layout","name":"noche"}' &gt; /dev/tcp/127.0.0.1/7820</code>): el muro
+      lee igualmente sus órdenes, sin contestarle, y el registro dice «ya no escucha; se leen sus órdenes sin
+      contestarle».</p></div>
 </section>
 
 <!-- ================================================================== -->
@@ -1052,9 +1045,7 @@ while True:
       <code>videowall.anterior.log</code> en la carpeta de configuración (bandeja → <b>Ver el registro</b>)</td></tr>
     <tr><td>Perfiles de páginas web y escritorios remotos</td><td><code>~/.local/share/wall-monitors/</code></td><td><code>%LOCALAPPDATA%\wall-monitors\</code></td></tr>
   </table>
-  <p>Si el muro arranca con <code>--config CARPETA</code>, todo lo de la tabla siguiente va en esa carpeta
-    (desde la 0.1.5; en la 0.1.4, los usuarios remotos, el certificado y la licencia siguen en la del
-    usuario).</p>
+  <p>Si el muro arranca con <code>--config CARPETA</code>, todo lo de la tabla siguiente va en esa carpeta.</p>
   <p>Contenido de la carpeta de configuración:</p>
   <table class="tbl tbl--wrap">
     <tr><th>Fichero</th><th>Contenido</th></tr>
@@ -1310,11 +1301,10 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
       la pasarela en el equipo del muro.</p></div>
   <div class="fault"><h4>Las órdenes no hacen nada</h4>
     <p><span>Causas</span>JSON mal formado, falta el salto de línea final, el campo <code>cmd</code> o el tipo
-      de algún campo es incorrecto, el <code>tile</code> ya no existe o, en la versión 0.1.4, el cliente cerró
-      la conexión nada más escribir («no se pudo enviar el estado inicial»).</p>
+      de algún campo es incorrecto, o el <code>tile</code> ya no existe.</p>
     <p><span>Solución</span>Busca «control: orden no válida» en el registro. Cada orden debe ir en una sola
       línea terminada en <code>\n</code>. Los <code>id</code> de las fichas cambian al cargar un layout: léelos
-      del último <code>state</code>. Con la 0.1.4, espera medio segundo antes de cerrar la conexión.</p></div>
+      del último <code>state</code>.</p></div>
   <div class="fault"><h4>La cámara de la alarma sale en una celda y no en toda la pantalla</h4>
     <p><span>Solución</span><code>place</code> la pone en la celda bajo el punto. Después manda
       <code>set_rect</code> con el rectángulo de la pantalla (lo hace <code>mostrar()</code> del ejemplo).</p></div>
@@ -1326,7 +1316,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
   <h3>El muro en Linux: <code>wallc</code></h3>
   <table class="tbl tbl--wrap">
     <tr><th>Opción</th><th>Qué hace</th></tr>
-    <tr><td><code>--config CARPETA</code></td><td>Carpeta de configuración (por defecto <code>~/.config/wall-monitors</code>). Desde la 0.1.5 incluye los usuarios remotos, el certificado y la licencia, también para <code>--set-remote-user</code>, <code>--license-request</code> y <code>--set-license</code>; en la 0.1.4 esos tres van siempre en la carpeta del usuario.</td></tr>
+    <tr><td><code>--config CARPETA</code></td><td>Carpeta de configuración (por defecto <code>~/.config/wall-monitors</code>), con los usuarios remotos, el certificado y la licencia; también para <code>--set-remote-user</code>, <code>--license-request</code> y <code>--set-license</code>.</td></tr>
     <tr><td><code>--layout FICHERO</code></td><td>Layout a cargar (por defecto <code>layouts/principal.json</code>). Si no existe, se crea con los monitores detectados.</td></tr>
     <tr><td><code>--backend screens|window|drm</code></td><td><code>screens</code>: una ventana a pantalla completa por monitor dentro del escritorio (lo normal). <code>window</code>: todo el muro reducido en una ventana, para preparar layouts. <code>drm</code>: sin escritorio, para un PC dedicado (experimental).</td></tr>
     <tr><td><code>--only CONECTOR</code></td><td>Usar solo ese monitor para el muro (se repite), por ejemplo <code>--only DP-1 --only DP-2</code>. Los demás quedan para el escritorio.</td></tr>
@@ -1379,7 +1369,7 @@ wallui 192.168.10.20:7831    <span class="c"># otra puerta</span></code></pre>
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
-    <span>© 2026 WallUI. Manual técnico, versión 0.1.4.</span>
+    <span>© 2026 WallUI. Manual técnico, versión 0.1.5.</span>
   </div>
 </footer>
 
