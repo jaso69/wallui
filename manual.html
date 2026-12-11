@@ -38,6 +38,7 @@
     <li><a href="#disposicion">Celdas, rejillas y monitores</a></li>
     <li><a href="#marcos">Compensación de marcos</a></li>
     <li><a href="#layouts">Layouts</a></li>
+    <li><a href="#botoneras">Botoneras (Stream Deck)</a></li>
     <li><a href="#remotos">Operadores remotos y usuarios</a></li>
     <li><a href="#protocolo">Protocolo de control</a></li>
     <li><a href="#alarmas">Integración con alarmas</a></li>
@@ -57,7 +58,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.5 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.6 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del muro tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -600,6 +601,54 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <code>app</code> (<code>{"command":"…"}</code>), <code>web</code>, <code>remote</code> y
     <code>document</code>. Edita los ficheros con el muro cerrado, o guarda desde la interfaz después: el
     muro reescribe el layout al guardar.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="botoneras">
+  <h2>Botoneras (Stream Deck)</h2>
+  <p>Desde la versión 0.1.6, un botón puede cargar un layout con una sola orden:</p>
+<pre class="code"><code>wallui --layout=principal</code></pre>
+  <p>Carga ese layout en el muro del mismo equipo y termina, sin abrir la interfaz del operador. No pide
+    usuario ni contraseña, porque habla con el muro por el puerto local 7820. Por eso la botonera tiene que
+    estar conectada al <b>PC del muro</b>. Da igual que el nombre se escriba con mayúsculas o minúsculas.</p>
+
+  <h3>Configurar un botón en Windows</h3>
+  <ol>
+    <li>Guarda el layout en el muro con <b>Guardar como…</b> (por ejemplo, <code>principal</code>).</li>
+    <li>Abre el Bloc de notas y escribe esta línea, con el nombre del layout al final:
+<pre class="code"><code>@start "" "C:\Program Files\WallUI\wallui.exe" --layout=principal</code></pre></li>
+    <li>Guárdalo con un nombre acabado en <code>.cmd</code>, por ejemplo
+      <code>C:\WallUI\botones\principal.cmd</code>. En «Tipo», elige «Todos los archivos» para que el Bloc
+      de notas no añada <code>.txt</code>.</li>
+    <li>En el programa de Stream Deck, arrastra la acción <b>Sistema → Abrir</b> a un botón y, en
+      «Aplicación/Archivo», elige ese fichero.</li>
+    <li>Ponle título e icono al botón. Para otro layout, copia el fichero y cambia el nombre del final.</li>
+  </ol>
+  <p>Al pulsar el botón puede verse un instante una ventana negra que se cierra sola. Es normal.</p>
+
+  <h3>Qué pasa al pulsar</h3>
+  <table class="tbl tbl--wrap">
+    <tr><th>Situación</th><th>Qué se ve</th></tr>
+    <tr><td>Todo bien</td><td>El muro cambia de layout. No aparece ninguna ventana.</td></tr>
+    <tr><td>El layout no existe</td><td>«No hay ningún layout llamado «…»», con la lista de layouts guardados.</td></tr>
+    <tr><td>El muro está cerrado</td><td>«El muro no está abierto en este equipo. Ábrelo (icono «WallUI») y vuelve a pulsar el botón.»</td></tr>
+    <tr><td>El muro no contesta</td><td>«El muro no contesta. Espera un momento y vuelve a pulsar el botón.»</td></tr>
+  </table>
+  <p>Los avisos salen en una ventana pequeña con un botón «Aceptar»; también se cierra con Intro o Esc.</p>
+
+  <h3>Detalles técnicos</h3>
+  <ul>
+    <li>También vale <code>wallui --layout principal</code>, y entre comillas si el nombre lleva espacios:
+      <code>--layout="turno noche"</code>.</li>
+    <li>Código de salida: 0 si el muro confirma el layout y 1 si no, útil para tareas programadas.</li>
+    <li>Si el muro usa otro puerto de control, se añade al final: <code>wallui --layout=principal 127.0.0.1:7830</code>.
+      Una dirección de otro equipo se rechaza.</li>
+    <li>En Linux es igual (<code>wallui --layout=principal</code>). Elgato no tiene programa para Linux;
+      <a href="https://flathub.org/apps/com.core447.StreamController">StreamController</a> maneja las Stream Deck
+      y puede ejecutar una orden en cada botón.</li>
+    <li>Para botones que hagan otras cosas (poner una cámara concreta, cambiar una rejilla), usa el
+      <a href="#protocolo">protocolo de control</a>, como en <a href="#alarmas">Integración con alarmas</a>.</li>
+  </ul>
 </section>
 
 <!-- ================================================================== -->
@@ -1308,6 +1357,12 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
   <div class="fault"><h4>La cámara de la alarma sale en una celda y no en toda la pantalla</h4>
     <p><span>Solución</span><code>place</code> la pone en la celda bajo el punto. Después manda
       <code>set_rect</code> con el rectángulo de la pantalla (lo hace <code>mostrar()</code> del ejemplo).</p></div>
+  <div class="fault"><h4>El botón de la Stream Deck no hace nada</h4>
+    <p><span>Causas</span>El fichero se guardó como <code>.cmd.txt</code>, la ruta de <code>wallui.exe</code> no
+      es la de la instalación, o la botonera está en otro equipo.</p>
+    <p><span>Solución</span>Haz doble clic en el <code>.cmd</code>: si el muro cambia, el fallo está en la
+      configuración del botón. Activa «Extensiones de nombre de archivo» en el Explorador para ver la extensión
+      real. Ver <a href="#botoneras">Botoneras</a>.</p></div>
 </section>
 
 <!-- ================================================================== -->
@@ -1341,7 +1396,8 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
   <h3>El operador: <code>wallui</code> / <code>wallui.exe</code></h3>
 <pre class="code"><code>wallui                       <span class="c"># el último muro usado (o el local, 127.0.0.1:7820)</span>
 wallui 192.168.10.20         <span class="c"># un muro de la red, por la puerta 7821</span>
-wallui 192.168.10.20:7831    <span class="c"># otra puerta</span></code></pre>
+wallui 192.168.10.20:7831    <span class="c"># otra puerta</span>
+wallui --layout=principal    <span class="c"># carga un layout en el muro de este PC y termina (botoneras)</span></code></pre>
 </section>
 
 <!-- ================================================================== -->
@@ -1369,7 +1425,7 @@ wallui 192.168.10.20:7831    <span class="c"># otra puerta</span></code></pre>
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
-    <span>© 2026 WallUI. Manual técnico, versión 0.1.5.</span>
+    <span>© 2026 WallUI. Manual técnico, versión 0.1.6.</span>
   </div>
 </footer>
 
