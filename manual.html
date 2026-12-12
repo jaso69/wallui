@@ -1089,9 +1089,11 @@ while True:
   <table class="tbl tbl--wrap">
     <tr><th>Qué</th><th>Linux</th><th>Windows</th></tr>
     <tr><td>Configuración</td><td><code>~/.config/wall-monitors/</code> (o <code>$XDG_CONFIG_HOME/wall-monitors</code>)</td><td><code>%APPDATA%\wall-monitors\</code></td></tr>
-    <tr><td>Registro del muro</td><td>Salida de <code>wallc</code> (terminal o diario del sistema); con
-      <code>--backend drm</code>, <code>/tmp/wallc.log</code></td><td><code>videowall.log</code> y
+    <tr><td>Registro del muro</td><td><code>videowall.log</code> y <code>videowall.anterior.log</code>
+      en la carpeta de configuración (además de la salida de <code>wallc</code>)</td><td><code>videowall.log</code> y
       <code>videowall.anterior.log</code> en la carpeta de configuración (bandeja → <b>Ver el registro</b>)</td></tr>
+    <tr><td colspan="3">El registro tiene un tope de 10 MB: al llegar, o al arrancar el muro, el actual pasa a
+      <code>videowall.anterior.log</code> (sustituyendo al que hubiera) y empieza uno nuevo.</td></tr>
     <tr><td>Perfiles de páginas web y escritorios remotos</td><td><code>~/.local/share/wall-monitors/</code></td><td><code>%LOCALAPPDATA%\wall-monitors\</code></td></tr>
   </table>
   <p>Si el muro arranca con <code>--config CARPETA</code>, todo lo de la tabla siguiente va en esa carpeta.</p>
