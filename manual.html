@@ -178,6 +178,12 @@
   <p>El instalador del operador deja la interfaz en <code>C:\Program Files\WallUI operador</code>, con su
     acceso en el menú Inicio y (opcional) en el escritorio. No abre nada en el cortafuegos.</p>
 
+  <div class="box box--warn"><b>Linux: los dos paquetes a la vez, desde la terminal</b>
+    <p>El paquete del muro depende del operador de su misma versión. Instálalos juntos con <code>apt</code> o
+      <code>dnf</code>, como abajo, también al actualizar. Si se abre solo el del muro con Discover o el Centro de
+      aplicaciones, falla con un error genérico («Ha ocurrido un problema durante el proceso de actualización o
+      de instalación») porque no encuentra el del operador.</p></div>
+
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del muro: los dos paquetes juntos (el muro depende del operador de su misma versión)</span>
 sudo apt install ./videowall_0.1.5_amd64.deb ./videowall-operador_0.1.5_amd64.deb

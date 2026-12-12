@@ -395,17 +395,31 @@
         <div class="dl__col">
           <h3>Ubuntu / Kubuntu</h3>
           <a class="dl__item" data-asset="^videowall_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Muro</b><span>Necesita también el paquete del operador.</span><em>.deb</em></a>
+            <b>Muro</b><span>Descarga también el operador e instala los dos juntos.</span><em>.deb</em></a>
           <a class="dl__item" data-asset="^videowall-operador_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
             <b>Operador</b><span>Solo, o junto al muro.</span><em>.deb</em></a>
         </div>
         <div class="dl__col">
           <h3>Fedora</h3>
           <a class="dl__item" data-asset="^videowall-[0-9][^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Muro</b><span>Necesita también el paquete del operador.</span><em>.rpm</em></a>
+            <b>Muro</b><span>Descarga también el operador e instala los dos juntos.</span><em>.rpm</em></a>
           <a class="dl__item" data-asset="^videowall-operador-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
             <b>Operador</b><span>Solo, o junto al muro.</span><em>.rpm</em></a>
         </div>
+      </div>
+      <div class="linux-install">
+        <h3>Instalar en Linux</h3>
+        <p>En el equipo del muro hacen falta <b>los dos paquetes, muro y operador, de la misma versión</b>, y se
+          instalan juntos desde una terminal, en la carpeta donde se descargaron. Abrir solo el del muro con
+          Discover o el Centro de aplicaciones falla con un error genérico, porque no encuentra el del operador.</p>
+<pre class="code"><code><span class="c"># Ubuntu / Kubuntu</span>
+sudo apt install ./videowall_*_amd64.deb ./videowall-operador_*_amd64.deb
+
+<span class="c"># Fedora</span>
+sudo dnf install ./videowall-*.x86_64.rpm</code></pre>
+        <p class="note">Para actualizar, igual: descarga los dos de la versión nueva y ejecuta el mismo comando
+          (deja en la carpeta solo los de esa versión). En un puesto que solo maneja el muro basta el paquete del
+          operador.</p>
       </div>
       <div class="req">
         <h3>Requisitos</h3>
