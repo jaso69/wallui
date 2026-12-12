@@ -395,36 +395,22 @@
         <div class="dl__col">
           <h3>Ubuntu / Kubuntu</h3>
           <a class="dl__item" data-asset="^videowall_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Muro</b><span>Descarga también el operador e instala los dos juntos.</span><em>.deb</em></a>
+            <b>Muro</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.deb</em></a>
           <a class="dl__item" data-asset="^videowall-operador_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Operador</b><span>Solo, o junto al muro.</span><em>.deb</em></a>
+            <b>Solo operador</b><span>Para manejar un muro desde otro puesto.</span><em>.deb</em></a>
         </div>
         <div class="dl__col">
           <h3>Fedora</h3>
           <a class="dl__item" data-asset="^videowall-[0-9][^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Muro</b><span>Descarga también el operador e instala los dos juntos.</span><em>.rpm</em></a>
+            <b>Muro</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.rpm</em></a>
           <a class="dl__item" data-asset="^videowall-operador-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Operador</b><span>Solo, o junto al muro.</span><em>.rpm</em></a>
+            <b>Solo operador</b><span>Para manejar un muro desde otro puesto.</span><em>.rpm</em></a>
         </div>
-      </div>
-      <div class="linux-install">
-        <h3>Instalar en Linux</h3>
-        <p>En el equipo del muro hacen falta <b>los dos paquetes, muro y operador, de la misma versión</b>, y se
-          instalan juntos desde una terminal, en la carpeta donde se descargaron. Abrir solo el del muro con
-          Discover o el Centro de aplicaciones falla con un error genérico, porque no encuentra el del operador.</p>
-<pre class="code"><code><span class="c"># Ubuntu / Kubuntu</span>
-sudo apt install ./videowall_*_amd64.deb ./videowall-operador_*_amd64.deb
-
-<span class="c"># Fedora</span>
-sudo dnf install ./videowall-*.x86_64.rpm</code></pre>
-        <p class="note">Para actualizar, igual: descarga los dos de la versión nueva y ejecuta el mismo comando
-          (deja en la carpeta solo los de esa versión). En un puesto que solo maneja el muro basta el paquete del
-          operador.</p>
       </div>
       <div class="req">
         <h3>Requisitos</h3>
         <ul>
-          <li><b>Linux:</b> sesión Wayland (la normal en Ubuntu, Kubuntu y Fedora). Los paquetes instalan solos GStreamer y ffmpeg.</li>
+          <li><b>Linux:</b> sesión Wayland (la normal en Ubuntu, Kubuntu y Fedora). Los paquetes se instalan con doble clic (Discover o el Centro de aplicaciones) o con apt o dnf, y traen solos GStreamer y ffmpeg. En el PC del muro basta el paquete del muro: lleva el operador.</li>
           <li><b>Windows:</b> Windows de 64 bits (probado en Windows 11). Todo lo necesario va dentro del instalador.</li>
           <li><b>GPU:</b> Intel, NVIDIA o AMD; para muchas cámaras, una con decodificación de vídeo por hardware.</li>
           <li><b>Escritorios remotos:</b> en Linux, Remmina (se instala como recomendado); en Windows, el Escritorio remoto del sistema y, para VNC, TightVNC.</li>

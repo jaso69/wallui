@@ -147,7 +147,8 @@
   <table class="tbl tbl--wrap">
     <tr><th>Instalador</th><th>Dónde se instala</th></tr>
     <tr><td><code>videowall-VERSIÓN-instalador.exe</code><br><code>videowall_VERSIÓN_amd64.deb</code><br><code>videowall-VERSIÓN-1.fc44.x86_64.rpm</code></td>
-      <td>En el <b>equipo del muro</b>. Lleva el muro y su propia interfaz del operador.</td></tr>
+      <td>En el <b>equipo del muro</b>. Lleva el muro y su propia interfaz del operador: no hace falta el
+        otro.</td></tr>
     <tr><td><code>videowall-operador-VERSIÓN-instalador.exe</code><br><code>videowall-operador_VERSIÓN_amd64.deb</code><br><code>videowall-operador-VERSIÓN-1.fc44.x86_64.rpm</code></td>
       <td>En los <b>puestos de operador</b> que manejan el muro por la red. Solo la interfaz, sin
         decodificadores ni nada del muro.</td></tr>
@@ -178,25 +179,31 @@
   <p>El instalador del operador deja la interfaz en <code>C:\Program Files\WallUI operador</code>, con su
     acceso en el menú Inicio y (opcional) en el escritorio. No abre nada en el cortafuegos.</p>
 
-  <div class="box box--warn"><b>Linux: los dos paquetes a la vez, desde la terminal</b>
-    <p>El paquete del muro depende del operador de su misma versión. Instálalos juntos con <code>apt</code> o
-      <code>dnf</code>, como abajo, también al actualizar. Si se abre solo el del muro con Discover o el Centro de
-      aplicaciones, falla con un error genérico («Ha ocurrido un problema durante el proceso de actualización o
-      de instalación») porque no encuentra el del operador.</p></div>
+  <p>En Linux, cada equipo lleva <b>un solo paquete</b>, que se instala con doble clic (Discover o el Centro de
+    aplicaciones) o desde la terminal, como abajo. Para actualizar, instala el de la versión nueva igual.</p>
+  <div class="box box--warn"><b>Linux: en el equipo del muro, solo el paquete del muro</b>
+    <p>El paquete del muro ya lleva la interfaz del operador, y los dos no pueden estar instalados a la vez. Al
+      actualizar desde la 0.1.7 o anteriores, que eran dos paquetes, el del muro quita solo el del operador
+      antiguo. No instales después el del operador en ese equipo: apt propondría quitar el muro y dnf lo
+      rechaza.</p></div>
 
   <h3>Ubuntu y Kubuntu</h3>
-<pre class="code"><code><span class="c"># Equipo del muro: los dos paquetes juntos (el muro depende del operador de su misma versión)</span>
-sudo apt install ./videowall_0.1.5_amd64.deb ./videowall-operador_0.1.5_amd64.deb
+<pre class="code"><code><span class="c"># Equipo del muro (lleva también la interfaz del operador)</span>
+sudo apt install ./videowall_0.1.8_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.5_amd64.deb</code></pre>
+sudo apt install ./videowall-operador_0.1.8_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
-    operador</b>. Se desinstalan con <code>sudo apt remove videowall videowall-operador</code>; la
+    operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
     configuración del usuario se conserva.</p>
 
   <h3>Fedora</h3>
-<pre class="code"><code>sudo dnf install ./videowall-0.1.5-1.fc44.x86_64.rpm ./videowall-operador-0.1.5-1.fc44.x86_64.rpm</code></pre>
+<pre class="code"><code><span class="c"># Equipo del muro (lleva también la interfaz del operador)</span>
+sudo dnf install ./videowall-0.1.8-1.fc44.x86_64.rpm
+
+<span class="c"># Puesto de operador</span>
+sudo dnf install ./videowall-operador-0.1.8-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -1200,9 +1207,11 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
     <p><span>Causa</span>La sesión es X11.</p>
     <p><span>Solución</span>Cierra sesión y elige la sesión Wayland (en Kubuntu, «Plasma (Wayland)»; en Ubuntu,
       la normal «Ubuntu»).</p></div>
-  <div class="fault"><h4>apt no deja instalar el muro</h4>
-    <p><span>Causa</span>El paquete del muro depende del operador de su misma versión.</p>
-    <p><span>Solución</span>Instala los dos paquetes en la misma orden <code>apt install</code>.</p></div>
+  <div class="fault"><h4>Linux: al instalar el operador, apt quiere quitar el muro (o dnf no lo instala)</h4>
+    <p><span>Causa</span>El paquete del muro ya lleva la interfaz del operador, y los dos no pueden estar
+      instalados a la vez.</p>
+    <p><span>Solución</span>En el equipo del muro no hace falta el del operador: cancela, o, si se quitó el
+      muro, vuelve a instalar su paquete.</p></div>
   <div class="fault"><h4>No sé dónde está la interfaz del operador</h4>
     <p><span>Causa</span>Está minimizada o se cerró.</p>
     <p><span>Solución</span>Busca la pestaña naranja arriba en el centro de un monitor, pulsa
