@@ -325,7 +325,7 @@ wallui 192.168.10.21 &amp;
     <tr><td>Estado de la conexión</td><td>«Conectado a …» en verde, o el motivo por el que no conecta.</td></tr>
     <tr><td>Muro…</td><td>Elegir a qué muro conectarse (dirección, usuario y contraseña).</td></tr>
     <tr><td>Usuarios…</td><td>Gestionar los usuarios remotos (solo el propio muro o un administrador).</td></tr>
-    <tr><td>Licencia…</td><td>Estado de la licencia, código de solicitud e instalación del fichero
+    <tr><td>Licencia…</td><td>Estado de la licencia, activación con la clave e instalación del fichero
       <code>.lic</code>.</td></tr>
     <tr><td>En vivo</td><td>Muestra la imagen real del muro en la miniatura. Desactívala si la red hasta el
       muro es lenta: el muro deja de mandarla.</td></tr>
@@ -1076,24 +1076,32 @@ while True:
       monitor y en la barra del operador. Nunca se bloquea.</li>
   </ul>
   <h3>Activar</h3>
+  <p>Con cada licencia recibes una <b>clave de activación</b> (<code>WUI-XXXX-XXXX-XXXX-XXXX-X</code>), una por
+    equipo. La primera vez que se usa queda ligada a ese equipo. Necesita WallUI 0.1.9 o posterior.</p>
   <ol>
-    <li>En el operador, <b>Licencia…</b>: copia el <b>código de solicitud</b> del equipo del muro (por
-      ejemplo <code>5SY2-VPXP-GDHV-…</code>) y envíalo a <a href="mailto:info@wallui.es">info@wallui.es</a>.</li>
-    <li>Recibirás un fichero <code>.lic</code>. En <b>Licencia…</b>, pega su contenido y pulsa
-      <b>Instalar</b>, o <b>Abrir fichero del muro…</b> para elegirlo en las carpetas del equipo del muro. El
-      rótulo desaparece al momento.</li>
+    <li>En el operador, <b>Licencia…</b> → <b>Activar con clave</b>: escribe la clave y pulsa <b>Activar</b>.
+      La licencia se pide por internet desde el equipo del operador (el del muro no necesita conexión) y se
+      instala sola. El rótulo desaparece al momento.</li>
+    <li>Si el equipo del operador tampoco tiene internet, aparece un <b>código QR</b>: ábrelo con el móvil (o
+      escribe la dirección en cualquier equipo), descarga el fichero <code>licencia.lic</code> y, en
+      <b>Licencia…</b>, pega su contenido y pulsa <b>Instalar</b>, o <b>Abrir fichero del muro…</b> para
+      elegirlo en las carpetas del equipo del muro.</li>
   </ol>
-  <p>Solo pueden instalarla la interfaz del propio muro y los operadores remotos administradores. En Linux
-    también: <code>wallc --license-request</code> (muestra el código) y <code>wallc --set-license
+  <p>Solo pueden instalarla la interfaz del propio muro y los operadores remotos administradores. En el muro
+    también: <code>wallc --activate CLAVE</code> (necesita internet en el equipo del muro),
+    <code>wallc --license-request</code> (muestra el código del equipo) y <code>wallc --set-license
     fichero.lic</code>.</p>
   <h3>Cambios de hardware</h3>
-  <p>El código se calcula con varios identificadores del equipo (Linux: identificador de la instalación,
-    disco y tarjeta de red cableada; Windows: placa base e identificador de la instalación). Cambiar una
-    pieza no invalida la licencia; cambiar de equipo o reinstalar el sistema puede hacerlo. En ese caso,
-    pide una licencia nueva con el código nuevo.</p>
+  <p>El equipo se identifica con varios identificadores (Linux: identificador de la instalación, disco y
+    tarjeta de red cableada; Windows: placa base e identificador de la instalación). Cambiar una pieza no
+    invalida la licencia: si vuelves a activar con la clave, la reconoce como el mismo equipo. Cambiar de
+    equipo o reinstalar el sistema puede hacerlo; en ese caso escribe a
+    <a href="mailto:info@wallui.es">info@wallui.es</a> para que liberemos la clave y vuelve a activarla en el
+    equipo nuevo.</p>
   <h3>Actualizaciones</h3>
   <p>Una versión publicada después de la fecha de «actualizaciones hasta» vuelve al modo demostración hasta
-    renovar. Antes de actualizar, comprueba la fecha en <b>Licencia…</b>.</p>
+    renovar. Antes de actualizar, comprueba la fecha en <b>Licencia…</b>. Al renovar, vuelve a pulsar
+    <b>Activar</b> con la misma clave para recibir la licencia con la fecha nueva.</p>
 </section>
 
 <!-- ================================================================== -->
@@ -1354,11 +1362,11 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
   <div class="fault"><h4>Sigue apareciendo «DEMO» tras instalar la licencia</h4>
     <p><span>Causas</span>La licencia es de otro equipo, está mal copiada, o la versión instalada es posterior a
       su fecha de «actualizaciones hasta».</p>
-    <p><span>Solución</span><b>Licencia…</b> explica el motivo. Comprueba que el código de solicitud es el de
-      este equipo y la fecha de actualizaciones; si hace falta, pide renovación o vuelve a la versión
-      cubierta.</p></div>
+    <p><span>Solución</span><b>Licencia…</b> explica el motivo. Comprueba la fecha de actualizaciones; si
+      hace falta, pide renovación (y vuelve a activar con la clave) o vuelve a la versión cubierta.</p></div>
   <div class="fault"><h4>Volvió a «DEMO» tras cambiar hardware o reinstalar</h4>
-    <p><span>Solución</span>Envía el código de solicitud nuevo a <a href="mailto:info@wallui.es">info@wallui.es</a>.</p></div>
+    <p><span>Solución</span>Vuelve a activar con la clave en <b>Licencia…</b>. Si responde que ya está activada
+      en otro equipo, escribe a <a href="mailto:info@wallui.es">info@wallui.es</a> para que la liberemos.</p></div>
 
   <h3>Integración</h3>
   <div class="fault"><h4>Mi sistema no puede conectar al 7820 desde otro servidor</h4>
@@ -1401,6 +1409,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
     <tr><td><code>--autostart si|no</code></td><td>Activar o quitar el arranque al iniciar sesión, y salir.</td></tr>
     <tr><td><code>--license-request</code></td><td>Mostrar el estado de la licencia y el código de solicitud, y salir.</td></tr>
     <tr><td><code>--set-license FICHERO</code></td><td>Instalar una licencia <code>.lic</code> y salir.</td></tr>
+    <tr><td><code>--activate CLAVE</code></td><td>Pedir la licencia de este equipo con la clave de activación (necesita internet), instalarla y salir.</td></tr>
     <tr><td><code>--cameras</code>, <code>--documents</code>, <code>--videos</code>, <code>--remotes</code>, <code>--grids</code>, <code>--web</code></td><td>Usar otro fichero para cada lista.</td></tr>
   </table>
   <p>Variables de entorno: <code>RUST_LOG=debug</code> (registro detallado), <code>WALLC_BROWSER=firefox</code>
@@ -1409,7 +1418,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
   <h3>El muro en Windows: <code>videowall.exe</code></h3>
   <p>Admite <code>--config</code>, <code>--layout</code>, <code>--port</code>, <code>--remote</code>,
     <code>--no-remote</code>, <code>--no-operator</code>, <code>--set-remote-user</code>,
-    <code>--license-request</code> y <code>--set-license</code>, con el mismo significado. Se añaden en las propiedades del acceso directo o en la tarea de arranque.</p>
+    <code>--license-request</code>, <code>--set-license</code> y <code>--activate</code>, con el mismo significado. Se añaden en las propiedades del acceso directo o en la tarea de arranque.</p>
   <h3>El operador: <code>wallui</code> / <code>wallui.exe</code></h3>
 <pre class="code"><code>wallui                       <span class="c"># el último muro usado (o el local, 127.0.0.1:7820)</span>
 wallui 192.168.10.20         <span class="c"># un muro de la red, por la puerta 7821</span>
