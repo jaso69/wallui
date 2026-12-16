@@ -58,7 +58,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.16 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.17 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -195,13 +195,13 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.16_amd64.deb
+sudo apt install ./videowall_0.1.17_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.16_amd64.deb
+sudo apt install ./videowall-operador_0.1.17_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.16_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.17_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -209,13 +209,13 @@ sudo apt install ./videowall-botonera_0.1.16_amd64.deb</code></pre>
 
   <h3>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.16-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.17-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.16-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.17-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.16-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.17-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -666,6 +666,12 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <b>Botonera</b> en la interfaz del operador (o abre la botonera con su usuario) y luego <b>Editar botones</b>.
     De cada botón se cambia el texto, el icono, el orden y si se ve. Se guardan en el videowall, así que al
     pulsar <b>Guardar</b> cambian en <b>todos los puestos</b>.</p>
+  <p><b>Elegir icono…</b> abre un catálogo de 440 iconos (desde la versión 0.1.17), por temas: seguridad, vídeo y
+    equipos, lugares, tráfico y transporte, trabajo e industria, personas, tiempo y naturaleza, deporte y ocio,
+    horas, y números y signos. Un clic lo pone en el botón.</p>
+  <p><img src="assets/capturas/botonera-iconos.webp" width="720" height="488" loading="lazy"
+    style="max-width: 100%; height: auto; border-radius: 8px"
+    alt="Catálogo de iconos de la botonera, con los temas a la izquierda y los iconos de seguridad a la derecha"></p>
 
   <h3 id="stream-deck">Stream Deck: un layout con una orden</h3>
   <p>Desde la versión 0.1.6, un botón físico puede cargar un layout con una sola orden:</p>
@@ -1514,7 +1520,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
-    <span>© 2026 WallUI. Manual técnico, versión 0.1.6.</span>
+    <span>© 2026 WallUI. Manual técnico, versión 0.1.17.</span>
   </div>
 </footer>
 
