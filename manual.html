@@ -58,7 +58,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.14 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.15 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -195,13 +195,13 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.14_amd64.deb
+sudo apt install ./videowall_0.1.15_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.14_amd64.deb
+sudo apt install ./videowall-operador_0.1.15_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.14_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.15_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -209,13 +209,13 @@ sudo apt install ./videowall-botonera_0.1.14_amd64.deb</code></pre>
 
   <h3>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.14-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.15-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.14-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.15-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.14-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.15-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -241,7 +241,8 @@ sudo dnf install ./videowall-botonera-0.1.14-1.fc44.x86_64.rpm</code></pre>
     <li><b>Modo demostración.</b> Sin licencia, el videowall funciona completo con el rótulo «DEMO · WallUI · sin
       licencia» en cada monitor. Ver <a href="#licencia">Licencia</a>.</li>
     <li><b>Primer usuario remoto.</b> Si el videowall se va a manejar desde otros puestos, crea un usuario
-      administrador en la interfaz del propio videowall: <b>Usuarios…</b> en la barra superior. Mientras no hay
+      para ellos en la interfaz del propio videowall, con el permiso que necesiten: <b>Usuarios…</b> en la barra
+      superior. Mientras no hay
       usuarios, la puerta remota rechaza todas las conexiones.</li>
     <li><b>Arranque automático.</b> En Windows, el instalador lo deja activado; se cambia en el menú del
       icono de la bandeja, <b>Arrancar con Windows</b>. En Linux: clic derecho en <b>WallUI</b> en el menú de
@@ -717,8 +718,11 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <ul>
     <li>Se gestionan en <b>Usuarios…</b>: crear (nombre, contraseña de al menos 6 caracteres y permiso),
       cambiar la contraseña o el permiso y borrar.</li>
-    <li>Pueden gestionarlos la interfaz del propio videowall, siempre, y los operadores remotos administradores.
-      Nadie puede borrarse a sí mismo ni quitarse el permiso, y siempre queda al menos un administrador.</li>
+    <li><b>El administrador es siempre quien maneja el propio videowall</b>: desde su interfaz se gestionan los
+      usuarios sin cuenta ni contraseña. No hace falta ningún administrador remoto (hasta la versión 0.1.14, el
+      primer usuario tenía que serlo).</li>
+    <li>Si conviene gestionarlos también desde otro equipo, crea un usuario con el permiso <b>Administrador</b>. Un
+      administrador remoto no puede borrarse a sí mismo ni quitarse el permiso.</li>
     <li>Borrar un usuario conectado lo desconecta en el acto.</li>
     <li>Sin interfaz a mano (Linux): <code>wallc --set-remote-user NOMBRE</code> crea el usuario como
       administrador, o cambia su contraseña, y pide la contraseña por la terminal.</li>
@@ -1364,6 +1368,9 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
   <div class="fault"><h4>La miniatura va lenta o no se actualiza</h4>
     <p><span>Solución</span>En redes lentas, desactiva <b>En vivo</b>: el control sigue funcionando y la red
       queda libre. La imagen no se manda con la interfaz minimizada.</p></div>
+  <div class="fault"><h4>«Tiene que quedar al menos un administrador» al crear un usuario</h4>
+    <p><span>Causa</span>Hasta la versión 0.1.14, el primer usuario remoto tenía que ser administrador.</p>
+    <p><span>Solución</span>Actualiza el videowall a la 0.1.15 o posterior, o crea antes un usuario administrador.</p></div>
   <div class="fault"><h4>«Usuarios…» o «Licencia…» dicen que solo un administrador puede</h4>
     <p><span>Solución</span>Entra con un usuario administrador o hazlo desde la interfaz del propio videowall.</p></div>
 
