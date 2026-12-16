@@ -58,7 +58,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.13 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.14 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -195,13 +195,13 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.13_amd64.deb
+sudo apt install ./videowall_0.1.14_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.13_amd64.deb
+sudo apt install ./videowall-operador_0.1.14_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.13_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.14_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -209,13 +209,13 @@ sudo apt install ./videowall-botonera_0.1.13_amd64.deb</code></pre>
 
   <h3>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.13-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.14-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.13-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.14-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.13-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.14-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -648,9 +648,12 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <h3>Usarla</h3>
   <ul>
     <li><b>Un clic</b> cambia el videowall a ese layout. El botón dice «Cargando…» y, cuando el videowall lo
-      confirma, queda con marco naranja y «En el videowall». Si el layout lo cambia otro puesto, el marco cambia
+      confirma, se pone verde con «En el videowall». Si el layout lo cambia otro puesto, el verde cambia
       también.</li>
-    <li>Sin conexión, los botones se ponen grises y una franja roja dice por qué. Vuelve sola.</li>
+    <li><b>El color dice el estado</b> (desde la versión 0.1.14): <b>gris</b>, el layout no está en el videowall;
+      <b>verde</b>, es el que está; <b>todos en rojo</b>, no hay conexión.</li>
+    <li>Sin conexión, los botones no responden y una franja dice por qué. Vuelve sola. Si se abre sin conexión,
+      enseña en rojo los últimos botones que vio.</li>
   </ul>
   <div class="box box--warn"><b>Cambia sin preguntar</b>
     <p>Los cambios del videowall que no se hayan guardado en un layout se pierden al pulsar un botón.</p></div>
@@ -658,7 +661,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <h3>Configurar los botones</h3>
   <p>No hace falta: cada layout guardado tiene su botón. Para cambiarlos, un operador o un administrador pulsa
     <b>Botonera</b> en la interfaz del operador (o abre la botonera con su usuario) y luego <b>Editar botones</b>.
-    De cada botón se cambia el texto, el color, el icono, el orden y si se ve. Se guardan en el videowall, así que al
+    De cada botón se cambia el texto, el icono, el orden y si se ve. Se guardan en el videowall, así que al
     pulsar <b>Guardar</b> cambian en <b>todos los puestos</b>.</p>
 
   <h3 id="stream-deck">Stream Deck: un layout con una orden</h3>
@@ -778,7 +781,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>grid</code></td><td><code>screen</code>, <code>n</code></td><td>Cuadrícula n×n (1 a 8) en la pantalla <code>screen</code>: su posición en <code>state.screens</code>, empezando en 0.</td></tr>
     <tr><td><code>apply_grid</code></td><td><code>grid</code></td><td>Aplica una rejilla del videowall (<code>name</code>, <code>rows</code>, <code>cols</code>, <code>merged</code>: lista de <code>{row,col,rows,cols}</code> desde 0), o con <code>null</code> vuelve a la de cada monitor.</td></tr>
     <tr><td><code>add_grid</code> / <code>remove_grid</code></td><td><code>grid</code> / <code>name</code></td><td>Guarda o quita una plantilla de rejilla.</td></tr>
-    <tr><td><code>set_buttons</code></td><td><code>buttons[]</code></td><td>Sustituye los botones de la botonera, en orden. Cada uno: <code>layout</code> y, opcionales, <code>label</code>, <code>icon</code>, <code>color</code> (<code>[r,g,b]</code>) y <code>hidden</code>.</td></tr>
+    <tr><td><code>set_buttons</code></td><td><code>buttons[]</code></td><td>Sustituye los botones de la botonera, en orden. Cada uno: <code>layout</code> y, opcionales, <code>label</code>, <code>icon</code>, <code>color</code> (<code>[r,g,b]</code>; solo lo pinta la botonera 0.1.13) y <code>hidden</code>.</td></tr>
     <tr><td><code>set_bezel</code></td><td><code>x</code>, <code>y</code></td><td>Compensación de marcos en píxeles (0 a 1000).</td></tr>
     <tr><td><code>save</code></td><td></td><td>Guarda el videowall en el layout actual.</td></tr>
     <tr><td><code>save_as</code></td><td><code>name</code></td><td>Guarda como layout nuevo (letras, números, espacios, <code>-</code>, <code>_</code>) y lo hace actual.</td></tr>
