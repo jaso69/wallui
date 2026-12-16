@@ -45,6 +45,29 @@ p { margin: 0 0 1em; }
 .nav a:not(.btn) { color: var(--muted); font-size: .95rem; }
 .nav a:not(.btn):hover { color: var(--text); }
 
+/* Menú de las pantallas estrechas */
+.menu { display: none; }
+.menu summary {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; padding: 0 10px; margin-right: -10px;
+  cursor: pointer; list-style: none; border-radius: 10px;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary span { height: 2px; border-radius: 2px; background: var(--text); transition: transform .2s, opacity .2s; }
+.menu[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu[open] summary span:nth-child(2) { opacity: 0; }
+.menu[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu__panel {
+  position: absolute; top: 100%; left: 0; right: 0;
+  max-height: calc(100vh - 65px); max-height: calc(100dvh - 65px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 8px 24px 24px; background: var(--bg-2);
+  border-bottom: 1px solid var(--line); box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .8);
+}
+.menu__panel a { display: block; padding: 12px 0; color: var(--text); font-size: 1.05rem; border-bottom: 1px solid var(--line); }
+.menu__panel a:last-child { border-bottom: 0; }
+.menu__panel a:hover { color: var(--accent); }
+.menu__panel p { margin: 20px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; font-weight: 700; }
+
 /* Botones */
 .btn {
   display: inline-block;
@@ -191,7 +214,11 @@ p { margin: 0 0 1em; }
 .faq details p { color: var(--muted); margin: 12px 0 0; }
 
 /* Pantallas estrechas */
-@media (max-width: 1100px) { .nav a.opt { display: none; } }
+@media (max-width: 1100px) {
+  .menu { display: block; }
+  .nav { margin-left: auto; }
+  .nav a:not(.btn) { display: none; }
+}
 @media (max-width: 960px) {
   .split, .split--rev { grid-template-columns: 1fr; }
   .split--rev > figure { order: 2; }
@@ -203,7 +230,6 @@ p { margin: 0 0 1em; }
   .band__in > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 720px) {
-  .nav a:not(.btn) { display: none; }
   .grid3, .grid2, .dl, .callouts, .sources--grid, .detail { grid-template-columns: 1fr; }
   .section { padding: 64px 0; }
   .hero { padding-top: 48px; }
