@@ -127,6 +127,7 @@ p { margin: 0 0 1em; }
 
 /* Descargas */
 .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.dl__col--wide { grid-column: 1 / -1; }
 .dl__col h3 { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; }
 .dl__item {
   display: grid; grid-template-columns: 1fr auto; grid-template-areas: "b e" "s e";
@@ -195,6 +196,7 @@ p { margin: 0 0 1em; }
   .split, .split--rev { grid-template-columns: 1fr; }
   .split--rev > figure { order: 2; }
   .grid3, .dl, .callouts { grid-template-columns: 1fr 1fr; }
+  .dl__col--wide { grid-column: auto; }
   .steps { grid-template-columns: 1fr; }
   .band__in { grid-template-columns: 1fr 1fr; }
   .band__in > div:nth-child(3) { border-left: 0; }

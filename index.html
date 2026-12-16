@@ -111,11 +111,12 @@
           <li><b>Siempre se sabe qué hay puesto.</b> El layout activo se ilumina en verde, lo cambie quien lo cambie; los demás, en gris</li>
           <li><b>A tu manera.</b> Texto, icono (un catálogo de más de 400) y orden de cada botón, y los que no hagan falta, ocultos</li>
           <li><b>Igual en todos los puestos.</b> Los botones se guardan en el videowall: se configuran una vez</li>
+          <li><b>También en la tablet.</b> Aplicación para tablets y móviles Android, con la pantalla siempre encendida</li>
           <li><b>Sin sustos.</b> Con un usuario «Solo botonera» se cambia de layout y nada más: ni mover fuentes,
             ni ver cámaras, ni cerrar el videowall</li>
           <li><b>Avisa si algo falla.</b> Sin conexión, todos los botones se ponen rojos; vuelve a conectar sola</li>
         </ul>
-        <p class="muted">Para Windows, Ubuntu y Fedora, en <a href="#descargas">Descargas</a>. ¿Prefieres botones
+        <p class="muted">Para Windows, Ubuntu, Fedora y tablets o móviles Android, en <a href="#descargas">Descargas</a>. ¿Prefieres botones
           físicos? También funciona con una <a href="manual.html#stream-deck">Stream Deck</a>.</p>
       </div>
       <figure class="shot shot--small">
@@ -439,12 +440,18 @@
           <a class="dl__item" data-asset="^videowall-botonera-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
             <b>Botonera</b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.rpm</em></a>
         </div>
+        <div class="dl__col dl__col--wide">
+          <h3>Android</h3>
+          <a class="dl__item" data-asset="^videowall-botonera-[^/]*\.apk$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Botonera</b><span>Un botón por layout, en una tablet o un móvil.</span><em>.apk</em></a>
+        </div>
       </div>
       <div class="req">
         <h3>Requisitos</h3>
         <ul>
           <li><b>Linux:</b> sesión Wayland (la normal en Ubuntu, Kubuntu y Fedora). Los paquetes se instalan con doble clic (Discover o el Centro de aplicaciones) o con apt o dnf, y traen solos GStreamer y ffmpeg. En el PC del videowall basta el paquete del videowall: lleva el operador.</li>
           <li><b>Windows:</b> Windows de 64 bits (probado en Windows 11). Todo lo necesario va dentro del instalador.</li>
+          <li><b>Android:</b> Android 8 o posterior, en la misma red que el videowall. La botonera se instala abriendo el <code>.apk</code> (<a href="manual.html#android">cómo se hace</a>).</li>
           <li><b>GPU:</b> Intel, NVIDIA o AMD; para muchas cámaras, una con decodificación de vídeo por hardware.</li>
           <li><b>Escritorios remotos:</b> en Linux, Remmina (se instala como recomendado); en Windows, el Escritorio remoto del sistema y, para VNC, TightVNC.</li>
           <li><b>Red:</b> los operadores remotos entran por el puerto 7821 del equipo del videowall.</li>

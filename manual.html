@@ -77,7 +77,7 @@
       miniatura del videowall y controles. No guarda estado propio: dibuja lo que le manda el videowall.</td>
       <td>Linux: <code>wallui</code><br>Windows: <code>wallui.exe</code></td></tr>
     <tr><td><b>La botonera</b></td><td>Un botón grande por layout, para quien solo cambia de layout (ver
-      <a href="#botoneras">Botonera</a>).</td><td>Linux: <code>wallui-botonera</code><br>Windows: <code>wallui-botonera.exe</code></td></tr>
+      <a href="#botoneras">Botonera</a>).</td><td>Linux: <code>wallui-botonera</code><br>Windows: <code>wallui-botonera.exe</code><br>Android: <b>WallUI botonera</b></td></tr>
   </table>
   <p>El videowall abre su propia interfaz del operador, que flota siempre por encima de las fuentes en uno de
     los monitores. Además, cualquier número de puestos de la red puede manejar el mismo videowall con su propio
@@ -154,7 +154,7 @@
     <tr><td><code>videowall-operador-VERSIÓN-instalador.exe</code><br><code>videowall-operador_VERSIÓN_amd64.deb</code><br><code>videowall-operador-VERSIÓN-1.fc44.x86_64.rpm</code></td>
       <td>En los <b>puestos de operador</b> que manejan el videowall por la red. Solo la interfaz, sin
         decodificadores ni nada del videowall.</td></tr>
-    <tr><td><code>videowall-botonera-VERSIÓN-instalador.exe</code><br><code>videowall-botonera_VERSIÓN_amd64.deb</code><br><code>videowall-botonera-VERSIÓN-1.fc44.x86_64.rpm</code></td>
+    <tr><td><code>videowall-botonera-VERSIÓN-instalador.exe</code><br><code>videowall-botonera_VERSIÓN_amd64.deb</code><br><code>videowall-botonera-VERSIÓN-1.fc44.x86_64.rpm</code><br><code>videowall-botonera-VERSIÓN.apk</code></td>
       <td>En los puestos que <b>solo cambian de layout</b> (ver <a href="#botoneras">Botonera</a>). Es un programa
         aparte: puede estar solo o en el mismo equipo que cualquiera de los otros dos.</td></tr>
   </table>
@@ -220,6 +220,9 @@ sudo dnf install ./videowall-botonera-0.1.18-1.fc44.x86_64.rpm</code></pre>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
       ellos, muchas cámaras no se verán o se decodificarán por CPU.</p></div>
+
+  <h3>Android</h3>
+  <p>Solo la botonera, para tablets y móviles. Se instala como se explica en <a href="#android">Botonera en Android</a>.</p>
 
   <h3>Comprobar la versión</h3>
   <p>El título de la ventana del operador lleva su versión, y al conectarse el videowall le dice la suya. Si no
@@ -672,6 +675,31 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <p><img src="assets/capturas/botonera-iconos.webp" width="720" height="488" loading="lazy"
     style="max-width: 100%; height: auto; border-radius: 8px"
     alt="Catálogo de iconos de la botonera, con los temas a la izquierda y los iconos de seguridad a la derecha"></p>
+
+  <h3 id="android">Botonera en Android</h3>
+  <p>La misma botonera, para tablets y móviles con Android 8 o posterior. No está en Google Play: se instala con el
+    fichero <code>videowall-botonera-VERSIÓN.apk</code> de las <a href="index.html#descargas">descargas</a>.</p>
+  <ol>
+    <li>Descarga el <code>.apk</code> en la tablet y ábrelo. Android pide permiso para instalar aplicaciones de
+      origen desconocido: acéptalo para el navegador o el gestor de archivos con el que lo abras.</li>
+    <li>Conecta la tablet a la misma red que el videowall y abre <b>WallUI botonera</b>.</li>
+    <li>Escribe la dirección del videowall, un usuario <b>Solo botonera</b> y su contraseña, y toca
+      <b>Conectar</b>. El puerto es el 7821 si no se pone otro.</li>
+    <li>La primera vez enseña la huella del certificado. Comprueba que es la del videowall y toca <b>Confiar y
+      conectar</b>.</li>
+  </ol>
+  <ul>
+    <li>Los colores dicen lo mismo que en el ordenador, y los botones salen con su texto, su icono y su orden. Se
+      configuran desde un ordenador, con <b>Editar botones</b>.</li>
+    <li>La pantalla no se apaga mientras la botonera está abierta. Se cambia en <b>⋮ → Conexión… → No apagar la
+      pantalla</b>.</li>
+    <li>La contraseña se guarda en la tablet. Crea un usuario para cada una: si se pierde, basta con borrar el suyo
+      en <b>Usuarios…</b>.</li>
+    <li>Para actualizarla, instala el <code>.apk</code> nuevo encima: conserva la conexión.</li>
+  </ul>
+  <p><img src="assets/capturas/botonera-android.webp" width="540" height="1200" loading="lazy"
+    style="max-width: 270px; width: 100%; height: auto; border-radius: 12px"
+    alt="Botonera de WallUI en un móvil Android, con seis botones: Aparcamiento en verde, «En el videowall», y los demás en gris"></p>
 
   <h3 id="stream-deck">Stream Deck: un layout con una orden</h3>
   <p>Desde la versión 0.1.6, un botón físico puede cargar un layout con una sola orden:</p>

@@ -29,7 +29,7 @@ gh release create v0.1.0 --repo jaso69/wallui --title "WallUI 0.1.0" \
   dist/videowall_0.1.0_amd64.deb dist/videowall-operador_0.1.0_amd64.deb \
   dist/videowall-0.1.0-1.fc44.x86_64.rpm dist/videowall-operador-0.1.0-1.fc44.x86_64.rpm \
   dist/videowall-botonera-0.1.0-instalador.exe dist/videowall-botonera_0.1.0_amd64.deb \
-  dist/videowall-botonera-0.1.0-1.fc44.x86_64.rpm
+  dist/videowall-botonera-0.1.0-1.fc44.x86_64.rpm dist/videowall-botonera-0.1.0.apk
 ```
 
 Si falta algún fichero, su enlace lleva a la página de la versión.
