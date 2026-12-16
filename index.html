@@ -15,6 +15,7 @@
   <script src="main.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#inicio">Saltar al contenido</a>
 
 <header class="top">
   <div class="wrap top__in">
@@ -53,7 +54,7 @@
   </div>
 </header>
 
-<main id="inicio">
+<main id="inicio" tabindex="-1">
 
   <section class="hero">
     <div class="wrap">
@@ -73,7 +74,7 @@
         </ul>
       </div>
       <figure class="shot shot--hero">
-        <a href="assets/capturas/muro.webp"><img src="assets/capturas/muro.webp" width="1920" height="722"
+        <a href="assets/capturas/muro.webp" title="Ver la imagen a tamaño completo"><img src="assets/capturas/muro.webp" width="1920" height="722"
           alt="Videowall de 3×2 monitores: cuatro pantallas SCADA en un monitor (unifilar, tendencias, alarmas y climatización), un panel de indicadores, un mapa, el estado de la red de control y un sinóptico de bombeo que ocupa dos pantallas"></a>
         <figcaption>Un videowall de 3×2 monitores movido por un PC: cuatro pantallas SCADA en rejilla de 2×2, un
           panel web con zoom, un mapa, el estado de la red de control y un sinóptico sobre dos monitores con los marcos
@@ -98,7 +99,7 @@
         cada pantalla, y a su izquierda el catálogo con todo lo que se puede mostrar. Se trabaja
         arrastrando: del catálogo al videowall, de una celda a otra, de un monitor a varios.</p>
       <figure class="shot">
-        <a href="assets/capturas/operador.webp"><img src="assets/capturas/operador.webp" width="1700" height="1000" loading="lazy"
+        <a href="assets/capturas/operador.webp" title="Ver la imagen a tamaño completo"><img src="assets/capturas/operador.webp" width="1700" height="1000" loading="lazy"
           alt="Interfaz del operador: catálogo de fuentes agrupado por zonas a la izquierda, miniatura en vivo del videowall en el centro y rejillas, marcos y cuadrículas por monitor abajo"></a>
       </figure>
       <ol class="callouts">
@@ -140,7 +141,7 @@
           físicos? También funciona con una <a href="manual.html#stream-deck">Stream Deck</a>.</p>
       </div>
       <figure class="shot shot--small">
-        <a href="assets/capturas/botonera.webp"><img src="assets/capturas/botonera.webp" width="720" height="488" loading="lazy"
+        <a href="assets/capturas/botonera.webp" title="Ver la imagen a tamaño completo"><img src="assets/capturas/botonera.webp" width="720" height="488" loading="lazy"
           alt="Botonera de WallUI con seis botones grises menos el del layout activo, en verde: turno de día, turno de noche (en verde, «En el videowall»), alarma exterior, aparcamiento, planta de bombeo y sala de reuniones"></a>
       </figure>
     </div>
@@ -241,21 +242,21 @@
       <p class="section__lead">Todo lo que se puede mostrar está en el catálogo. Se da de alta una vez y queda a
         mano para el operador.</p>
       <ul class="sources sources--grid">
-        <li><span class="ico">◉</span><div><b>Cámaras IP</b><p>RTSP, SRT o HTTP, con directorio por zonas, stream
+        <li><span class="ico" aria-hidden="true">◉</span><div><b>Cámaras IP</b><p>RTSP, SRT o HTTP, con directorio por zonas, stream
           secundario automático y reconexión sola.</p></div></li>
-        <li><span class="ico">▣</span><div><b>Capturadoras y webcams</b><p>Entradas HDMI/SDI de cualquier marca que
+        <li><span class="ico" aria-hidden="true">▣</span><div><b>Capturadoras y webcams</b><p>Entradas HDMI/SDI de cualquier marca que
           reconozca el sistema, con la proporción correcta también en señales SD.</p></div></li>
-        <li><span class="ico">▶</span><div><b>Vídeos locales</b><p>MP4, MKV, MOV, AVI, WebM, TS… en bucle y sin
+        <li><span class="ico" aria-hidden="true">▶</span><div><b>Vídeos locales</b><p>MP4, MKV, MOV, AVI, WebM, TS… en bucle y sin
           sonido, decodificados por la GPU. Un 4K H.264 a 30 fps sin esfuerzo.</p></div></li>
-        <li><span class="ico">▤</span><div><b>Documentos PDF</b><p>Planos, procedimientos o turnos. Se pasa de
+        <li><span class="ico" aria-hidden="true">▤</span><div><b>Documentos PDF</b><p>Planos, procedimientos o turnos. Se pasa de
           página desde la ficha y la página queda guardada con el layout.</p></div></li>
-        <li><span class="ico">▧</span><div><b>Imágenes</b><p>PNG, JPEG, WebP, GIF y BMP, centradas y con sus
+        <li><span class="ico" aria-hidden="true">▧</span><div><b>Imágenes</b><p>PNG, JPEG, WebP, GIF y BMP, centradas y con sus
           proporciones, para cartelería o fotos de referencia.</p></div></li>
-        <li><span class="ico">◍</span><div><b>Páginas web</b><p>Paneles, mapas y cuadros de mando en un navegador sin
+        <li><span class="ico" aria-hidden="true">◍</span><div><b>Páginas web</b><p>Paneles, mapas y cuadros de mando en un navegador sin
           barras ni marco, con zoom nítido para leer de lejos y su propia sesión guardada.</p></div></li>
-        <li><span class="ico">▦</span><div><b>Aplicaciones</b><p>Programas del propio equipo abiertos directamente en
+        <li><span class="ico" aria-hidden="true">▦</span><div><b>Aplicaciones</b><p>Programas del propio equipo abiertos directamente en
           una celda, sin bordes, que se manejan con el ratón y el teclado del videowall.</p></div></li>
-        <li><span class="ico">⇄</span><div><b>Escritorios remotos</b><p>Otros equipos por RDP o VNC, a la medida de la
+        <li><span class="ico" aria-hidden="true">⇄</span><div><b>Escritorios remotos</b><p>Otros equipos por RDP o VNC, a la medida de la
           celda, también en modo «solo ver».</p></div></li>
       </ul>
 
@@ -291,14 +292,14 @@
         </ul>
       </div>
       <figure class="shot shot--small">
-        <a href="assets/capturas/rejillas.webp"><img src="assets/capturas/rejillas.webp" width="586" height="370" loading="lazy"
+        <a href="assets/capturas/rejillas.webp" title="Ver la imagen a tamaño completo"><img src="assets/capturas/rejillas.webp" width="586" height="370" loading="lazy"
           alt="Editor de rejillas del videowall: una rejilla de 4×4 con dos zonas de 2×2 unidas"></a>
         <figcaption>Editor de rejillas: un 4×4 con dos zonas de 2×2.</figcaption>
       </figure>
     </div>
     <div class="wrap split split--media split--rev">
       <figure class="shot shot--small">
-        <a href="assets/capturas/marcos.webp"><img src="assets/capturas/marcos.webp" width="960" height="360" loading="lazy"
+        <a href="assets/capturas/marcos.webp" title="Ver la imagen a tamaño completo"><img src="assets/capturas/marcos.webp" width="960" height="360" loading="lazy"
           alt="Un sinóptico SCADA sobre dos monitores: la imagen pasa por detrás del marco y las tuberías siguen rectas"></a>
         <figcaption>Un sinóptico SCADA sobre dos monitores, con los marcos compensados.</figcaption>
       </figure>
@@ -321,20 +322,20 @@
         maneja. Se instalan por separado para que siempre sepas qué versión hay en cada puesto.</p>
       <ol class="steps">
         <li>
-          <span class="steps__n">1</span>
+          <span class="steps__n" aria-hidden="true">1</span>
           <h3>El videowall</h3>
           <p>Se instala en el PC conectado a los monitores. Abre una ventana a pantalla completa en cada
             monitor del videowall; el resto quedan libres para el escritorio. Puede arrancar solo al iniciar
             sesión y se controla también desde el icono de la bandeja.</p>
         </li>
         <li>
-          <span class="steps__n">2</span>
+          <span class="steps__n" aria-hidden="true">2</span>
           <h3>El operador</h3>
           <p>La interfaz flota sobre el propio videowall o se abre en cualquier otro equipo de la red, Linux o
             Windows. Avisa si su versión no coincide con la del videowall.</p>
         </li>
         <li>
-          <span class="steps__n">3</span>
+          <span class="steps__n" aria-hidden="true">3</span>
           <h3>La configuración</h3>
           <p>Cámaras, documentos, vídeos, páginas, escritorios remotos, rejillas y layouts se guardan en
             ficheros JSON legibles en el equipo del videowall: fáciles de copiar a otra instalación.</p>
@@ -436,34 +437,34 @@
         <div class="dl__col">
           <h3>Windows</h3>
           <a class="dl__item" data-asset="^videowall-[0-9][^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Videowall</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.exe</em></a>
+            <b>Videowall<i class="vh"> para Windows</i></b><span>Para el PC de los monitores. Incluye el operador.</span><em>.exe</em></a>
           <a class="dl__item" data-asset="^videowall-operador-[^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Solo operador</b><span>Para manejar un videowall desde otro puesto.</span><em>.exe</em></a>
+            <b>Solo operador<i class="vh"> para Windows</i></b><span>Para manejar un videowall desde otro puesto.</span><em>.exe</em></a>
           <a class="dl__item" data-asset="^videowall-botonera-[^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Botonera</b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.exe</em></a>
+            <b>Botonera<i class="vh"> para Windows</i></b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.exe</em></a>
         </div>
         <div class="dl__col">
           <h3>Ubuntu / Kubuntu</h3>
           <a class="dl__item" data-asset="^videowall_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Videowall</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.deb</em></a>
+            <b>Videowall<i class="vh"> para Ubuntu y Kubuntu</i></b><span>Para el PC de los monitores. Incluye el operador.</span><em>.deb</em></a>
           <a class="dl__item" data-asset="^videowall-operador_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Solo operador</b><span>Para manejar un videowall desde otro puesto.</span><em>.deb</em></a>
+            <b>Solo operador<i class="vh"> para Ubuntu y Kubuntu</i></b><span>Para manejar un videowall desde otro puesto.</span><em>.deb</em></a>
           <a class="dl__item" data-asset="^videowall-botonera_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Botonera</b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.deb</em></a>
+            <b>Botonera<i class="vh"> para Ubuntu y Kubuntu</i></b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.deb</em></a>
         </div>
         <div class="dl__col">
           <h3>Fedora</h3>
           <a class="dl__item" data-asset="^videowall-[0-9][^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Videowall</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.rpm</em></a>
+            <b>Videowall<i class="vh"> para Fedora</i></b><span>Para el PC de los monitores. Incluye el operador.</span><em>.rpm</em></a>
           <a class="dl__item" data-asset="^videowall-operador-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Solo operador</b><span>Para manejar un videowall desde otro puesto.</span><em>.rpm</em></a>
+            <b>Solo operador<i class="vh"> para Fedora</i></b><span>Para manejar un videowall desde otro puesto.</span><em>.rpm</em></a>
           <a class="dl__item" data-asset="^videowall-botonera-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Botonera</b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.rpm</em></a>
+            <b>Botonera<i class="vh"> para Fedora</i></b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.rpm</em></a>
         </div>
         <div class="dl__col dl__col--wide">
           <h3>Android</h3>
           <a class="dl__item" data-asset="^videowall-botonera-[^/]*\.apk$" href="https://github.com/jaso69/wallui/releases/latest">
-            <b>Botonera</b><span>Un botón por layout, en una tablet o un móvil.</span><em>.apk</em></a>
+            <b>Botonera<i class="vh"> para Android</i></b><span>Un botón por layout, en una tablet o un móvil.</span><em>.apk</em></a>
         </div>
       </div>
       <div class="req">

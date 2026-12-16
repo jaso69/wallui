@@ -27,3 +27,17 @@ document.addEventListener("keydown", (e) => {
   menu.open = false;
   menu.querySelector("summary").focus();
 });
+
+// Las tablas y los ejemplos que no caben a lo ancho se desplazan también con el teclado.
+const wide = document.querySelectorAll(".scroll, pre.code");
+const reach = () => wide.forEach((el) => {
+  if (el.scrollWidth > el.clientWidth) {
+    el.tabIndex = 0;
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", el.matches("pre") ? "Ejemplo, se desplaza a lo ancho" : "Tabla, se desplaza a lo ancho");
+  } else {
+    ["tabindex", "role", "aria-label"].forEach((a) => el.removeAttribute(a));
+  }
+});
+reach();
+addEventListener("resize", reach);
