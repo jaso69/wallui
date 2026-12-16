@@ -20,6 +20,7 @@
     <a class="brand" href="#inicio"><img src="assets/logo.svg" alt="" width="30" height="30"> WallUI</a>
     <nav class="nav" aria-label="Secciones">
       <a href="#operador">El operador</a>
+      <a class="opt" href="#botonera">Botonera</a>
       <a href="#funciones">Funciones</a>
       <a class="opt" href="#camaras">Cámaras</a>
       <a class="opt" href="#fuentes">Fuentes</a>
@@ -96,6 +97,31 @@
         <li><b>Rejillas y marcos.</b> Abajo, las cuadrículas de cada monitor (1×1 a 4×4), las rejillas de
           todo el videowall y la compensación de marcos, todo en caliente.</li>
       </ol>
+    </div>
+  </section>
+
+  <section id="botonera" class="section" style="padding-top: 0">
+    <div class="wrap split split--media">
+      <div>
+        <h2>Botonera: un botón y el videowall cambia</h2>
+        <p class="section__lead">Para quien solo necesita cambiar de layout. Un programa aparte, pequeño, con un
+          botón grande por layout, en cualquier puesto de la red.</p>
+        <ul class="ticks">
+          <li><b>Lista al abrirla.</b> Cada layout guardado tiene su botón, sin configurar nada</li>
+          <li><b>Siempre se sabe qué hay puesto.</b> El layout activo queda marcado, lo cambie quien lo cambie</li>
+          <li><b>A tu manera.</b> Texto, color, icono y orden de cada botón, y los que no hagan falta, ocultos</li>
+          <li><b>Igual en todos los puestos.</b> Los botones se guardan en el videowall: se configuran una vez</li>
+          <li><b>Sin sustos.</b> Con un usuario «Solo botonera» se cambia de layout y nada más: ni mover fuentes,
+            ni ver cámaras, ni cerrar el videowall</li>
+          <li><b>Se recupera sola.</b> Si se cae la red, avisa y vuelve a conectar sin tocar nada</li>
+        </ul>
+        <p class="muted">Para Windows, Ubuntu y Fedora, en <a href="#descargas">Descargas</a>. ¿Prefieres botones
+          físicos? También funciona con una <a href="manual.html#stream-deck">Stream Deck</a>.</p>
+      </div>
+      <figure class="shot shot--small">
+        <a href="assets/capturas/botonera.webp"><img src="assets/capturas/botonera.webp" width="720" height="488" loading="lazy"
+          alt="Botonera de WallUI con seis botones de colores: turno de día, turno de noche (marcado como «En el videowall»), alarma exterior, aparcamiento, planta de bombeo y sala de reuniones"></a>
+      </figure>
     </div>
   </section>
 
@@ -306,7 +332,7 @@
       <ul class="ticks ticks--wide">
         <li><b>Cifrado TLS</b> por el puerto 7821, con certificado propio del videowall. La primera conexión
           enseña su huella; si un día cambia, el operador avisa en rojo antes de mandar la contraseña.</li>
-        <li><b>Usuarios y administradores</b> gestionados desde la propia interfaz. Las contraseñas se
+        <li><b>Usuarios con su permiso</b> (administrador, operador o solo botonera), gestionados desde la propia interfaz. Las contraseñas se
           guardan derivadas con PBKDF2, nunca en claro. Borrar un usuario lo desconecta en el acto.</li>
         <li><b>Protección contra intentos</b>: cada contraseña incorrecta tarda en contestarse.</li>
         <li><b>Ficheros del videowall, desde lejos</b>: al añadir un documento o un vídeo, el operador remoto
@@ -392,6 +418,8 @@
             <b>Videowall</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.exe</em></a>
           <a class="dl__item" data-asset="^videowall-operador-[^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
             <b>Solo operador</b><span>Para manejar un videowall desde otro puesto.</span><em>.exe</em></a>
+          <a class="dl__item" data-asset="^videowall-botonera-[^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Botonera</b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.exe</em></a>
         </div>
         <div class="dl__col">
           <h3>Ubuntu / Kubuntu</h3>
@@ -399,6 +427,8 @@
             <b>Videowall</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.deb</em></a>
           <a class="dl__item" data-asset="^videowall-operador_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
             <b>Solo operador</b><span>Para manejar un videowall desde otro puesto.</span><em>.deb</em></a>
+          <a class="dl__item" data-asset="^videowall-botonera_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Botonera</b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.deb</em></a>
         </div>
         <div class="dl__col">
           <h3>Fedora</h3>
@@ -406,6 +436,8 @@
             <b>Videowall</b><span>Para el PC de los monitores. Incluye el operador.</span><em>.rpm</em></a>
           <a class="dl__item" data-asset="^videowall-operador-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
             <b>Solo operador</b><span>Para manejar un videowall desde otro puesto.</span><em>.rpm</em></a>
+          <a class="dl__item" data-asset="^videowall-botonera-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Botonera</b><span>Un botón por layout, para quien solo cambia de layout.</span><em>.rpm</em></a>
         </div>
       </div>
       <div class="req">
@@ -456,6 +488,11 @@
         <p>Sí, con el protocolo JSON por TCP: tu sistema coloca la cámara de la alarma, la estira, cambia de
           layout o vuelve al de siempre. Las órdenes están documentadas y son las mismas que usa la propia
           interfaz.</p>
+      </details>
+      <details>
+        <summary>¿Puede usarlo alguien sin formación?</summary>
+        <p>Sí, con la botonera: un botón grande por layout y nada más. Con un usuario «Solo botonera» no
+          puede cambiar ni estropear nada del videowall.</p>
       </details>
       <details>
         <summary>¿Hay que tener a alguien delante del videowall?</summary>

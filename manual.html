@@ -38,7 +38,7 @@
     <li><a href="#disposicion">Celdas, rejillas y monitores</a></li>
     <li><a href="#marcos">Compensación de marcos</a></li>
     <li><a href="#layouts">Layouts</a></li>
-    <li><a href="#botoneras">Botoneras (Stream Deck)</a></li>
+    <li><a href="#botoneras">Botonera y Stream Deck</a></li>
     <li><a href="#remotos">Operadores remotos y usuarios</a></li>
     <li><a href="#protocolo">Protocolo de control</a></li>
     <li><a href="#alarmas">Integración con alarmas</a></li>
@@ -58,7 +58,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.6 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.13 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -66,7 +66,7 @@
 <!-- ================================================================== -->
 <section id="conceptos">
   <h2>Conceptos</h2>
-  <p>WallUI tiene dos programas, que pueden estar en el mismo equipo o en equipos distintos:</p>
+  <p>WallUI tiene tres programas, que pueden estar en el mismo equipo o en equipos distintos:</p>
   <table class="tbl tbl--wrap">
     <tr><th>Programa</th><th>Qué hace</th><th>Nombre del ejecutable</th></tr>
     <tr><td><b>El videowall</b></td><td>Pinta las fuentes en los monitores, decodifica el vídeo, lanza las
@@ -76,6 +76,8 @@
     <tr><td><b>El operador</b></td><td>La interfaz con la que se maneja el videowall: catálogo de fuentes,
       miniatura del videowall y controles. No guarda estado propio: dibuja lo que le manda el videowall.</td>
       <td>Linux: <code>wallui</code><br>Windows: <code>wallui.exe</code></td></tr>
+    <tr><td><b>La botonera</b></td><td>Un botón grande por layout, para quien solo cambia de layout (ver
+      <a href="#botoneras">Botonera</a>).</td><td>Linux: <code>wallui-botonera</code><br>Windows: <code>wallui-botonera.exe</code></td></tr>
   </table>
   <p>El videowall abre su propia interfaz del operador, que flota siempre por encima de las fuentes en uno de
     los monitores. Además, cualquier número de puestos de la red puede manejar el mismo videowall con su propio
@@ -142,8 +144,8 @@
 <!-- ================================================================== -->
 <section id="instalacion">
   <h2>Instalación</h2>
-  <p>Hay dos instaladores por sistema. Descárgalos de la <a href="index.html#descargas">página de
-    descargas</a>, siempre de la <b>misma versión</b> para el videowall y los operadores.</p>
+  <p>Hay tres instaladores por sistema. Descárgalos de la <a href="index.html#descargas">página de
+    descargas</a>, siempre de la <b>misma versión</b> para el videowall, los operadores y las botoneras.</p>
   <table class="tbl tbl--wrap">
     <tr><th>Instalador</th><th>Dónde se instala</th></tr>
     <tr><td><code>videowall-VERSIÓN-instalador.exe</code><br><code>videowall_VERSIÓN_amd64.deb</code><br><code>videowall-VERSIÓN-1.fc44.x86_64.rpm</code></td>
@@ -152,6 +154,9 @@
     <tr><td><code>videowall-operador-VERSIÓN-instalador.exe</code><br><code>videowall-operador_VERSIÓN_amd64.deb</code><br><code>videowall-operador-VERSIÓN-1.fc44.x86_64.rpm</code></td>
       <td>En los <b>puestos de operador</b> que manejan el videowall por la red. Solo la interfaz, sin
         decodificadores ni nada del videowall.</td></tr>
+    <tr><td><code>videowall-botonera-VERSIÓN-instalador.exe</code><br><code>videowall-botonera_VERSIÓN_amd64.deb</code><br><code>videowall-botonera-VERSIÓN-1.fc44.x86_64.rpm</code></td>
+      <td>En los puestos que <b>solo cambian de layout</b> (ver <a href="#botoneras">Botonera</a>). Es un programa
+        aparte: puede estar solo o en el mismo equipo que cualquiera de los otros dos.</td></tr>
   </table>
 
   <h3>Windows</h3>
@@ -177,7 +182,8 @@
       (<code>%APPDATA%\wall-monitors</code>) se conserva.</li>
   </ol>
   <p>El instalador del operador deja la interfaz en <code>C:\Program Files\WallUI operador</code>, con su
-    acceso en el menú Inicio y (opcional) en el escritorio. No abre nada en el cortafuegos.</p>
+    acceso en el menú Inicio y (opcional) en el escritorio. No abre nada en el cortafuegos. El de la botonera
+    hace lo mismo en <code>C:\Program Files\WallUI botonera</code>.</p>
 
   <p>En Linux, cada equipo lleva <b>un solo paquete</b>, que se instala con doble clic (Discover o el Centro de
     aplicaciones) o desde la terminal, como abajo. Para actualizar, instala el de la versión nueva igual.</p>
@@ -189,10 +195,13 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.8_amd64.deb
+sudo apt install ./videowall_0.1.13_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.8_amd64.deb</code></pre>
+sudo apt install ./videowall-operador_0.1.13_amd64.deb
+
+<span class="c"># Botonera</span>
+sudo apt install ./videowall-botonera_0.1.13_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -200,10 +209,13 @@ sudo apt install ./videowall-operador_0.1.8_amd64.deb</code></pre>
 
   <h3>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.8-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.13-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.8-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-operador-0.1.13-1.fc44.x86_64.rpm
+
+<span class="c"># Botonera</span>
+sudo dnf install ./videowall-botonera-0.1.13-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -264,8 +276,8 @@ sudo dnf install ./videowall-operador-0.1.8-1.fc44.x86_64.rpm</code></pre>
   <p>Todos los operadores se conectan al <b>mismo puerto</b>: los de la red al 7821 del videowall y la interfaz
     del propio videowall al 7820. No hace falta un puerto por operador.</p>
   <ul>
-    <li>Caben <b>8 operadores remotos simultáneos</b> por la puerta 7821. El noveno se rechaza (el registro
-      del videowall lo indica: «ya hay 8 operadores»). Las conexiones locales por el 7820 no cuentan en ese
+    <li>Caben <b>32 operadores remotos simultáneos</b> por la puerta 7821, contando las botoneras (8 hasta la
+      0.1.12). El siguiente se rechaza (el registro del videowall lo indica: «ya hay 32 operadores»). Las conexiones locales por el 7820 no cuentan en ese
       límite.</li>
     <li>Todos ven lo mismo en tiempo real: el videowall manda el estado a cada operador cada vez que cambia
       (comprueba cambios cada 100 ms).</li>
@@ -327,6 +339,8 @@ wallui 192.168.10.21 &amp;
     <tr><td>Usuarios…</td><td>Gestionar los usuarios remotos (solo el propio videowall o un administrador).</td></tr>
     <tr><td>Licencia…</td><td>Estado de la licencia, activación con la clave e instalación del fichero
       <code>.lic</code>.</td></tr>
+    <tr><td>Botonera</td><td>Un botón grande por layout; aquí se configuran los de todos los puestos (ver
+      <a href="#botoneras">Botonera</a>).</td></tr>
     <tr><td>En vivo</td><td>Muestra la imagen real del videowall en la miniatura. Desactívala si la red hasta el
       videowall es lenta: el videowall deja de mandarla.</td></tr>
     <tr><td>Layout</td><td>Cambiar de layout. Pide confirmación y ofrece guardar el actual antes.</td></tr>
@@ -618,11 +632,40 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
 
 <!-- ================================================================== -->
 <section id="botoneras">
-  <h2>Botoneras (Stream Deck)</h2>
-  <p>Desde la versión 0.1.6, un botón puede cargar un layout con una sola orden:</p>
+  <h2>Botonera y Stream Deck</h2>
+  <p>Desde la versión 0.1.13, la <b>botonera</b> es una ventana con un botón grande por layout, para los puestos que
+    solo cambian de layout. Funciona en el equipo del videowall o en cualquier otro de la red.</p>
+
+  <h3>Preparar un puesto</h3>
+  <ol>
+    <li>En el videowall, pulsa <b>Usuarios…</b> y crea un usuario con el permiso <b>Solo botonera</b>.</li>
+    <li>Instala la botonera en el puesto y ábrela: <b>WallUI · botonera</b>.</li>
+    <li>La primera vez pide la dirección del videowall, el usuario y la contraseña, que recuerda salvo que lo
+      desmarques. Confirma la huella del certificado, como en <a href="#remotos">cualquier puesto remoto</a>.</li>
+  </ol>
+  <p>El videowall tiene que ser la versión 0.1.13 o posterior.</p>
+
+  <h3>Usarla</h3>
+  <ul>
+    <li><b>Un clic</b> cambia el videowall a ese layout. El botón dice «Cargando…» y, cuando el videowall lo
+      confirma, queda con marco naranja y «En el videowall». Si el layout lo cambia otro puesto, el marco cambia
+      también.</li>
+    <li>Sin conexión, los botones se ponen grises y una franja roja dice por qué. Vuelve sola.</li>
+  </ul>
+  <div class="box box--warn"><b>Cambia sin preguntar</b>
+    <p>Los cambios del videowall que no se hayan guardado en un layout se pierden al pulsar un botón.</p></div>
+
+  <h3>Configurar los botones</h3>
+  <p>No hace falta: cada layout guardado tiene su botón. Para cambiarlos, un operador o un administrador pulsa
+    <b>Botonera</b> en la interfaz del operador (o abre la botonera con su usuario) y luego <b>Editar botones</b>.
+    De cada botón se cambia el texto, el color, el icono, el orden y si se ve. Se guardan en el videowall, así que al
+    pulsar <b>Guardar</b> cambian en <b>todos los puestos</b>.</p>
+
+  <h3 id="stream-deck">Stream Deck: un layout con una orden</h3>
+  <p>Desde la versión 0.1.6, un botón físico puede cargar un layout con una sola orden:</p>
 <pre class="code"><code>wallui --layout=principal</code></pre>
   <p>Carga ese layout en el videowall del mismo equipo y termina, sin abrir la interfaz del operador. No pide
-    usuario ni contraseña, porque habla con el videowall por el puerto local 7820. Por eso la botonera tiene que
+    usuario ni contraseña, porque habla con el videowall por el puerto local 7820. Por eso la Stream Deck tiene que
     estar conectada al <b>PC del videowall</b>. Da igual que el nombre se escriba con mayúsculas o minúsculas.</p>
 
   <h3>Configurar un botón en Windows</h3>
@@ -669,8 +712,8 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <h2>Operadores remotos y usuarios</h2>
   <h3>Usuarios</h3>
   <ul>
-    <li>Se gestionan en <b>Usuarios…</b>: crear (nombre, contraseña de al menos 6 caracteres y si es
-      administrador), cambiar contraseña, dar o quitar el permiso de administrador y borrar.</li>
+    <li>Se gestionan en <b>Usuarios…</b>: crear (nombre, contraseña de al menos 6 caracteres y permiso),
+      cambiar la contraseña o el permiso y borrar.</li>
     <li>Pueden gestionarlos la interfaz del propio videowall, siempre, y los operadores remotos administradores.
       Nadie puede borrarse a sí mismo ni quitarse el permiso, y siempre queda al menos un administrador.</li>
     <li>Borrar un usuario conectado lo desconecta en el acto.</li>
@@ -678,11 +721,15 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
       administrador, o cambia su contraseña, y pide la contraseña por la terminal.</li>
   </ul>
   <table class="tbl tbl--wrap">
-    <tr><th>Permiso</th><th>Operador</th><th>Administrador</th></tr>
-    <tr><td>Manejar el videowall, fuentes, layouts, rejillas y marcos</td><td>Sí</td><td>Sí</td></tr>
-    <tr><td>Gestionar usuarios</td><td>No</td><td>Sí</td></tr>
-    <tr><td>Instalar la licencia</td><td>No</td><td>Sí</td></tr>
+    <tr><th>Permiso</th><th>Solo botonera</th><th>Operador</th><th>Administrador</th></tr>
+    <tr><td>Cambiar de layout con la botonera</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Configurar los botones</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Manejar el videowall, fuentes, layouts, rejillas y marcos</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Gestionar usuarios</td><td>No</td><td>No</td><td>Sí</td></tr>
+    <tr><td>Instalar la licencia</td><td>No</td><td>No</td><td>Sí</td></tr>
   </table>
+  <p>Los límites de «Solo botonera» los pone el propio videowall: a esos usuarios no les manda las cámaras ni ninguna
+    otra fuente, y descarta cualquier orden que no sea cargar un layout.</p>
   <h3>Conectarse desde un puesto</h3>
   <ol>
     <li>Abre el operador y pulsa <b>Videowall…</b> (o en Linux, <code>wallui 192.168.10.20</code>).</li>
@@ -731,6 +778,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>grid</code></td><td><code>screen</code>, <code>n</code></td><td>Cuadrícula n×n (1 a 8) en la pantalla <code>screen</code>: su posición en <code>state.screens</code>, empezando en 0.</td></tr>
     <tr><td><code>apply_grid</code></td><td><code>grid</code></td><td>Aplica una rejilla del videowall (<code>name</code>, <code>rows</code>, <code>cols</code>, <code>merged</code>: lista de <code>{row,col,rows,cols}</code> desde 0), o con <code>null</code> vuelve a la de cada monitor.</td></tr>
     <tr><td><code>add_grid</code> / <code>remove_grid</code></td><td><code>grid</code> / <code>name</code></td><td>Guarda o quita una plantilla de rejilla.</td></tr>
+    <tr><td><code>set_buttons</code></td><td><code>buttons[]</code></td><td>Sustituye los botones de la botonera, en orden. Cada uno: <code>layout</code> y, opcionales, <code>label</code>, <code>icon</code>, <code>color</code> (<code>[r,g,b]</code>) y <code>hidden</code>.</td></tr>
     <tr><td><code>set_bezel</code></td><td><code>x</code>, <code>y</code></td><td>Compensación de marcos en píxeles (0 a 1000).</td></tr>
     <tr><td><code>save</code></td><td></td><td>Guarda el videowall en el layout actual.</td></tr>
     <tr><td><code>save_as</code></td><td><code>name</code></td><td>Guarda como layout nuevo (letras, números, espacios, <code>-</code>, <code>_</code>) y lo hace actual.</td></tr>
@@ -767,6 +815,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>state</code></td><td><code>canvas</code> (<code>width</code>, <code>height</code>), <code>bezel</code>, <code>grid</code> (rejilla aplicada o ausente), <code>screens[]</code> (<code>screen</code>: <code>name</code>, <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>grid</code>; y <code>visible</code>) y <code>tiles[]</code> de abajo arriba (<code>id</code>, <code>name</code>, <code>app</code>, <code>rect</code>, <code>signal</code>, y según el caso <code>page</code>, <code>pages</code>, <code>stream</code>, <code>on_sub</code>).</td></tr>
     <tr><td><code>layouts</code></td><td><code>current</code> y <code>available[]</code>.</td></tr>
     <tr><td><code>grids</code></td><td>Plantillas de rejilla guardadas.</td></tr>
+    <tr><td><code>buttons</code></td><td>Botones configurados de la botonera.</td></tr>
     <tr><td><code>preview</code></td><td><code>width</code>, <code>height</code>, <code>jpeg</code> (base64). Solo si se pidió.</td></tr>
     <tr><td><code>notice</code></td><td><code>message</code>: aviso para el operador (layout guardado, error…).</td></tr>
   </table>
@@ -1126,10 +1175,12 @@ while True:
     <tr><td><code>remotes.json</code></td><td>Escritorios remotos (con sus contraseñas).</td></tr>
     <tr><td><code>web.json</code></td><td>Páginas web.</td></tr>
     <tr><td><code>grids.json</code></td><td>Plantillas de rejilla.</td></tr>
+    <tr><td><code>buttons.json</code></td><td>Botones de la botonera.</td></tr>
     <tr><td><code>remote-users.json</code></td><td>Usuarios remotos (contraseñas derivadas con PBKDF2, nunca en claro).</td></tr>
     <tr><td><code>remote-cert.der</code>, <code>remote-key.der</code></td><td>Certificado y clave de la puerta remota.</td></tr>
     <tr><td><code>licencia.lic</code></td><td>Licencia instalada.</td></tr>
     <tr><td><code>wallui.json</code></td><td>Preferencias del operador: último videowall, usuario, huellas confiadas y, si se pidió, la contraseña.</td></tr>
+    <tr><td><code>botonera.json</code></td><td>Lo mismo, de la botonera.</td></tr>
   </table>
   <h3>Copia y traslado</h3>
   <ul>
@@ -1303,7 +1354,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
     <p><span>Solución</span>Compara la huella nueva con la del registro del videowall. Si coinciden y hay una
       explicación, confía de nuevo; si no, no conectes e investígalo.</p></div>
   <div class="fault"><h4>Un operador más no puede entrar</h4>
-    <p><span>Causa</span>Ya hay 8 operadores remotos («ya hay 8 operadores» en el registro).</p>
+    <p><span>Causa</span>Ya hay 32 operadores remotos, contando las botoneras («ya hay 32 operadores» en el registro).</p>
     <p><span>Solución</span>Cierra operadores que no se usen. La interfaz del propio videowall no cuenta.</p></div>
   <div class="fault"><h4>Aviso naranja «⚠ videowall X, interfaz Y»</h4>
     <p><span>Solución</span>Instala la misma versión en el videowall y en los puestos.</p></div>
@@ -1422,7 +1473,8 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
 <pre class="code"><code>wallui                       <span class="c"># el último videowall usado (o el local, 127.0.0.1:7820)</span>
 wallui 192.168.10.20         <span class="c"># un videowall de la red, por la puerta 7821</span>
 wallui 192.168.10.20:7831    <span class="c"># otra puerta</span>
-wallui --layout=principal    <span class="c"># carga un layout en el videowall de este PC y termina (botoneras)</span></code></pre>
+wallui --layout=principal    <span class="c"># carga un layout en el videowall de este PC y termina (Stream Deck)</span>
+wallui --botonera            <span class="c"># la botonera; igual que el programa wallui-botonera</span></code></pre>
 </section>
 
 <!-- ================================================================== -->
