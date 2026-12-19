@@ -68,7 +68,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.22 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.23 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -206,13 +206,13 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.22_amd64.deb
+sudo apt install ./videowall_0.1.23_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.22_amd64.deb
+sudo apt install ./videowall-operador_0.1.23_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.22_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.23_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -220,13 +220,13 @@ sudo apt install ./videowall-botonera_0.1.22_amd64.deb</code></pre>
 
   <h3>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.22-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.23-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.22-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.23-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.22-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.23-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -859,8 +859,9 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     otra fuente, y descarta cualquier orden que no sea cargar un layout.</p>
   <h3>Conectarse desde un puesto</h3>
   <ol>
-    <li>Abre el operador y pulsa <b>Videowall…</b> (o en Linux, <code>wallui 192.168.10.20</code>).</li>
-    <li>Introduce la dirección del videowall, el usuario y la contraseña. Marca <b>Recordar la contraseña</b> si el
+    <li>Abre el operador. Recién instalado, pide el videowall él solo; después se cambia con <b>Videowall…</b>
+      (o en Linux, <code>wallui 192.168.10.20</code>).</li>
+    <li>Introduce la dirección IP del videowall, sin puerto, el usuario y la contraseña. Marca <b>Recordar la contraseña</b> si el
       puesto es de confianza.</li>
     <li>La primera vez aparece la <b>huella del certificado</b> del videowall. Compárala con la que apunta el
       registro del videowall al arrancar («remoto: … huella del certificado: B9:00:08:…») y pulsa <b>Confiar y
@@ -1464,8 +1465,10 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
 
   <h3>Operadores remotos</h3>
   <div class="fault"><h4>«ahí no hay una puerta remota de wallc (¿puerto 7821?)»</h4>
-    <p><span>Causa</span>Puerto equivocado, o se apunta al 7820 desde otro equipo.</p>
-    <p><span>Solución</span>Usa la IP del videowall sin puerto, o con <code>:7821</code>.</p></div>
+    <p><span>Causa</span>Puerto equivocado. Hasta la 0.1.22, el cuadro «Videowall…» salía con
+      <code>127.0.0.1:7820</code> y, al cambiar solo la IP, se quedaba el 7820, que es el del propio equipo.</p>
+    <p><span>Solución</span>Usa la IP del videowall sin puerto, o con <code>:7821</code>. Desde la 0.1.23 se corrige
+      solo.</p></div>
   <div class="fault"><h4>No conecta: tiempo agotado o conexión rechazada</h4>
     <p><span>Causas</span>Cortafuegos, red de Windows marcada como Pública, videowall arrancado con
       <code>--no-remote</code>, o la puerta escucha en otra interfaz (<code>--remote</code>).</p>
@@ -1638,7 +1641,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
-    <span>© 2026 WallUI. Manual técnico, versión 0.1.22.</span>
+    <span>© 2026 WallUI. Manual técnico, versión 0.1.23.</span>
   </div>
 </footer>
 
