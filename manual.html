@@ -68,7 +68,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.18 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.19 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -205,13 +205,13 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.18_amd64.deb
+sudo apt install ./videowall_0.1.19_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.18_amd64.deb
+sudo apt install ./videowall-operador_0.1.19_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.18_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.19_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -219,13 +219,13 @@ sudo apt install ./videowall-botonera_0.1.18_amd64.deb</code></pre>
 
   <h3>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.18-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.19-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.18-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.19-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.18-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.19-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -268,6 +268,32 @@ sudo dnf install ./videowall-botonera-0.1.18-1.fc44.x86_64.rpm</code></pre>
       volver la corriente, inicio de sesión automático en el sistema y arranque automático del videowall. Las
       cámaras y los escritorios remotos que aún no respondan se quedan en «sin señal · reintentando» y
       aparecen solos en cuanto están disponibles.</p></div>
+  <h3 id="dedicado">Equipo dedicado: encender y que salga el videowall (Linux)</h3>
+  <p>El equipo puede abrir el videowall al encenderse, sin escritorio. Viene <b>desactivado</b>: instalar o
+    actualizar no cambia cómo arranca. Se activa desde la cuenta del videowall, la que tiene la configuración y la
+    licencia:</p>
+<pre class="code"><code><span class="c"># Desde el próximo encendido, el videowall sin escritorio</span>
+sudo wallc --dedicated si
+
+<span class="c"># Desde el próximo encendido, como siempre</span>
+sudo wallc --dedicated no
+
+wallc --dedicated estado</code></pre>
+  <ul>
+    <li>Si el videowall se cae, se vuelve a abrir solo. Si se cierra con <b>Cerrar videowall</b> o
+      <kbd>Alt</kbd>+<kbd>Q</kbd>, se queda cerrado hasta el próximo encendido.</li>
+    <li>El escritorio no se desinstala. Para abrirlo sin cambiar el arranque,
+      <code>sudo systemctl isolate graphical.target</code>; para volver al videowall,
+      <code>sudo systemctl isolate videowall.target</code>. Cada orden cierra lo que haya abierto en el otro.</li>
+    <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd> abre una consola para mantenimiento;
+      <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F8</kbd> vuelve al videowall.</li>
+    <li>Se abre sin pedir contraseña: quien tenga el teclado maneja el videowall.</li>
+    <li>Desinstalar el paquete devuelve el arranque de siempre.</li>
+  </ul>
+  <div class="box"><b>Pruébalo antes en tu equipo</b>
+    <p>El arranque dedicado solo se ha probado en una máquina virtual con Fedora 44. Para verlo sin cambiar el
+      arranque, ejecuta <code>sudo systemctl start videowall@USUARIO</code>, con el nombre de la cuenta del
+      videowall: el escritorio sigue abierto detrás y se vuelve a él al cerrar el videowall.</p></div>
 </section>
 
 <!-- ================================================================== -->
@@ -409,8 +435,10 @@ wallui 192.168.10.21 &amp;
     ficha y se pueden usar con el ratón y el teclado del videowall.</p>
 
   <h3>Capturadoras y webcams</h3>
-  <p>Las que ve el sistema aparecen solas en el catálogo (Linux: V4L2; Windows: Media Foundation, grupo
-    «Capturadoras y cámaras»). El registro apunta, al arrancar cada una, los formatos que ofrece.</p>
+  <p>Las que ve el sistema aparecen solas en el catálogo (Linux: V4L2; Windows: Media Foundation o
+    Kernel Streaming), en el grupo «Capturadoras y cámaras». El registro apunta, al arrancar cada una, los formatos
+    que ofrece. Por Kernel Streaming, WallUI pide Full HD de 25 a 60 imágenes por segundo si la tarjeta lo da;
+    aún no se ha probado con una capturadora Datapath real.</p>
 
   <h3>Documentos e imágenes</h3>
   <ul>
@@ -569,6 +597,26 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <li>Para aplicarla después, arrástrala a la miniatura. Las fichas que ya están no se mueven.</li>
     <li><b>Por monitor</b> vuelve a las cuadrículas de cada pantalla.</li>
   </ol>
+  <h3 id="mosaic">Un solo monitor gigante (NVIDIA Mosaic, Windows)</h3>
+  <p>Con Mosaic, Windows ve todo el videowall como un solo monitor. WallUI lo divide en las pantallas que tiene
+    de verdad y trata cada una como un monitor, con su cuadrícula, su nombre (<code>DISPLAY1-1</code>,
+    <code>DISPLAY1-2</code>…, por filas) y la compensación de marcos.</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Monitor que ve Windows</th><th>Pantallas Full HD</th><th>División</th></tr>
+    <tr><td>5760×2160</td><td>3×2</td><td>Automática</td></tr>
+    <tr><td>7680×1080</td><td>4×1</td><td>Automática</td></tr>
+    <tr><td>7680×2160</td><td>4×2</td><td>Automática</td></tr>
+    <tr><td>15360×2160</td><td>8×2</td><td>Automática</td></tr>
+    <tr><td>3840×2160</td><td>2×2</td><td>Hay que elegirla: un monitor 4K mide lo mismo</td></tr>
+  </table></div>
+  <ul>
+    <li>Se cambia en el panel inferior de la interfaz, en el grupo con el nombre del monitor. <b>Sin dividir</b>
+      lo deja entero. Se aplica en el momento, sin mover las fuentes.</li>
+    <li>Se guarda por tamaño de monitor y vale para todos los layouts.</li>
+    <li>Si el controlador de NVIDIA ya corrige los marcos, el tamaño no es exacto y no se divide solo. Es mejor
+      quitar esa corrección en NVIDIA y usar la de WallUI.</li>
+  </ul>
+  <p>Aún no se ha probado con una NVIDIA real: compruébalo antes de una instalación.</p>
   <h3>Colocación de las pantallas</h3>
   <p>El videowall coloca las pantallas en el lienzo como las tenga la configuración de pantallas del sistema:
     misma posición relativa, mismo desplazamiento y tamaño real de cada monitor. En Linux sigue los cambios
@@ -833,6 +881,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>add_grid</code> / <code>remove_grid</code></td><td><code>grid</code> / <code>name</code></td><td>Guarda o quita una plantilla de rejilla.</td></tr>
     <tr><td><code>set_buttons</code></td><td><code>buttons[]</code></td><td>Sustituye los botones de la botonera, en orden. Cada uno: <code>layout</code> y, opcionales, <code>label</code>, <code>icon</code>, <code>color</code> (<code>[r,g,b]</code>; solo lo pinta la botonera 0.1.13) y <code>hidden</code>.</td></tr>
     <tr><td><code>set_bezel</code></td><td><code>x</code>, <code>y</code></td><td>Compensación de marcos en píxeles (0 a 1000).</td></tr>
+    <tr><td><code>split_monitor</code></td><td><code>monitor</code>, <code>cols</code>, <code>rows</code></td><td>Solo Windows. Divide en pantallas un monitor que es todo el videowall (ver <a href="#mosaic">NVIDIA Mosaic</a>); 1×1 lo deja entero. <code>monitor</code> es un nombre de la lista <code>monitors</code> de <code>state</code>.</td></tr>
     <tr><td><code>save</code></td><td></td><td>Guarda el videowall en el layout actual.</td></tr>
     <tr><td><code>save_as</code></td><td><code>name</code></td><td>Guarda como layout nuevo (letras, números, espacios, <code>-</code>, <code>_</code>) y lo hace actual.</td></tr>
     <tr><td><code>load_layout</code></td><td><code>name</code></td><td>Carga un layout.</td></tr>
@@ -865,7 +914,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><th>Evento</th><th>Contenido</th></tr>
     <tr><td><code>hello</code></td><td><code>version</code> del videowall.</td></tr>
     <tr><td><code>catalog</code></td><td><code>entries[]</code>: <code>group</code>, <code>name</code>, <code>kind</code>.</td></tr>
-    <tr><td><code>state</code></td><td><code>canvas</code> (<code>width</code>, <code>height</code>), <code>bezel</code>, <code>grid</code> (rejilla aplicada o ausente), <code>screens[]</code> (<code>screen</code>: <code>name</code>, <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>grid</code>; y <code>visible</code>) y <code>tiles[]</code> de abajo arriba (<code>id</code>, <code>name</code>, <code>app</code>, <code>rect</code>, <code>signal</code>, y según el caso <code>page</code>, <code>pages</code>, <code>stream</code>, <code>on_sub</code>).</td></tr>
+    <tr><td><code>state</code></td><td><code>canvas</code> (<code>width</code>, <code>height</code>), <code>bezel</code>, <code>grid</code> (rejilla aplicada o ausente), <code>screens[]</code> (<code>screen</code>: <code>name</code>, <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>grid</code>; y <code>visible</code>), <code>monitors[]</code> (los que se pueden dividir en pantallas, en Windows: <code>name</code>, <code>width</code>, <code>height</code>, <code>cols</code>, <code>rows</code>) y <code>tiles[]</code> de abajo arriba (<code>id</code>, <code>name</code>, <code>app</code>, <code>rect</code>, <code>signal</code>, y según el caso <code>page</code>, <code>pages</code>, <code>stream</code>, <code>on_sub</code>).</td></tr>
     <tr><td><code>layouts</code></td><td><code>current</code> y <code>available[]</code>.</td></tr>
     <tr><td><code>grids</code></td><td>Plantillas de rejilla guardadas.</td></tr>
     <tr><td><code>buttons</code></td><td>Botones configurados de la botonera.</td></tr>
@@ -1227,6 +1276,7 @@ while True:
     <tr><td><code>documents.json</code>, <code>videos.json</code></td><td>Listas de documentos y vídeos (rutas absolutas).</td></tr>
     <tr><td><code>remotes.json</code></td><td>Escritorios remotos (con sus contraseñas).</td></tr>
     <tr><td><code>web.json</code></td><td>Páginas web.</td></tr>
+    <tr><td><code>monitors.json</code></td><td>División en pantallas de los monitores gigantes (Windows).</td></tr>
     <tr><td><code>grids.json</code></td><td>Plantillas de rejilla.</td></tr>
     <tr><td><code>buttons.json</code></td><td>Botones de la botonera.</td></tr>
     <tr><td><code>remote-users.json</code></td><td>Usuarios remotos (contraseñas derivadas con PBKDF2, nunca en claro).</td></tr>
@@ -1506,7 +1556,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
     <tr><th>Opción</th><th>Qué hace</th></tr>
     <tr><td><code>--config CARPETA</code></td><td>Carpeta de configuración (por defecto <code>~/.config/wall-monitors</code>), con los usuarios remotos, el certificado y la licencia; también para <code>--set-remote-user</code>, <code>--license-request</code> y <code>--set-license</code>.</td></tr>
     <tr><td><code>--layout FICHERO</code></td><td>Layout a cargar (por defecto <code>layouts/principal.json</code>). Si no existe, se crea con los monitores detectados.</td></tr>
-    <tr><td><code>--backend screens|window|drm</code></td><td><code>screens</code>: una ventana a pantalla completa por monitor dentro del escritorio (lo normal). <code>window</code>: todo el videowall reducido en una ventana, para preparar layouts. <code>drm</code>: sin escritorio, para un PC dedicado (experimental).</td></tr>
+    <tr><td><code>--backend screens|window|drm</code></td><td><code>screens</code>: una ventana a pantalla completa por monitor dentro del escritorio (lo normal). <code>window</code>: todo el videowall reducido en una ventana, para preparar layouts. <code>drm</code>: sin escritorio, para un PC dedicado (ver <a href="#dedicado">Equipo dedicado</a>). Probado con una GPU Intel y dos monitores; con varias GPU, todavía no.</td></tr>
     <tr><td><code>--only CONECTOR</code></td><td>Usar solo ese monitor para el videowall (se repite), por ejemplo <code>--only DP-1 --only DP-2</code>. Los demás quedan para el escritorio.</td></tr>
     <tr><td><code>--app "ORDEN"</code></td><td>Lanzar una aplicación más en el videowall (se repite).</td></tr>
     <tr><td><code>--port N</code></td><td>Puerto de control local (por defecto 7820).</td></tr>
@@ -1515,6 +1565,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
     <tr><td><code>--no-operator</code></td><td>No abrir la interfaz del operador dentro del videowall (se maneja desde otros puestos).</td></tr>
     <tr><td><code>--set-remote-user NOMBRE</code></td><td>Crear ese usuario remoto como administrador (o cambiar su contraseña) y salir.</td></tr>
     <tr><td><code>--autostart si|no</code></td><td>Activar o quitar el arranque al iniciar sesión, y salir.</td></tr>
+    <tr><td><code>--dedicated si|no|estado</code></td><td>Abrir el videowall al encender, sin escritorio; volver al arranque de siempre; o ver cómo está. Con <code>sudo</code> para <code>si</code> y <code>no</code> (ver <a href="#dedicado">Equipo dedicado</a>).</td></tr>
     <tr><td><code>--license-request</code></td><td>Mostrar el estado de la licencia y el código de solicitud, y salir.</td></tr>
     <tr><td><code>--set-license FICHERO</code></td><td>Instalar una licencia <code>.lic</code> y salir.</td></tr>
     <tr><td><code>--activate CLAVE</code></td><td>Pedir la licencia de este equipo con la clave de activación (necesita internet), instalarla y salir.</td></tr>
@@ -1560,7 +1611,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
-    <span>© 2026 WallUI. Manual técnico, versión 0.1.18.</span>
+    <span>© 2026 WallUI. Manual técnico, versión 0.1.19.</span>
   </div>
 </footer>
 
