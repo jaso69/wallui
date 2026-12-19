@@ -68,7 +68,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.23 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.24 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -206,13 +206,13 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.23_amd64.deb
+sudo apt install ./videowall_0.1.24_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.23_amd64.deb
+sudo apt install ./videowall-operador_0.1.24_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.23_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.24_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -220,13 +220,13 @@ sudo apt install ./videowall-botonera_0.1.23_amd64.deb</code></pre>
 
   <h3>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.23-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.24-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.23-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.24-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.23-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.24-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -418,7 +418,7 @@ wallui 192.168.10.21 &amp;
       monitores.</li>
     <li>Clic en una ficha: queda marcada en naranja y debajo aparecen su <b>Ancho</b> y su <b>Alto</b> en
       píxeles, para escribirlos. <kbd>Intro</kbd> los aplica; <kbd>Esc</kbd> los deja como estaban.</li>
-    <li>Clic derecho: <b>Ocupar su pantalla</b>, <b>Ocupar todo el videowall</b>, <b>Volver a una celda</b>; en
+    <li>Clic derecho (también en el <a href="#atajos">propio videowall</a>): <b>Ocupar su pantalla</b>, <b>Ocupar todo el videowall</b>, <b>Volver a una celda</b>; en
       cámaras con dos streams, <b>Automático / Principal / Secundario</b>; en PDF, <b>Página siguiente /
       anterior</b>; en vídeos con sonido, silenciarlo o activarlo.</li>
     <li>En los vídeos locales con sonido, un <b>altavoz</b> lo silencia o lo activa.</li>
@@ -456,7 +456,8 @@ wallui 192.168.10.21 &amp;
       (también desde un puesto remoto). Un clic en un fichero lo añade al grupo «Documentos e imágenes».</li>
     <li><b>PDF</b>: cada página se dibuja a 2160 píxeles por el lado largo. Se pasa de página con
       <b>&lt;</b> y <b>&gt;</b> en la miniatura, con el clic derecho o con las flechas que aparecen al pasar
-      el ratón por el propio videowall. La página se guarda con el layout.</li>
+      el ratón por el propio videowall. La página se guarda con el layout. Las dos siguientes y las dos
+      anteriores se preparan de antemano; en documentos pesados, las demás salen primero en borrador.</li>
     <li>Las imágenes de más de 4096 píxeles se reducen. Las partes transparentes se ven en negro; los SVG se
       dibujan sobre fondo blanco, como una página.</li>
     <li>Quitar de la lista no borra el fichero. Si el fichero se mueve o se borra, la ficha pasa a «SIN
@@ -1235,13 +1236,15 @@ while True:
     <tr><td><kbd>Mayús</kbd> al soltar</td><td>Colocación libre, sin encajar.</td></tr>
     <tr><td>Rueda</td><td>Agrandar o reducir la fuente.</td></tr>
     <tr><td><kbd>Alt</kbd> + arrastrar / <kbd>Alt</kbd> + rueda</td><td>Lo mismo sobre una aplicación (sin Alt, el ratón va a la aplicación). Linux.</td></tr>
+    <tr><td>Botón derecho</td><td>Menú de la fuente: página, sonido, stream, ocupar su pantalla o todo el videowall, volver a una celda y quitarla. Se cierra con <kbd>Esc</kbd> o pulsando fuera. Sobre una aplicación, <kbd>Alt</kbd> + botón derecho (Linux).</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>4</kbd></td><td>Cuadrícula de la pantalla bajo el puntero.</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>S</kbd></td><td>Guardar el layout.</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>O</kbd></td><td>Mostrar u ocultar la interfaz del operador.</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>Q</kbd></td><td>Cerrar el videowall. En Windows, <kbd>Alt</kbd>+<kbd>F4</kbd> no lo cierra, a propósito.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Retroceso</kbd></td><td>Salida de emergencia, siempre (Linux).</td></tr>
   </table></div>
-  <p>Los atajos llevan siempre <kbd>Alt</kbd>: una tecla suelta no actúa sobre el videowall.</p>
+  <p>Los atajos llevan siempre <kbd>Alt</kbd>: una tecla suelta no actúa sobre el videowall (<kbd>Esc</kbd> solo cierra el
+    menú de una fuente).</p>
 </section>
 
 <!-- ================================================================== -->
@@ -1641,7 +1644,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
-    <span>© 2026 WallUI. Manual técnico, versión 0.1.23.</span>
+    <span>© 2026 WallUI. Manual técnico, versión 0.1.24.</span>
   </div>
 </footer>
 
