@@ -68,7 +68,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de WallUI</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.20 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.21 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -205,13 +205,13 @@
 
   <h3>Ubuntu y Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.20_amd64.deb
+sudo apt install ./videowall_0.1.21_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.20_amd64.deb
+sudo apt install ./videowall-operador_0.1.21_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.20_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.21_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -219,13 +219,13 @@ sudo apt install ./videowall-botonera_0.1.20_amd64.deb</code></pre>
 
   <h3>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.20-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.21-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.20-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.21-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.20-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.21-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -412,8 +412,10 @@ wallui 192.168.10.21 &amp;
     <li>Las pantallas con sus celdas y, encima, las fichas con su nombre. Con <b>En vivo</b>, la imagen real.</li>
     <li>Arrastrar una ficha a otra celda la mueve; si la celda está ocupada, las dos se intercambian.</li>
     <li><b>×</b> roja o clic derecho → quitar. Las aplicaciones se cierran.</li>
-    <li>Bordes y esquinas de una ficha: estirarla sobre varias celdas o monitores. Con <kbd>Mayús</kbd>, al
-      píxel.</li>
+    <li>Bordes y esquinas de una ficha: estirarla, al píxel dentro de su celda o sobre varias celdas o
+      monitores.</li>
+    <li>Clic en una ficha: queda marcada en naranja y debajo aparecen su <b>Ancho</b> y su <b>Alto</b> en
+      píxeles, para escribirlos. <kbd>Intro</kbd> los aplica; <kbd>Esc</kbd> los deja como estaban.</li>
     <li>Clic derecho: <b>Ocupar su pantalla</b>, <b>Ocupar todo el videowall</b>, <b>Volver a una celda</b>; en
       cámaras con dos streams, <b>Automático / Principal / Secundario</b>; en PDF, <b>Página siguiente /
       anterior</b>.</li>
@@ -582,10 +584,18 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <h3>Cuadrícula por monitor</h3>
   <p>Cada pantalla tiene su cuadrícula de N×N celdas: botones del panel inferior, o <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>4</kbd>
     con el puntero sobre el monitor en el propio videowall.</p>
+  <h3>Composición libre dentro de una celda</h3>
+  <ul>
+    <li>Estira la ficha por un borde o una esquina: dentro de su celda, el borde sigue al ratón, al píxel.</li>
+    <li>Para una medida exacta, pulsa la ficha y escribe su <b>Ancho</b> y su <b>Alto</b> debajo de la miniatura.
+      Vale lo que quepa en la celda, o un tamaño que cubra celdas completas.</li>
+    <li>Una ficha más pequeña que su celda se mueve libremente dentro de ella. Si la llevas a otra celda, la
+      llena entera.</li>
+  </ul>
   <h3>Fuentes sobre varios monitores</h3>
   <ul>
-    <li>Estira la ficha por un borde o una esquina: salta a la línea de monitor o de celda más cercana y
-      muestra el resultado, por ejemplo «2×2 pantallas · 3840×2160». Con <kbd>Mayús</kbd>, libre.</li>
+    <li>Al estirar la ficha más allá de su celda, ocupa celdas completas y muestra el resultado, por ejemplo
+      «2×2 pantallas · 3840×2160». Con <kbd>Mayús</kbd>, libre, sin respetar la rejilla.</li>
     <li>Una ficha grande conserva su tamaño al moverla y nunca se sale del videowall.</li>
     <li>Las cámaras mantienen su proporción a través de los monitores; las aplicaciones reciben el tamaño
       completo.</li>
@@ -878,7 +888,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><th>Orden</th><th>Campos</th><th>Efecto</th></tr>
     <tr><td><code>place</code></td><td><code>name</code>, <code>kind</code>, <code>x</code>, <code>y</code></td><td>Pone una fuente en la celda bajo el punto (x, y) del lienzo, o en toda la pantalla si no hay celda.</td></tr>
     <tr><td><code>move</code></td><td><code>tile</code>, <code>x</code>, <code>y</code></td><td>Mueve una ficha a la celda bajo (x, y); si está ocupada, intercambia.</td></tr>
-    <tr><td><code>set_rect</code></td><td><code>tile</code>, <code>rect</code></td><td>Nueva posición y tamaño <code>{x,y,width,height}</code>. Se mantiene dentro del lienzo y cada borde encaja en el de un monitor o celda a menos de 32 píxeles.</td></tr>
+    <tr><td><code>set_rect</code></td><td><code>tile</code>, <code>rect</code></td><td>Nueva posición y tamaño <code>{x,y,width,height}</code>. Al píxel: solo se mantiene dentro del lienzo, con un mínimo de 64×36. Hasta la 0.1.20, cada borde encajaba en el de un monitor o celda a menos de 32 píxeles.</td></tr>
     <tr><td><code>remove</code></td><td><code>tile</code></td><td>Quita una ficha. Las aplicaciones se cierran.</td></tr>
     <tr><td><code>grid</code></td><td><code>screen</code>, <code>n</code></td><td>Cuadrícula n×n (1 a 8) en la pantalla <code>screen</code>: su posición en <code>state.screens</code>, empezando en 0.</td></tr>
     <tr><td><code>apply_grid</code></td><td><code>grid</code></td><td>Aplica una rejilla del videowall (<code>name</code>, <code>rows</code>, <code>cols</code>, <code>merged</code>: lista de <code>{row,col,rows,cols}</code> desde 0), o con <code>null</code> vuelve a la de cada monitor.</td></tr>
@@ -1207,7 +1217,7 @@ while True:
   <p>Se usan con el ratón sobre el propio videowall.</p>
   <div class="scroll"><table class="tbl tbl--wrap">
     <tr><th>Atajo</th><th>Acción</th></tr>
-    <tr><td>Arrastrar una fuente de vídeo</td><td>Moverla; al soltar encaja en la celda bajo el puntero.</td></tr>
+    <tr><td>Arrastrar una fuente de vídeo</td><td>Moverla; al soltar encaja en la celda bajo el puntero. Si es más pequeña que su celda, dentro de ella se mueve libre.</td></tr>
     <tr><td><kbd>Mayús</kbd> al soltar</td><td>Colocación libre, sin encajar.</td></tr>
     <tr><td>Rueda</td><td>Agrandar o reducir la fuente.</td></tr>
     <tr><td><kbd>Alt</kbd> + arrastrar / <kbd>Alt</kbd> + rueda</td><td>Lo mismo sobre una aplicación (sin Alt, el ratón va a la aplicación). Linux.</td></tr>
@@ -1615,7 +1625,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
-    <span>© 2026 WallUI. Manual técnico, versión 0.1.20.</span>
+    <span>© 2026 WallUI. Manual técnico, versión 0.1.21.</span>
   </div>
 </footer>
 
