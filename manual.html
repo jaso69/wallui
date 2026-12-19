@@ -288,8 +288,10 @@ wallc --dedicated estado</code></pre>
     <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd> abre una consola para mantenimiento;
       <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F8</kbd> vuelve al videowall.</li>
     <li>Se abre sin pedir contraseña: quien tenga el teclado maneja el videowall.</li>
-    <li>El puntero del ratón es el del tema del sistema (hasta la 0.1.19, un cuadrado). Las variables
-      <code>XCURSOR_THEME</code> y <code>XCURSOR_SIZE</code> cambian el tema y el tamaño.</li>
+    <li>El puntero del ratón es el del tema del sistema (hasta la 0.1.19, un cuadrado). Para
+      verlo más grande, ejecuta <code>sudo systemctl edit videowall@.service</code>, añade las líneas
+      <code>[Service]</code> y <code>Environment=XCURSOR_SIZE=48</code>, guarda y vuelve a abrir el videowall. Con
+      <code>XCURSOR_THEME</code> se elige otro tema.</li>
     <li>Desinstalar el paquete devuelve el arranque de siempre.</li>
   </ul>
   <div class="box"><b>Pruébalo antes en tu equipo</b>
