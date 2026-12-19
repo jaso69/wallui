@@ -192,12 +192,13 @@
         <article class="card">
           <h3>Operadores en la red</h3>
           <p>Maneja el videowall desde otro puesto, Linux o Windows, con la misma interfaz. Conexión cifrada con
-            TLS, usuarios con contraseña y hasta ocho operadores remotos a la vez.</p>
+            TLS, usuarios con contraseña y hasta 32 operadores remotos a la vez, contando las botoneras.</p>
         </article>
         <article class="card">
           <h3>Siempre en marcha</h3>
-          <p>El videowall puede arrancar solo al iniciar sesión, vive en la bandeja del sistema y apunta en su
-            registro el uso de CPU y memoria. Las fuentes caídas se recuperan solas.</p>
+          <p>El videowall puede arrancar solo al iniciar sesión, y las fuentes caídas se recuperan solas. En
+            Linux, un <a href="manual.html#dedicado">equipo dedicado</a> enciende directamente en el videowall, sin
+            escritorio, y lo vuelve a abrir si se cae.</p>
         </article>
         <article class="card">
           <h3>Manejo desde el propio videowall</h3>
@@ -247,15 +248,16 @@
         <li><span class="ico" aria-hidden="true">▣</span><div><b>Capturadoras y webcams</b><p>Entradas HDMI/SDI de cualquier marca que
           reconozca el sistema, con la proporción correcta también en señales SD.</p></div></li>
         <li><span class="ico" aria-hidden="true">▶</span><div><b>Vídeos locales</b><p>MP4, MKV, MOV, AVI, WebM, TS… en bucle y con
-          sonido, decodificados por la GPU. Un 4K H.264 a 30 fps sin esfuerzo.</p></div></li>
+          sonido, que se silencia en cada uno con su altavoz. Decodificados por la GPU: un 4K H.264 a 30 fps sin esfuerzo.</p></div></li>
         <li><span class="ico" aria-hidden="true">▤</span><div><b>Documentos PDF</b><p>Planos, procedimientos o turnos. Se pasa de
           página desde la ficha y la página queda guardada con el layout.</p></div></li>
-        <li><span class="ico" aria-hidden="true">▧</span><div><b>Imágenes</b><p>PNG, JPEG, WebP, GIF y BMP, centradas y con sus
+        <li><span class="ico" aria-hidden="true">▧</span><div><b>Imágenes</b><p>PNG, JPEG, WebP, GIF, BMP y SVG, centradas y con sus
           proporciones, para cartelería o fotos de referencia.</p></div></li>
         <li><span class="ico" aria-hidden="true">◍</span><div><b>Páginas web</b><p>Paneles, mapas y cuadros de mando en un navegador sin
           barras ni marco, con zoom nítido para leer de lejos y su propia sesión guardada.</p></div></li>
         <li><span class="ico" aria-hidden="true">▦</span><div><b>Aplicaciones</b><p>Programas del propio equipo abiertos directamente en
-          una celda, sin bordes, que se manejan con el ratón y el teclado del videowall.</p></div></li>
+          una celda, sin bordes, que se manejan con el ratón y el teclado del videowall. En Linux, el texto
+          copiado se comparte con el escritorio.</p></div></li>
         <li><span class="ico" aria-hidden="true">⇄</span><div><b>Escritorios remotos</b><p>Otros equipos por RDP o VNC, a la medida de la
           celda, también en modo «solo ver».</p></div></li>
       </ul>
@@ -319,7 +321,7 @@
     <div class="wrap">
       <h2>Cómo funciona</h2>
       <p class="section__lead">Dos programas separados: el videowall, que pinta las pantallas, y el operador, que lo
-        maneja. Se instalan por separado para que siempre sepas qué versión hay en cada puesto.</p>
+        maneja. El instalador del videowall trae los dos; en los demás puestos basta el operador.</p>
       <ol class="steps">
         <li>
           <span class="steps__n" aria-hidden="true">1</span>
@@ -470,7 +472,7 @@
       <div class="req">
         <h3>Requisitos</h3>
         <ul>
-          <li><b>Linux:</b> sesión Wayland (la normal en Ubuntu, Kubuntu y Fedora). Los paquetes se instalan con doble clic (Discover o el Centro de aplicaciones) o con apt o dnf, y traen solos GStreamer y ffmpeg. En el PC del videowall basta el paquete del videowall: lleva el operador.</li>
+          <li><b>Linux:</b> sesión Wayland (la normal en Ubuntu, Kubuntu y Fedora) o, en un equipo dedicado, sin escritorio. Los paquetes se instalan con doble clic (Discover o el Centro de aplicaciones) o con apt o dnf, y traen solos GStreamer y ffmpeg. En el PC del videowall basta el paquete del videowall: lleva el operador.</li>
           <li><b>Windows:</b> Windows de 64 bits (probado en Windows 11). Todo lo necesario va dentro del instalador.</li>
           <li><b>Android:</b> Android 8 o posterior, en la misma red que el videowall. La botonera se instala abriendo el <code>.apk</code> (<a href="manual.html#android">cómo se hace</a>).</li>
           <li><b>GPU:</b> Intel, NVIDIA o AMD; para muchas cámaras, una con decodificación de vídeo por hardware.</li>
@@ -525,7 +527,8 @@
       <details>
         <summary>¿Hay que tener a alguien delante del videowall?</summary>
         <p>No. Se maneja desde cualquier puesto de la red, y el videowall puede arrancar solo con el equipo y
-          cargar su layout.</p>
+          cargar su layout. En Linux puede hacerlo incluso sin escritorio, como
+          <a href="manual.html#dedicado">equipo dedicado</a>.</p>
       </details>
     </div>
   </section>

@@ -121,7 +121,8 @@
   <ul>
     <li><b>Sistema:</b> Windows de 64 bits (probado en Windows 11), o Linux con sesión
       <b>Wayland</b>: Ubuntu, Kubuntu (paquetes <code>.deb</code>) o Fedora (paquetes <code>.rpm</code>), con
-      KDE Plasma o GNOME. No funciona en sesiones X11.</li>
+      KDE Plasma o GNOME. No funciona en sesiones X11. También puede ir sin escritorio, como
+      <a href="#dedicado">equipo dedicado</a>.</li>
     <li><b>GPU:</b> Intel, AMD o NVIDIA, una o varias. Un PC con varias tarjetas gráficas mueve todos sus
       monitores como un solo videowall. Para muchas cámaras, una GPU con decodificación de H.264/H.265 por
       hardware (prácticamente todas las actuales).</li>
@@ -267,7 +268,8 @@ sudo dnf install ./videowall-botonera-0.1.22-1.fc44.x86_64.rpm</code></pre>
     <p>Para un videowall que debe arrancar solo tras un corte de luz: configura la BIOS para encender el PC al
       volver la corriente, inicio de sesión automático en el sistema y arranque automático del videowall. Las
       cámaras y los escritorios remotos que aún no respondan se quedan en «sin señal · reintentando» y
-      aparecen solos en cuanto están disponibles.</p></div>
+      aparecen solos en cuanto están disponibles. En Linux, un <a href="#dedicado">equipo dedicado</a> no
+      necesita el inicio de sesión automático ni el arranque automático.</p></div>
   <h3 id="dedicado">Equipo dedicado: encender y que salga el videowall (Linux)</h3>
   <p>El equipo puede abrir el videowall al encenderse, sin escritorio. Viene <b>desactivado</b>: instalar o
     actualizar no cambia cómo arranca. Se activa desde la cuenta del videowall, la que tiene la configuración y la
@@ -418,7 +420,8 @@ wallui 192.168.10.21 &amp;
       píxeles, para escribirlos. <kbd>Intro</kbd> los aplica; <kbd>Esc</kbd> los deja como estaban.</li>
     <li>Clic derecho: <b>Ocupar su pantalla</b>, <b>Ocupar todo el videowall</b>, <b>Volver a una celda</b>; en
       cámaras con dos streams, <b>Automático / Principal / Secundario</b>; en PDF, <b>Página siguiente /
-      anterior</b>.</li>
+      anterior</b>; en vídeos con sonido, silenciarlo o activarlo.</li>
+    <li>En los vídeos locales con sonido, un <b>altavoz</b> lo silencia o lo activa.</li>
     <li>Marcas: <b>SD</b> (la cámara va por el stream secundario), «página N de M» en los PDF, y en rojo
       «SIN SEÑAL · reintentando» cuando una fuente se ha caído.</li>
   </ul>
