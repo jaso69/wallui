@@ -68,7 +68,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de RPG-Wall</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.25 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.27 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -208,13 +208,13 @@
 
   <h3><svg class="os os--ubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></svg>Ubuntu y <svg class="os os--kubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.257 14.292a.2065.2065 0 01.1097.2374l-.5765 1.5293a.2063.2063 0 01-.2033.155l-2.3369-.2283c-.0628.001-.1623-.008-.2776.1255-.0178.0207-.7472.9328-.9783 1.1832-.079.0708-.1067.1652-.0878.281l.5521 2.1962a.2064.2064 0 01-.098.2314l-1.513.8906a.2063.2063 0 01-.2556-.0418l-1.5494-1.7055c-.0516-.0555-.1551-.0994-.2271-.0759l-1.645.2391c-.0804.011-.1267.0635-.1603.1164l-.9938 2.0793a.2063.2063 0 01-.2353.089l-1.6687-.3945a.2065.2065 0 01-.1462-.1824.209.209 0 01.0105-.0815l.8812-3.244a.222.222 0 01.2828-.1373l.0033-.001a5.8423 5.8423 0 002.7168.2176c2.3222-.3696 4.1964-2.0953 4.756-4.3791l.011-.0407c.0277-.1194.1768-.1827.2963-.155 0 0 2.8684.9737 3.2936 1.0816a.2089.2089 0 01.0394.0143zM5.539 4.9898l.0001.0001a.2051.2051 0 01.0659.0489l2.392 2.3567a.222.222 0 01-.0186.3138l-.0008.0034A5.8422 5.8422 0 006.4594 9.976c-.8132 2.2063-.2244 4.685 1.494 6.29l.0353.0396c.0906.0827.0678.2335-.0148.3241 0 0-2.2452 2.0243-2.5472 2.3425a.2064.2064 0 01-.2924.007l-1.0521-1.2507a.2063.2063 0 01-.0358-.253l1.335-1.9253c.0297-.0553.0863-.1376.0262-.3035-.0092-.0256-.4482-1.108-.5536-1.432-.0232-.1035-.092-.1738-.2022-.214l-2.1789-.594a.2064.2064 0 01-.154-.1986l-.0368-1.7552a.2065.2065 0 01.1615-.2026l2.2384-.516c.0737-.0177.1625-.0866.1772-.1609l.5958-1.5517c.0298-.0755.0068-.1417-.023-.1968L4.111 6.5396a.2064.2064 0 01.0374-.2488l1.1602-1.2626a.2066.2066 0 01.2305-.0385zm10.4906-1.747a.2139.2139 0 01.0313.0147l1.5385.8455a.2065.2065 0 01.0947.2412l-.6793 2.198c-.0214.0727-.0062.1841.0508.234l1.046 1.2918c.0505.0636.1193.0767.182.0785l2.3-.2029a.2064.2064 0 01.1968.1567l.5134 1.6361a.2064.2064 0 01-.082.2189h-.0001a.205.205 0 01-.0753.0326l-3.244.8946a.222.222 0 01-.2624-.1729.012.012 0 01-.0025-.0024 5.8422 5.8422 0 00-1.201-2.4466c-1.5041-1.8073-3.9452-2.5368-6.1943-1.851l-.0402.0123c-.1169.0371-.248-.0597-.285-.1766 0 0-.6236-2.958-.7481-3.3786a.2063.2063 0 01.14-.2568l1.6093-.2858a.2063.2063 0 01.237.0955l.9929 2.1203c.033.0534.076.1436.2498.1744.0268.0048 1.1835.1658 1.5169.2366.1012.0316.1966.0073.2864-.068l1.6107-1.5916a.2064.2064 0 01.2177-.0486zM16.021.6955A11.9968 11.9968 0 007.794.763C1.5889 3.086-1.5582 9.9993.7647 16.2044c2.323 6.205 9.2362 9.3522 15.4413 7.0293 6.2051-2.3229 9.3522-9.2362 7.0293-15.4413A11.997 11.997 0 0016.021.6955z"/></svg>Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.25_amd64.deb
+sudo apt install ./videowall_0.1.27_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.25_amd64.deb
+sudo apt install ./videowall-operador_0.1.27_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.25_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.27_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>RPG-Wall</b> y <b>RPG-Wall ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -222,13 +222,13 @@ sudo apt install ./videowall-botonera_0.1.25_amd64.deb</code></pre>
 
   <h3><svg class="os os--fedora" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671 0 .197.001.395-.03.619a1.002 1.002 0 0 1-1.137.893 1.002 1.002 0 0 1-.842-1.175 2.61 2.61 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672-.934 0-1.775.784-1.777 1.672.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093 0 0 .015 1.01-.016 1.776-.209 2.25-2.124 4.046-4.424 4.046-2.438 0-4.448-1.993-4.448-4.437.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.438 2.438 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407.23-1.848 1.883-3.256 3.754-3.256z"/></svg>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.25-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.27-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.25-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.27-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.25-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.27-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -391,7 +391,8 @@ wallui 192.168.10.21 &amp;
       <a href="#botoneras">Botonera</a>).</td></tr>
     <tr><td>En vivo</td><td>Muestra la imagen real del videowall en la miniatura. Desactívala si la red hasta el
       videowall es lenta: el videowall deja de mandarla.</td></tr>
-    <tr><td>Layout</td><td>Cambiar de layout. Pide confirmación y ofrece guardar el actual antes.</td></tr>
+    <tr><td>Layout</td><td>Cambiar de layout. Pide confirmación y ofrece guardar el actual antes. La <b>×</b> roja
+      junto a cada layout de la lista lo elimina, con confirmación (desde la versión 0.1.27).</td></tr>
     <tr><td>Guardar / Guardar como…</td><td>Guardar el videowall en el layout actual o en uno nuevo.</td></tr>
     <tr><td>Cerrar videowall</td><td>Para todo, cierra las aplicaciones del videowall y devuelve los monitores al
       escritorio. Pide confirmación.</td></tr>
@@ -429,7 +430,8 @@ wallui 192.168.10.21 &amp;
   </ul>
   <h3>Panel inferior</h3>
   <ul>
-    <li><b>Rejillas del videowall</b>: las plantillas guardadas, <b>Nueva…</b> y <b>Por monitor</b>.</li>
+    <li><b>Rejillas del videowall</b>: las plantillas guardadas, <b>Nueva…</b> y <b>Por monitor</b>. Un clic en una
+      plantilla la edita; clic derecho → <b>Eliminar…</b> la borra.</li>
     <li><b>Marcos</b>: <b>Horiz.</b> y <b>Vert.</b> en píxeles.</li>
     <li><b>Rejilla por monitor</b>: 1×1, 2×2, 3×3 y 4×4 para cada pantalla.</li>
   </ul>
@@ -683,6 +685,11 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <b>Guardar como…</b> y se cambian con el selector, el menú de la bandeja o la orden
     <code>load_layout</code>. Al cambiar de layout se sustituyen las fichas, las cuadrículas y la rejilla;
     los monitores no cambian.</p>
+  <p>Desde la versión 0.1.27, un layout se elimina con la <b>×</b> roja que tiene al lado en el selector, o con la
+    orden <code>remove_layout</code>. Se borra su fichero y desaparece de la botonera de todos los puestos; no se
+    puede deshacer. El que está en el videowall no se puede eliminar: cambia antes a otro. Si eliminas
+    <code>principal</code>, que es el que se carga al arrancar, la próxima vez se crea uno vacío con los monitores
+    conectados.</p>
   <p>Caso típico: un layout por turno o situación (<code>principal</code>, <code>noche</code>,
     <code>incidencia</code>, <code>visita</code>) y un sistema externo o una tarea programada que los cambia.</p>
   <h3>Formato</h3>
@@ -918,6 +925,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>save</code></td><td></td><td>Guarda el videowall en el layout actual.</td></tr>
     <tr><td><code>save_as</code></td><td><code>name</code></td><td>Guarda como layout nuevo (letras, números, espacios, <code>-</code>, <code>_</code>) y lo hace actual.</td></tr>
     <tr><td><code>load_layout</code></td><td><code>name</code></td><td>Carga un layout.</td></tr>
+    <tr><td><code>remove_layout</code></td><td><code>name</code></td><td>Elimina un layout guardado (desde la versión 0.1.27). El que está en el videowall no se puede: contesta con <code>notice</code>.</td></tr>
     <tr><td><code>set_stream</code></td><td><code>tile</code>, <code>stream</code></td><td><code>auto</code>, <code>main</code> o <code>sub</code>.</td></tr>
     <tr><td><code>set_audio</code></td><td><code>tile</code>, <code>on</code></td><td>Sonido de un vídeo local: <code>true</code> suena, <code>false</code> silenciado.</td></tr>
     <tr><td><code>set_page</code></td><td><code>tile</code>, <code>page</code></td><td>Página de un PDF (desde 1).</td></tr>
@@ -1649,7 +1657,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> RPG-Wall</span>
-    <span>© 2026 RPG-Wall. Manual técnico, versión 0.1.25.</span>
+    <span>© 2026 RPG-Wall. Manual técnico, versión 0.1.27.</span>
   </div>
 </footer>
 
