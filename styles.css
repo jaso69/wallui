@@ -163,6 +163,12 @@ main p a:not(.btn), main li a, main td a { text-decoration: underline; text-unde
 .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .dl__col--wide { grid-column: 1 / -1; }
 .dl__col h3 { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; }
+.os { display: inline-block; width: 1.45em; height: 1.45em; margin-right: .5em; vertical-align: -.36em; fill: currentColor; }
+.os--windows { fill: #0078d4; }
+.os--ubuntu { fill: #e95420; }
+.os--kubuntu { fill: #0079c1; }
+.os--fedora { fill: #51a2da; }
+.os--android { fill: #3ddc84; }
 .dl__item {
   display: grid; grid-template-columns: 1fr auto; grid-template-areas: "b e" "s e";
   gap: 2px 12px; align-items: center;
