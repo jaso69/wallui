@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manual técnico · WallUI</title>
-  <meta name="description" content="Manual técnico de WallUI: instalación, puertos y red, operadores, fuentes, rejillas, marcos, layouts, integración con sistemas de alarmas, licencias y solución de problemas.">
+  <title>Manual técnico · RPG-Wall</title>
+  <meta name="description" content="Manual técnico de RPG-Wall: instalación, puertos y red, operadores, fuentes, rejillas, marcos, layouts, integración con sistemas de alarmas, licencias y solución de problemas.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="menu.js" defer></script>
@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap top__in">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30"> WallUI</a>
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30"> RPG-Wall</a>
     <nav class="nav" aria-label="Secciones">
       <a href="index.html#funciones">Funciones</a>
       <a href="index.html#descargas">Descargas</a>
@@ -66,7 +66,7 @@
 <main class="doc" id="contenido" tabindex="-1">
 <header>
   <span class="eyebrow">Documentación</span>
-  <h1>Manual técnico de WallUI</h1>
+  <h1>Manual técnico de RPG-Wall</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
     solución de problemas. Válido para la versión 0.1.24 en Linux y en Windows.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
@@ -76,7 +76,7 @@
 <!-- ================================================================== -->
 <section id="conceptos">
   <h2>Conceptos</h2>
-  <p>WallUI tiene tres programas, que pueden estar en el mismo equipo o en equipos distintos:</p>
+  <p>RPG-Wall tiene tres programas, que pueden estar en el mismo equipo o en equipos distintos:</p>
   <div class="scroll"><table class="tbl tbl--wrap">
     <tr><th>Programa</th><th>Qué hace</th><th>Nombre del ejecutable</th></tr>
     <tr><td><b>El videowall</b></td><td>Pinta las fuentes en los monitores, decodifica el vídeo, lanza las
@@ -87,7 +87,7 @@
       miniatura del videowall y controles. No guarda estado propio: dibuja lo que le manda el videowall.</td>
       <td>Linux: <code>wallui</code><br>Windows: <code>wallui.exe</code></td></tr>
     <tr><td><b>La botonera</b></td><td>Un botón grande por layout, para quien solo cambia de layout (ver
-      <a href="#botoneras">Botonera</a>).</td><td>Linux: <code>wallui-botonera</code><br>Windows: <code>wallui-botonera.exe</code><br>Android: <b>WallUI botonera</b></td></tr>
+      <a href="#botoneras">Botonera</a>).</td><td>Linux: <code>wallui-botonera</code><br>Windows: <code>wallui-botonera.exe</code><br>Android: <b>RPG-Wall botonera</b></td></tr>
   </table></div>
   <p>El videowall abre su propia interfaz del operador, que flota siempre por encima de las fuentes en uno de
     los monitores. Además, cualquier número de puestos de la red puede manejar el mismo videowall con su propio
@@ -179,22 +179,24 @@
       <b>Acceso directo en el escritorio</b>.</li>
     <li>Qué deja instalado:
       <ul>
-        <li>el programa en <code>C:\Program Files\WallUI</code>, protegido contra cambios sin permisos de
-          administrador (GStreamer, ffmpeg y las herramientas de PDF van dentro);</li>
-        <li>en el menú Inicio: <b>WallUI</b> (el videowall), <b>Interfaz del operador</b> y <b>Desinstalar
-          WallUI</b>;</li>
+        <li>el programa en <code>C:\Program Files\RPG-Wall</code>, protegido contra cambios sin permisos de
+          administrador (GStreamer, ffmpeg y las herramientas de PDF van dentro). Si actualizas una versión
+          anterior, cuando el programa se llamaba WallUI, sigue en su carpeta de antes:
+          <code>C:\Program Files\WallUI</code>;</li>
+        <li>en el menú Inicio: <b>RPG-Wall</b> (el videowall), <b>Interfaz del operador</b> y <b>Desinstalar
+          RPG-Wall</b>;</li>
         <li>una regla del Firewall de Windows que abre el puerto 7821 al videowall en redes <b>privadas y de
           dominio</b> (no en redes públicas).</li>
       </ul></li>
     <li>Para actualizar, instala la versión nueva encima: cierra el videowall si está abierto y conserva toda la
       configuración.</li>
-    <li>Para desinstalar: <b>Configuración → Aplicaciones → Aplicaciones instaladas → WallUI</b>. Quita el
+    <li>Para desinstalar: <b>Configuración → Aplicaciones → Aplicaciones instaladas → RPG-Wall</b>. Quita el
       programa, los accesos, la regla del cortafuegos y el arranque automático. La configuración
       (<code>%APPDATA%\wall-monitors</code>) se conserva.</li>
   </ol>
-  <p>El instalador del operador deja la interfaz en <code>C:\Program Files\WallUI operador</code>, con su
+  <p>El instalador del operador deja la interfaz en <code>C:\Program Files\RPG-Wall operador</code>, con su
     acceso en el menú Inicio y (opcional) en el escritorio. No abre nada en el cortafuegos. El de la botonera
-    hace lo mismo en <code>C:\Program Files\WallUI botonera</code>.</p>
+    hace lo mismo en <code>C:\Program Files\RPG-Wall botonera</code>.</p>
 
   <p>En Linux, cada equipo lleva <b>un solo paquete</b>, que se instala con doble clic (Discover o el Centro de
     aplicaciones) o desde la terminal, como abajo. Para actualizar, instala el de la versión nueva igual.</p>
@@ -214,7 +216,7 @@ sudo apt install ./videowall-operador_0.1.24_amd64.deb
 <span class="c"># Botonera</span>
 sudo apt install ./videowall-botonera_0.1.24_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
-    controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>WallUI</b> y <b>WallUI ·
+    controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>RPG-Wall</b> y <b>RPG-Wall ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
     configuración del usuario se conserva.</p>
 
@@ -245,21 +247,21 @@ sudo dnf install ./videowall-botonera-0.1.24-1.fc44.x86_64.rpm</code></pre>
 <section id="primer-arranque">
   <h2>Primer arranque</h2>
   <ol>
-    <li><b>Abre WallUI.</b> Aparece una ventana sin bordes a pantalla completa en cada monitor y, encima, la
+    <li><b>Abre RPG-Wall.</b> Aparece una ventana sin bordes a pantalla completa en cada monitor y, encima, la
       interfaz del operador. En Linux, inicia antes la sesión en modo Wayland (en Kubuntu, «Plasma
       (Wayland)» en la pantalla de inicio de sesión).</li>
     <li><b>Layout inicial.</b> La primera vez se crea el layout <code>principal</code> con los monitores
       conectados, colocados como estén en la configuración de pantallas del sistema. Si los monitores no
       están en el orden físico del videowall, ordénalos primero en <b>Configuración → Pantalla</b> (Windows) o en
       la configuración de pantallas de KDE/GNOME.</li>
-    <li><b>Modo demostración.</b> Sin licencia, el videowall funciona completo con el rótulo «DEMO · WallUI · sin
+    <li><b>Modo demostración.</b> Sin licencia, el videowall funciona completo con el rótulo «DEMO · RPG-Wall · sin
       licencia» en cada monitor. Ver <a href="#licencia">Licencia</a>.</li>
     <li><b>Primer usuario remoto.</b> Si el videowall se va a manejar desde otros puestos, crea un usuario
       para ellos en la interfaz del propio videowall, con el permiso que necesiten: <b>Usuarios…</b> en la barra
       superior. Mientras no hay
       usuarios, la puerta remota rechaza todas las conexiones.</li>
     <li><b>Arranque automático.</b> En Windows, el instalador lo deja activado; se cambia en el menú del
-      icono de la bandeja, <b>Arrancar con Windows</b>. En Linux: clic derecho en <b>WallUI</b> en el menú de
+      icono de la bandeja, <b>Arrancar con Windows</b>. En Linux: clic derecho en <b>RPG-Wall</b> en el menú de
       aplicaciones → <b>Arrancar el videowall al iniciar sesión</b> (o <code>wallc --autostart si</code>).</li>
     <li><b>Configura las fuentes</b> (cámaras, páginas, escritorios…), colócalas y pulsa
       <b>Guardar</b>. Al siguiente arranque el videowall carga el layout tal cual, solo.</li>
@@ -341,8 +343,8 @@ wallui 192.168.10.20 &amp;
 wallui 192.168.10.21 &amp;
 
 <span class="c"># Windows (o desde el acceso del menú Inicio y el botón «Videowall…»)</span>
-"C:\Program Files\WallUI operador\wallui.exe" 192.168.10.20
-"C:\Program Files\WallUI operador\wallui.exe" 192.168.10.21</code></pre>
+"C:\Program Files\RPG-Wall operador\wallui.exe" 192.168.10.20
+"C:\Program Files\RPG-Wall operador\wallui.exe" 192.168.10.21</code></pre>
   <p>Sin puerto, el operador usa el 7821 para una dirección de la red y el 7820 para
     <code>127.0.0.1</code>/<code>localhost</code>. Cada videowall tiene su certificado; el operador recuerda la
     huella de cada uno por separado.</p>
@@ -446,7 +448,7 @@ wallui 192.168.10.21 &amp;
   <h3>Capturadoras y webcams</h3>
   <p>Las que ve el sistema aparecen solas en el catálogo (Linux: V4L2; Windows: Media Foundation o
     Kernel Streaming), en el grupo «Capturadoras y cámaras». El registro apunta, al arrancar cada una, los formatos
-    que ofrece. Por Kernel Streaming, WallUI pide Full HD de 25 a 60 imágenes por segundo si la tarjeta lo da;
+    que ofrece. Por Kernel Streaming, RPG-Wall pide Full HD de 25 a 60 imágenes por segundo si la tarjeta lo da;
     aún no se ha probado con una capturadora Datapath real.</p>
 
   <h3>Documentos e imágenes</h3>
@@ -625,7 +627,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <li><b>Por monitor</b> vuelve a las cuadrículas de cada pantalla.</li>
   </ol>
   <h3 id="mosaic">Un solo monitor gigante (NVIDIA Mosaic, Windows)</h3>
-  <p>Con Mosaic, Windows ve todo el videowall como un solo monitor. WallUI lo divide en las pantallas que tiene
+  <p>Con Mosaic, Windows ve todo el videowall como un solo monitor. RPG-Wall lo divide en las pantallas que tiene
     de verdad y trata cada una como un monitor, con su cuadrícula, su nombre (<code>DISPLAY1-1</code>,
     <code>DISPLAY1-2</code>…, por filas) y la compensación de marcos.</p>
   <div class="scroll"><table class="tbl tbl--wrap">
@@ -641,7 +643,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
       lo deja entero. Se aplica en el momento, sin mover las fuentes.</li>
     <li>Se guarda por tamaño de monitor y vale para todos los layouts.</li>
     <li>Si el controlador de NVIDIA ya corrige los marcos, el tamaño no es exacto y no se divide solo. Es mejor
-      quitar esa corrección en NVIDIA y usar la de WallUI.</li>
+      quitar esa corrección en NVIDIA y usar la de RPG-Wall.</li>
   </ul>
   <p>Aún no se ha probado con una NVIDIA real: compruébalo antes de una instalación.</p>
   <h3>Colocación de las pantallas</h3>
@@ -728,7 +730,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <h3>Preparar un puesto</h3>
   <ol>
     <li>En el videowall, pulsa <b>Usuarios…</b> y crea un usuario con el permiso <b>Solo botonera</b>.</li>
-    <li>Instala la botonera en el puesto y ábrela: <b>WallUI · botonera</b>.</li>
+    <li>Instala la botonera en el puesto y ábrela: <b>RPG-Wall · botonera</b>.</li>
     <li>La primera vez pide la dirección del videowall, el usuario y la contraseña, que recuerda salvo que lo
       desmarques. Confirma la huella del certificado, como en <a href="#remotos">cualquier puesto remoto</a>.</li>
   </ol>
@@ -767,7 +769,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <ol>
     <li>Descarga el <code>.apk</code> en la tablet y ábrelo. Android pide permiso para instalar aplicaciones de
       origen desconocido: acéptalo para el navegador o el gestor de archivos con el que lo abras.</li>
-    <li>Conecta la tablet a la misma red que el videowall y abre <b>WallUI botonera</b>.</li>
+    <li>Conecta la tablet a la misma red que el videowall y abre <b>RPG-Wall botonera</b>.</li>
     <li>Escribe la dirección del videowall, un usuario <b>Solo botonera</b> y su contraseña, y toca
       <b>Conectar</b>. El puerto es el 7821 si no se pone otro.</li>
     <li>La primera vez enseña la huella del certificado. Comprueba que es la del videowall y toca <b>Confiar y
@@ -784,7 +786,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   </ul>
   <p><img src="assets/capturas/botonera-android.webp" width="540" height="1200" loading="lazy"
     style="max-width: 270px; width: 100%; height: auto; border-radius: 12px"
-    alt="Botonera de WallUI en un móvil Android, con seis botones: Aparcamiento en verde, «En el videowall», y los demás en gris"></p>
+    alt="Botonera de RPG-Wall en un móvil Android, con seis botones: Aparcamiento en verde, «En el videowall», y los demás en gris"></p>
 
   <h3 id="stream-deck">Stream Deck: un layout con una orden</h3>
   <p>Desde la versión 0.1.6, un botón físico puede cargar un layout con una sola orden:</p>
@@ -797,9 +799,10 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <ol>
     <li>Guarda el layout en el videowall con <b>Guardar como…</b> (por ejemplo, <code>principal</code>).</li>
     <li>Abre el Bloc de notas y escribe esta línea, con el nombre del layout al final:
-<pre class="code"><code>@start "" "C:\Program Files\WallUI\wallui.exe" --layout=principal</code></pre></li>
+<pre class="code"><code>@start "" "C:\Program Files\RPG-Wall\wallui.exe" --layout=principal</code></pre>
+      Si el programa se instaló cuando se llamaba WallUI, la carpeta es <code>C:\Program Files\WallUI</code>.</li>
     <li>Guárdalo con un nombre acabado en <code>.cmd</code>, por ejemplo
-      <code>C:\WallUI\botones\principal.cmd</code>. En «Tipo», elige «Todos los archivos» para que el Bloc
+      <code>C:\RPG-Wall\botones\principal.cmd</code>. En «Tipo», elige «Todos los archivos» para que el Bloc
       de notas no añada <code>.txt</code>.</li>
     <li>En el programa de Stream Deck, arrastra la acción <b>Sistema → Abrir</b> a un botón y, en
       «Aplicación/Archivo», elige ese fichero.</li>
@@ -812,7 +815,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><th>Situación</th><th>Qué se ve</th></tr>
     <tr><td>Todo bien</td><td>El videowall cambia de layout. No aparece ninguna ventana.</td></tr>
     <tr><td>El layout no existe</td><td>«No hay ningún layout llamado «…»», con la lista de layouts guardados.</td></tr>
-    <tr><td>El videowall está cerrado</td><td>«El videowall no está abierto en este equipo. Ábrelo (icono «WallUI») y vuelve a pulsar el botón.»</td></tr>
+    <tr><td>El videowall está cerrado</td><td>«El videowall no está abierto en este equipo. Ábrelo (icono «RPG-Wall») y vuelve a pulsar el botón.»</td></tr>
     <tr><td>El videowall no contesta</td><td>«El videowall no contesta. Espera un momento y vuelve a pulsar el botón.»</td></tr>
   </table></div>
   <p>Los avisos salen en una ventana pequeña con un botón «Aceptar»; también se cierra con Intro o Esc.</p>
@@ -978,7 +981,7 @@ Start-Sleep -Milliseconds 500; $c.Close()</code></pre>
 <!-- ================================================================== -->
 <section id="alarmas">
   <h2>Integración con sistemas de alarmas</h2>
-  <p>WallUI no decide qué mostrar ante una alarma: lo decide el sistema que conoce la alarma (central de
+  <p>RPG-Wall no decide qué mostrar ante una alarma: lo decide el sistema que conoce la alarma (central de
     intrusión, control de accesos, VMS, SCADA, detección de incendios…) y se lo ordena al videowall. El patrón es
     siempre el mismo:</p>
   <ol>
@@ -1000,7 +1003,7 @@ Start-Sleep -Milliseconds 500; $c.Close()</code></pre>
   <h3>Ejemplo 1 · Librería mínima en Python</h3>
   <p>Sin dependencias externas (Python 3.8 o posterior). Guárdala como <code>videowall.py</code>; los ejemplos
     siguientes la usan.</p>
-<pre class="code"><code>"""videowall.py — cliente mínimo del protocolo de control de WallUI."""
+<pre class="code"><code>"""videowall.py — cliente mínimo del protocolo de control de RPG-Wall."""
 import hashlib, json, socket, ssl, time
 
 
@@ -1258,7 +1261,7 @@ while True:
   </ul>
   <h3>Activar</h3>
   <p>Con cada licencia recibes una <b>clave de activación</b> (<code>WUI-XXXX-XXXX-XXXX-XXXX-X</code>), una por
-    equipo. La primera vez que se usa queda ligada a ese equipo. Necesita WallUI 0.1.9 o posterior.</p>
+    equipo. La primera vez que se usa queda ligada a ese equipo. Necesita RPG-Wall 0.1.9 o posterior.</p>
   <ol>
     <li>En el operador, <b>Licencia…</b> → <b>Activar con clave</b>: escribe la clave, o cópiala y pulsa <b>Pegar</b>, y pulsa <b>Activar</b>.
       La licencia se pide por internet desde el equipo del operador (el del videowall no necesita conexión) y se
@@ -1277,7 +1280,7 @@ while True:
     tarjeta de red cableada; Windows: placa base e identificador de la instalación). Cambiar una pieza no
     invalida la licencia: si vuelves a activar con la clave, la reconoce como el mismo equipo. Cambiar de
     equipo o reinstalar el sistema puede hacerlo; en ese caso escribe a
-    <a href="mailto:info@wallui.es">info@wallui.es</a> para que liberemos la clave y vuelve a activarla en el
+    <a href="mailto:info@rpg-wall.eu">info@rpg-wall.eu</a> para que liberemos la clave y vuelve a activarla en el
     equipo nuevo.</p>
   <h3>Actualizaciones</h3>
   <p>Una versión publicada después de la fecha de «actualizaciones hasta» vuelve al modo demostración hasta
@@ -1393,7 +1396,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
   <div class="fault"><h4>El videowall no arranca: «no se pudo abrir el puerto de control 7820»</h4>
     <p><span>Causa</span>Ya hay un videowall abierto (quizá con el arranque automático) u otro programa usa el
       puerto.</p>
-    <p><span>Solución</span>Busca el icono de WallUI en la bandeja (en Windows puede estar en la flecha «^») y
+    <p><span>Solución</span>Busca el icono de RPG-Wall en la bandeja (en Windows puede estar en la flecha «^») y
       usa ese videowall, o ciérralo. Si es otro programa, arranca el videowall con <code>--port</code> y otro número.</p></div>
   <div class="fault"><h4>Linux: el videowall no arranca o dice que no hay Wayland</h4>
     <p><span>Causa</span>La sesión es X11.</p>
@@ -1557,7 +1560,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
       hace falta, pide renovación (y vuelve a activar con la clave) o vuelve a la versión cubierta.</p></div>
   <div class="fault"><h4>Volvió a «DEMO» tras cambiar hardware o reinstalar</h4>
     <p><span>Solución</span>Vuelve a activar con la clave en <b>Licencia…</b>. Si responde que ya está activada
-      en otro equipo, escribe a <a href="mailto:info@wallui.es">info@wallui.es</a> para que la liberemos.</p></div>
+      en otro equipo, escribe a <a href="mailto:info@rpg-wall.eu">info@rpg-wall.eu</a> para que la liberemos.</p></div>
 
   <h3>Integración</h3>
   <div class="fault"><h4>Mi sistema no puede conectar al 7820 desde otro servidor</h4>
@@ -1635,7 +1638,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
     <tr><th scope="row">VA-API</th><td>Interfaz de decodificación de vídeo por hardware de Intel y AMD en Linux.</td></tr>
     <tr><th scope="row">Wayland</th><td>Sistema gráfico moderno de Linux, necesario para el videowall.</td></tr>
   </table></div>
-  <p class="note">¿Algo que no está en este manual? Escríbenos a <a href="mailto:info@wallui.es">info@wallui.es</a>.</p>
+  <p class="note">¿Algo que no está en este manual? Escríbenos a <a href="mailto:info@rpg-wall.eu">info@rpg-wall.eu</a>.</p>
 </section>
 
 </main>
@@ -1643,8 +1646,8 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> WallUI</span>
-    <span>© 2026 WallUI. Manual técnico, versión 0.1.24.</span>
+    <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> RPG-Wall</span>
+    <span>© 2026 RPG-Wall. Manual técnico, versión 0.1.24.</span>
   </div>
 </footer>
 
