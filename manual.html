@@ -267,7 +267,7 @@ sudo dnf install ./videowall-botonera-0.1.28-1.fc44.x86_64.rpm</code></pre>
       firmware distinto, se actualiza solo al arrancar; después hay que apagar y encender el equipo. Además,
       cualquier capturadora o webcam compatible con Linux (V4L2).</td></tr>
     <tr><td>Vídeo</td><td>GStreamer y ffmpeg completos, con H.264 y H.265.</td></tr>
-    <tr><td>Red</td><td>Todas las tarjetas de red por cable con DHCP. El videowall acepta operadores remotos en el
+    <tr><td>Red</td><td>IP fija o DHCP, a elegir al instalar. El videowall acepta operadores remotos en el
       puerto 7821 (ver <a href="#red">Puertos y red</a>).</td></tr>
     <tr><td>Idioma</td><td>Español, teclado español y hora de Madrid.</td></tr>
   </table></div>
@@ -315,7 +315,20 @@ sudo dnf install ./videowall-botonera-0.1.28-1.fc44.x86_64.rpm</code></pre>
       USB en modo UEFI.</li>
     <li>Aparece el instalador con la lista de discos del equipo (el USB no sale). Escribe el <b>número</b> del
       disco donde instalar y pulsa <kbd>Intro</kbd>.</li>
-    <li>Confirma escribiendo <b>SI</b>: el disco se borra entero. La grabación dura unos minutos, según el disco y
+    <li><b>Red.</b> Aparecen las tarjetas de red por cable, con su dirección MAC y si tienen el cable conectado.
+      Pulsa <kbd>Intro</kbd> para dejarlas todas por DHCP, o escribe el número de la tarjeta de la red del
+      videowall y después:
+      <ul>
+        <li>la <b>dirección IP con su máscara</b>, por ejemplo <code>192.168.10.20/24</code> (sin máscara se pone
+          <code>/24</code>);</li>
+        <li>la <b>puerta de enlace</b> y el <b>servidor DNS</b>: en una red propia del videowall sin salida a internet,
+          deja los dos en blanco con <kbd>Intro</kbd>.</li>
+      </ul>
+      Las demás tarjetas quedan por DHCP.</li>
+    <li><b>Contraseña.</b> Escribe dos veces la contraseña de <b>root</b> (8 caracteres o más): sirve para entrar
+      en el equipo y por <b>SSH</b> (<code>ssh root@192.168.10.20</code>), para mantenimiento. Si pulsas
+      <kbd>Intro</kbd> sin escribir nada, el equipo queda sin contraseña de root y con el SSH apagado.</li>
+    <li>Revisa el resumen (disco, red y acceso) y confirma escribiendo <b>SI</b>: el disco se borra entero. La grabación dura unos minutos, según el disco y
       el USB.</li>
     <li>Cuando diga «RPG-Wall está instalado», retira el USB y pulsa <kbd>Intro</kbd>: el equipo se reinicia.</li>
     <li>En el primer arranque, el sistema prepara solo el disco completo y abre el videowall. Desde ahí, sigue en
