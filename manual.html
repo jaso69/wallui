@@ -40,6 +40,7 @@
     <li><a href="#conceptos">Conceptos</a></li>
     <li><a href="#requisitos">Requisitos</a></li>
     <li><a href="#instalacion">Instalación</a></li>
+    <li><a href="#rpg-wall-os">RPG-Wall OS</a></li>
     <li><a href="#primer-arranque">Primer arranque</a></li>
     <li><a href="#red">Puertos y red</a></li>
     <li><a href="#operador">La interfaz del operador</a></li>
@@ -244,6 +245,89 @@ sudo dnf install ./videowall-botonera-0.1.28-1.fc44.x86_64.rpm</code></pre>
 </section>
 
 <!-- ================================================================== -->
+<section id="rpg-wall-os">
+  <h2>RPG-Wall OS</h2>
+  <p>RPG-Wall OS es un <b>sistema operativo optimizado para videowall</b>, basado en Ubuntu 26.04 LTS. Se instala
+    desde un USB en el disco del equipo y, al encenderlo, abre directamente el videowall a pantalla completa en
+    todas las salidas, sin escritorio. No hay que instalar paquetes, drivers ni códecs: todo va dentro.</p>
+
+  <h3>Características</h3>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Parte</th><th>Qué lleva</th></tr>
+    <tr><td>Base</td><td>Ubuntu 26.04 LTS mínimo, sin escritorio, con cinco años de actualizaciones de seguridad.</td></tr>
+    <tr><td>RPG-Wall</td><td>El videowall con su interfaz del operador, en modo <a href="#dedicado">equipo
+      dedicado</a>: arranca solo al encender y se vuelve a abrir si se cae.</td></tr>
+    <tr><td>Gráficas Intel y AMD</td><td>Mesa con OpenGL, Vulkan y VA-API: el vídeo va del decodificador a la
+      pantalla sin pasar por la CPU.</td></tr>
+    <tr><td>Gráficas NVIDIA</td><td>Driver de NVIDIA 620, desde la generación Turing (RTX 20, Quadro RTX, T400,
+      T1000, RTX A400, A1000, RTX 30, 40, 50 y RTX PRO), con decodificación por NVDEC. Las anteriores (Maxwell,
+      Pascal) no son compatibles.</td></tr>
+    <tr><td>Capturadoras</td><td>Driver de las Datapath Vision (como la VisionSC-HD4+) integrado, con su firmware y
+      las entradas en orden fijo (<code>/dev/dada0</code>, <code>/dev/dada1</code>…). Si la tarjeta tiene un
+      firmware distinto, se actualiza solo al arrancar; después hay que apagar y encender el equipo. Además,
+      cualquier capturadora o webcam compatible con Linux (V4L2).</td></tr>
+    <tr><td>Vídeo</td><td>GStreamer y ffmpeg completos, con H.264 y H.265.</td></tr>
+    <tr><td>Red</td><td>Todas las tarjetas de red por cable con DHCP. El videowall acepta operadores remotos en el
+      puerto 7821 (ver <a href="#red">Puertos y red</a>).</td></tr>
+    <tr><td>Idioma</td><td>Español, teclado español y hora de Madrid.</td></tr>
+  </table></div>
+
+  <h3>Requisitos</h3>
+  <ul>
+    <li>PC x86 de 64 bits con arranque <b>UEFI</b> y <b>Secure Boot desactivado</b> en la BIOS.</li>
+    <li>Un disco de <b>32 GB o más</b>, que se borra entero al instalar.</li>
+    <li>Gráficas Intel (integradas desde la 7.ª generación, Kaby Lake, e Intel Arc), AMD Radeon y Radeon PRO
+      actuales, o NVIDIA desde Turing.</li>
+    <li>Un USB de <b>4 GB o más</b> para la instalación (se borra al grabarlo).</li>
+  </ul>
+
+  <h3>Cómo conseguir la imagen</h3>
+  <p>La imagen se entrega bajo petición: escríbenos a
+    <a href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20OS%20-%20Informaci%C3%B3n">info@rpg-wall.eu</a>. Es un
+    fichero <code>rpg-wall_VERSIÓN.iso</code> de unos 2 GB que se graba en un USB.</p>
+
+  <h3>Grabar el USB</h3>
+  <p>La ISO se graba <b>tal cual</b>, bloque a bloque, en el USB. No basta con copiar el fichero al USB, y no
+    arranca desde un DVD.</p>
+  <h4>En Linux</h4>
+  <ol>
+    <li>Conecta el USB y averigua su nombre con <code>lsblk</code>: es el disco del tamaño del USB, por ejemplo
+      <code>/dev/sdb</code>. <b>Asegúrate bien</b>: lo que esté en ese disco se borra.</li>
+    <li>Grábalo:
+<pre class="code"><code>sudo dd if=rpg-wall_0.1.28.iso of=/dev/sdb bs=4M conv=fsync status=progress</code></pre></li>
+    <li>Cuando termine, retira el USB.</li>
+  </ol>
+  <p>También sirve la herramienta gráfica del escritorio para restaurar o grabar imágenes de disco, como
+    <b>Discos</b> en Ubuntu (Restaurar imagen de disco) o <b>ISO Image Writer</b> en Kubuntu.</p>
+  <h4>En Windows</h4>
+  <ol>
+    <li>Descarga <b>Rufus</b> (rufus.ie), conecta el USB y ábrelo.</li>
+    <li>En <b>Dispositivo</b>, elige el USB; en <b>Elección de arranque</b>, la ISO de RPG-Wall OS.</li>
+    <li>Pulsa <b>Empezar</b>. Cuando Rufus pregunte cómo escribir la imagen, elige <b>Escribir en modo imagen
+      DD</b> (no el modo ISO).</li>
+  </ol>
+  <p>También sirve <b>balenaEtcher</b>: elige la ISO y el USB, y graba.</p>
+
+  <h3>Instalar</h3>
+  <ol>
+    <li>Conecta el USB al equipo del videowall y enciéndelo desde él: pulsa la tecla del menú de arranque al
+      encender (según el fabricante, <kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>F8</kbd> o <kbd>Esc</kbd>) y elige el
+      USB en modo UEFI.</li>
+    <li>Aparece el instalador con la lista de discos del equipo (el USB no sale). Escribe el <b>número</b> del
+      disco donde instalar y pulsa <kbd>Intro</kbd>.</li>
+    <li>Confirma escribiendo <b>SI</b>: el disco se borra entero. La grabación dura unos minutos, según el disco y
+      el USB.</li>
+    <li>Cuando diga «RPG-Wall está instalado», retira el USB y pulsa <kbd>Intro</kbd>: el equipo se reinicia.</li>
+    <li>En el primer arranque, el sistema prepara solo el disco completo y abre el videowall. Desde ahí, sigue en
+      <a href="#primer-arranque">Primer arranque</a>.</li>
+  </ol>
+  <div class="box box--warn"><b>Antes de reinstalar o actualizar</b>
+    <p>Instalar RPG-Wall OS borra el disco entero, también la configuración del videowall (layouts, cámaras,
+      fuentes, usuarios y licencia). Si el equipo ya estaba en uso, guarda antes una copia como se explica en
+      <a href="#ficheros">Ficheros y copias</a> y recupérala después. Si después la licencia no se reconoce,
+      vuelve a activarla con la clave (ver <a href="#licencia">Cambios de hardware</a>).</p></div>
+</section>
+
 <section id="primer-arranque">
   <h2>Primer arranque</h2>
   <ol>
