@@ -318,3 +318,9 @@ main p a:not(.btn), main li a, main td a { text-decoration: underline; text-unde
 .os-title img { width: 1.25em; height: 1.25em; flex: none; }
 .section__lead b { color: var(--text); }
 .doc h2 .h2-logo { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.18em; margin-right: .1em; }
+
+/* Apartados dentro de una entrada del índice del manual */
+.toc li ul { list-style: none; margin: 0; padding: 0 0 0 16px; }
+.toc li li { counter-increment: none; }
+.toc li li a::before { content: none; }
+.toc li li a { font-size: .85rem; }

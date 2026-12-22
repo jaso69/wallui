@@ -40,7 +40,12 @@
     <li><a href="#conceptos">Conceptos</a></li>
     <li><a href="#requisitos">Requisitos</a></li>
     <li><a href="#instalacion">Instalación</a></li>
-    <li><a href="#rpg-wall-os">RPG-Wall OS</a></li>
+    <li><a href="#rpg-wall-os">RPG-Wall OS</a>
+      <ul>
+        <li><a href="#os-puesta">Puesta en marcha</a></li>
+        <li><a href="#os-ajustes">Ajustes del equipo</a></li>
+        <li><a href="#os-mantenimiento">Actualizar y copias</a></li>
+      </ul></li>
     <li><a href="#primer-arranque">Primer arranque</a></li>
     <li><a href="#red">Puertos y red</a></li>
     <li><a href="#operador">La interfaz del operador</a></li>
@@ -69,7 +74,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de RPG-Wall</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.28 en Linux y en Windows.</p>
+    solución de problemas. Válido para la versión 0.1.28 en Linux y en Windows, y para RPG-Wall OS 0.1.29.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -249,12 +254,17 @@ sudo dnf install ./videowall-botonera-0.1.28-1.fc44.x86_64.rpm</code></pre>
   <h2><img class="h2-logo" src="assets/logo.svg" alt="" width="32" height="32"> RPG-Wall OS</h2>
   <p>RPG-Wall OS es un <b>sistema operativo optimizado para videowall</b>, basado en Ubuntu 26.04 LTS. Se instala
     desde un USB en el disco del equipo y, al encenderlo, abre directamente el videowall a pantalla completa en
-    todas las salidas, sin escritorio. No hay que instalar paquetes, drivers ni códecs: todo va dentro.</p>
+    todas las salidas, sin escritorio. No hay que instalar paquetes, drivers ni códecs: todo va dentro. La red, la
+    hora, el sonido, las pantallas, las actualizaciones y las copias de seguridad se manejan desde la propia
+    interfaz.</p>
+  <p>Está pensado para centros de control con la <b>red cerrada</b>: solo conviene tener internet en la puesta en
+    marcha, y después se actualiza con un pendrive.</p>
 
   <h3>Características</h3>
   <div class="scroll"><table class="tbl tbl--wrap">
     <tr><th>Parte</th><th>Qué lleva</th></tr>
-    <tr><td>Base</td><td>Ubuntu 26.04 LTS mínimo, sin escritorio, con cinco años de actualizaciones de seguridad.</td></tr>
+    <tr><td>Base</td><td>Ubuntu 26.04 LTS mínimo, sin escritorio y de solo lectura: un corte de luz no
+      estropea el sistema. Las mejoras y los parches llegan con cada versión de RPG-Wall OS.</td></tr>
     <tr><td>RPG-Wall</td><td>El videowall con su interfaz del operador, en modo <a href="#dedicado">equipo
       dedicado</a>: arranca solo al encender y se vuelve a abrir si se cae.</td></tr>
     <tr><td>Gráficas Intel y AMD</td><td>Mesa con OpenGL, Vulkan y VA-API: el vídeo va del decodificador a la
@@ -267,9 +277,16 @@ sudo dnf install ./videowall-botonera-0.1.28-1.fc44.x86_64.rpm</code></pre>
       firmware distinto, se actualiza solo al arrancar; después hay que apagar y encender el equipo. Además,
       cualquier capturadora o webcam compatible con Linux (V4L2).</td></tr>
     <tr><td>Vídeo</td><td>GStreamer y ffmpeg completos, con H.264 y H.265.</td></tr>
-    <tr><td>Red</td><td>IP fija o DHCP, a elegir al instalar. El videowall acepta operadores remotos en el
+    <tr><td>Páginas web</td><td>Chromium y Firefox ESR incluidos; Google Chrome se <a href="#os-navegadores">instala
+      con un botón</a>. Con letras para emojis, chino, japonés, coreano, árabe y otros alfabetos.</td></tr>
+    <tr><td>Escritorios remotos</td><td>Remmina, con RDP y VNC.</td></tr>
+    <tr><td>Imágenes y vídeos</td><td>Se <a href="#subir">suben desde el operador</a> o se copian de un pendrive.</td></tr>
+    <tr><td>Actualizaciones</td><td>Con un pendrive, sin internet y con <a href="#os-actualizar">vuelta atrás
+      automática</a> si la versión nueva falla.</td></tr>
+    <tr><td>Red</td><td>IP fija o DHCP, a elegir al instalar o <a href="#os-red">después</a>. El videowall acepta operadores remotos en el
       puerto 7821 (ver <a href="#red">Puertos y red</a>).</td></tr>
-    <tr><td>Idioma</td><td>Español, teclado español y hora de Madrid.</td></tr>
+    <tr><td>Idioma</td><td>Español y teclado español. La zona horaria es la de Madrid, y se <a href="#os-hora">puede
+      cambiar</a>.</td></tr>
   </table></div>
 
   <h3>Requisitos</h3>
@@ -284,7 +301,8 @@ sudo dnf install ./videowall-botonera-0.1.28-1.fc44.x86_64.rpm</code></pre>
   <h3>Cómo conseguir la imagen</h3>
   <p>La imagen se entrega bajo petición: escríbenos a
     <a href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20OS%20-%20Informaci%C3%B3n">info@rpg-wall.eu</a>. Es un
-    fichero <code>rpg-wall_VERSIÓN.iso</code> de unos 2 GB que se graba en un USB.</p>
+    fichero <code>rpg-wall_VERSIÓN.iso</code> de unos 3 GB que se graba en un USB. Las versiones siguientes se entregan también como archivo
+    <code>.rpgwall</code>, para actualizar los equipos ya instalados.</p>
 
   <h3>Grabar el USB</h3>
   <p>La ISO se graba <b>tal cual</b>, bloque a bloque, en el USB. No basta con copiar el fichero al USB, y no
@@ -294,7 +312,7 @@ sudo dnf install ./videowall-botonera-0.1.28-1.fc44.x86_64.rpm</code></pre>
     <li>Conecta el USB y averigua su nombre con <code>lsblk</code>: es el disco del tamaño del USB, por ejemplo
       <code>/dev/sdb</code>. <b>Asegúrate bien</b>: lo que esté en ese disco se borra.</li>
     <li>Grábalo:
-<pre class="code"><code>sudo dd if=rpg-wall_0.1.28.iso of=/dev/sdb bs=4M conv=fsync status=progress</code></pre></li>
+<pre class="code"><code>sudo dd if=rpg-wall_VERSIÓN.iso of=/dev/sdb bs=4M conv=fsync status=progress</code></pre></li>
     <li>Cuando termine, retira el USB.</li>
   </ol>
   <p>También sirve la herramienta gráfica del escritorio para restaurar o grabar imágenes de disco, como
@@ -331,18 +349,174 @@ sudo dnf install ./videowall-botonera-0.1.28-1.fc44.x86_64.rpm</code></pre>
     <li>Revisa el resumen (disco, red y acceso) y confirma escribiendo <b>SI</b>: el disco se borra entero. La grabación dura unos minutos, según el disco y
       el USB.</li>
     <li>Cuando diga «RPG-Wall está instalado», retira el USB y pulsa <kbd>Intro</kbd>: el equipo se reinicia.</li>
-    <li>En el primer arranque, el sistema prepara solo el disco completo y abre el videowall. Desde ahí, sigue en
-      <a href="#primer-arranque">Primer arranque</a>.</li>
+    <li>Al arrancar se abre el videowall. Si hay varias pantallas, la primera vez se abren también los
+      <a href="#os-ajustes">ajustes del equipo</a> para colocarlas. Desde ahí, sigue la
+      <a href="#os-puesta">puesta en marcha</a>.</li>
   </ol>
-  <div class="box box--warn"><b>Antes de reinstalar o actualizar</b>
-    <p>Instalar RPG-Wall OS borra el disco entero, también la configuración del videowall (layouts, cámaras,
-      fuentes, usuarios y licencia). Si el equipo ya estaba en uso, guarda antes una copia como se explica en
-      <a href="#ficheros">Ficheros y copias</a> y recupérala después. Si después la licencia no se reconoce,
-      vuelve a activarla con la clave (ver <a href="#licencia">Cambios de hardware</a>).</p></div>
+  <div class="box"><b>El disco ya tiene RPG-Wall OS</b>
+    <p>El instalador lo reconoce y pregunta qué hacer:</p>
+    <ol>
+      <li>Poner la versión del USB y conservar todo: layouts, licencia, vídeos y red.</li>
+      <li>Instalar de cero, que borra el disco entero.</li>
+    </ol>
+    <p>Las imágenes anteriores a la 0.1.29.5 no se pueden actualizar: hay que instalar de cero, con una copia hecha
+      antes (ver <a href="#ficheros">Ficheros y copias</a>).</p></div>
+
+  <h3 id="os-puesta">Puesta en marcha</h3>
+  <p>Lo más cómodo es hacerla con internet y pasar después el equipo a su red definitiva. En el día a día no
+    necesita conexión.</p>
+  <ol>
+    <li><b>Coloca las pantallas</b> en los <a href="#os-ajustes">ajustes del equipo</a>.</li>
+    <li><b>Activa la licencia</b> en el operador, <b>Ajustes → Licencia</b> (ver <a href="#licencia">Licencia</a>).</li>
+    <li>Si alguna web exige Chrome, <b>instálalo</b> en <a href="#os-navegadores">Navegadores</a>.</li>
+    <li>Pon el <b>servidor horario</b> y los <b>certificados</b> de la organización, si los hay.</li>
+    <li>Crea los <a href="#remotos">usuarios remotos</a>, configura las fuentes y guarda el layout.</li>
+    <li>Pon la <a href="#os-red">red definitiva</a>.</li>
+    <li>Guarda una <a href="#os-copia">copia de seguridad</a> en un pendrive.</li>
+  </ol>
+
+  <h3 id="os-ajustes">Ajustes del equipo</h3>
+  <p>Todo lo del equipo se cambia desde una sola ventana, sin escritorio ni terminal. Se abre con
+    <kbd>Alt</kbd>+<kbd>P</kbd> con el ratón sobre el videowall, o en el operador, en <b>Ajustes → Abrir los
+    ajustes…</b>. También se puede abrir desde un operador remoto, pero siempre aparece <b>en el propio
+    videowall</b> y se maneja con su ratón y su teclado. <b>Listo</b> la cierra.</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Pestaña</th><th>Para qué</th></tr>
+    <tr><td><a href="#os-pantallas">Pantallas</a></td><td>Qué monitor va en cada sitio.</td></tr>
+    <tr><td><a href="#os-red">Red</a></td><td>DHCP o IP fija en cada tarjeta.</td></tr>
+    <tr><td><a href="#os-hora">Hora</a></td><td>Zona horaria y servidor horario, o la hora a mano.</td></tr>
+    <tr><td><a href="#os-sonido">Sonido</a></td><td>Por qué salida suena, volumen y prueba.</td></tr>
+    <tr><td><a href="#os-navegadores">Navegadores</a></td><td>Google Chrome y los certificados de la organización.</td></tr>
+    <tr><td><a href="#os-mantenimiento">Mantenimiento</a></td><td>Actualizar, copia de seguridad e informe para soporte.</td></tr>
+    <tr><td><a href="#os-apagar">Equipo</a></td><td>Apagar, reiniciar y ver la versión.</td></tr>
+  </table></div>
+
+  <h3 id="os-pantallas">Pantallas: identificarlas y colocarlas</h3>
+  <p><img src="assets/capturas/os-pantallas.webp" width="1600" height="900" loading="lazy" style="max-width:100%;height:auto"
+    alt="Identificar pantallas: cada monitor muestra su número, su fila, su columna y su salida, y los ajustes las colocan en 2×2"></p>
+  <ol>
+    <li>Pulsa <b>Identificar pantallas</b>: cada monitor muestra un número gigante, con su fila, su columna y la
+      salida de la gráfica a la que está conectado (por ejemplo, <code>GPU0 DP-1</code>).</li>
+    <li>Elige la <b>forma del videowall</b> (4×1, 2×2, 1×4…) o ajusta las columnas y las filas.</li>
+    <li><b>Arrastra cada número</b> al sitio que ocupa su monitor. Se aplica al momento y las fuentes van con su
+      monitor.</li>
+  </ol>
+  <ul>
+    <li>La colocación se guarda aparte de los layouts: cargar uno antiguo no descoloca el videowall. Una fuente que
+      ocupe varias pantallas puede descuadrarse si dejan de estar juntas.</li>
+    <li>Un monitor que se conecta después muestra su número y «Sin colocar» hasta que se arrastra a su sitio.</li>
+    <li>Cada monitor usa su resolución preferida. No se puede cambiar ni girar la imagen.</li>
+  </ul>
+
+  <h3 id="os-red">Red</h3>
+  <p><img src="assets/capturas/os-red.webp" width="1240" height="430" loading="lazy" style="max-width:100%;height:auto"
+    alt="Red a prueba: cuenta atrás para confirmar el cambio o volver a la red de antes"></p>
+  <ol>
+    <li>En la tarjeta que quieras cambiar, elige <b>Automática (DHCP)</b> o <b>IP fija</b>. La dirección se escribe
+      con su máscara (<code>192.168.10.20/24</code>); la puerta de enlace y los DNS pueden quedar vacíos en una red
+      sin salida a internet.</li>
+    <li>Pulsa <b>Probar el cambio</b>. La red nueva se pone en ese momento.</li>
+    <li>Comprueba que funciona y pulsa <b>Sí, dejarla así</b>. Si en <b>60 segundos</b> nadie lo confirma, vuelve
+      sola la red de antes. Un corte de luz durante la prueba también la deshace.</li>
+  </ol>
+  <p>Solo aparecen las tarjetas de red por cable. El wifi no está disponible.</p>
+
+  <h3 id="os-hora">Hora</h3>
+  <ul>
+    <li><b>Automática:</b> sin escribir nada, usa el servidor horario de Ubuntu, por internet. En una red cerrada,
+      escribe la dirección del <b>servidor horario (NTP)</b> de la red; se admiten varios, separados por comas.</li>
+    <li><b>A mano:</b> para redes sin servidor horario. El reloj se irá atrasando o adelantando poco a poco.</li>
+    <li>Arriba se lee la hora del equipo y si está en hora, y con qué servidor.</li>
+    <li>La <b>zona horaria</b> se busca por su nombre (<code>madrid</code>, <code>canary</code>…).</li>
+  </ul>
+
+  <h3 id="os-sonido">Sonido</h3>
+  <p>Elige por qué salida suenan los vídeos: las salidas HDMI y DisplayPort aparecen con el nombre del monitor cuando
+    este lo comunica. <b>Probar el sonido</b> hace sonar dos notas por la salida elegida. La elección se conserva al
+    reiniciar.</p>
+
+  <h3 id="os-navegadores">Navegadores y certificados</h3>
+  <p><img src="assets/capturas/os-navegadores.webp" width="1240" height="490" loading="lazy" style="max-width:100%;height:auto"
+    alt="Navegadores: instalar Google Chrome y los certificados de la organización"></p>
+  <p><b>Chromium</b> y <b>Firefox ESR</b> vienen incluidos y bastan para casi todas las
+    <a href="#fuentes">páginas web</a>. <b>Google Chrome</b> no se puede incluir en la imagen y se instala en cada
+    equipo:</p>
+  <ul>
+    <li>con internet, <b>Instalar Chrome desde internet</b>, que lo descarga de Google;</li>
+    <li>sin internet, descarga en otro ordenador el instalador de Chrome para Linux (<code>.deb</code>), ponlo en un
+      pendrive fuera de carpetas y pulsa <b>Instalar Chrome desde el USB</b>.</li>
+  </ul>
+  <p>Actualizar RPG-Wall OS conserva Chrome, pero no lo pone al día: para eso, vuelve a pulsar su botón.</p>
+  <p><b>Certificados de la organización.</b> Si las webs internas salen como «no seguras», instala el certificado de
+    la <b>autoridad (CA)</b> que las firma. Pídeselo al departamento de informática, ponlo en un pendrive fuera de
+    carpetas (<code>.crt</code>, <code>.cer</code>, <code>.pem</code> o <code>.der</code>) y pulsa
+    <b>Instalar</b>. El certificado de una sola web no sirve. Después, quita del videowall las webs que ya
+    estuvieran abiertas y vuelve a ponerlas.</p>
+
+  <h3 id="os-mantenimiento">Mantenimiento con un pendrive</h3>
+  <p><img src="assets/capturas/os-mantenimiento.webp" width="1240" height="780" loading="lazy" style="max-width:100%;height:auto"
+    alt="Mantenimiento: actualizar, guardar y restaurar copias de seguridad e informe para soporte"></p>
+  <p>Sirve cualquier pendrive en FAT32, exFAT o NTFS; se reconoce solo al conectarlo. Mientras hay un trabajo en
+    marcha, no lo quites ni apagues el equipo; los ajustes sí se pueden cerrar.</p>
+  <h4 id="os-actualizar">Actualizar, sin internet</h4>
+  <ol>
+    <li>Copia el archivo de la versión nueva (<code>rpg-wall-os_VERSIÓN.rpgwall</code>) en un pendrive, fuera de
+      carpetas, y conéctalo al equipo del videowall.</li>
+    <li>En <b>Mantenimiento</b>, pulsa <b>Actualizar con «…»</b>. El videowall sigue funcionando mientras se graba.</li>
+    <li>Cuando termine, <b>Reiniciar ahora…</b>, o más tarde: la versión nueva se usa desde el siguiente arranque.</li>
+  </ol>
+  <ul>
+    <li>Se conservan los layouts, las imágenes y los vídeos, la licencia, los usuarios, la red y Chrome.</li>
+    <li>El archivo va firmado: si está dañado o no es de RPG-Wall, se rechaza sin tocar nada.</li>
+    <li>La versión nueva se graba al lado de la que está en marcha. Si se va la luz mientras tanto, el equipo
+      arranca con la de siempre; y si la nueva no consigue abrir el videowall en tres arranques, <b>vuelve sola la
+      anterior</b>.</li>
+    <li><b>Volver a la…</b> recupera a mano la versión anterior en el siguiente arranque.</li>
+    <li>La fecha de «actualizaciones hasta» de la licencia también cuenta aquí (ver <a href="#licencia">Licencia</a>).</li>
+  </ul>
+  <h4 id="os-copia">Copia de seguridad y restauración</h4>
+  <ul>
+    <li><b>Guardar una copia</b> crea en el pendrive la carpeta <code>RPG-Wall copia IP FECHA</code> con los layouts,
+      las fuentes, los usuarios, la licencia, la colocación de las pantallas, la red, la hora y los certificados.
+      Con <b>Con imágenes y vídeos</b> activado, también los archivos subidos al equipo.</li>
+    <li>No incluye Google Chrome, la salida de sonido, la contraseña de root ni las sesiones iniciadas en las
+      páginas web.</li>
+    <li><b>Restaurar…</b> comprueba la copia entera antes de cambiar nada; si está dañada, la rechaza. El videowall
+      se cierra unos segundos y vuelve con la copia.</li>
+    <li>Sirve para recuperar un equipo recién instalado, y para llevar la configuración a otro: el que ya tiene
+      licencia conserva la suya, y la IP fija solo se pone si es la misma tarjeta de red.</li>
+    <li>Un vídeo de 4 GB o más no cabe en un pendrive FAT32: formatéalo en exFAT.</li>
+  </ul>
+  <div class="box box--warn"><b>La copia lleva contraseñas</b>
+    <p>Las de las cámaras y los escritorios remotos van sin cifrar. Guarda el pendrive en un sitio seguro.</p></div>
+  <h4 id="os-informe">Informe para soporte</h4>
+  <p>Si algo falla, <b>Guardar el informe</b> deja en el pendrive un archivo <code>RPG-Wall informe IP
+    FECHA.tar.gz</code> con los registros, el hardware, los monitores y la configuración. Las contraseñas se quitan
+    antes de guardarlo; las direcciones IP y los nombres de las fuentes sí van. Envíalo a
+    <a href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20OS%20-%20Informe%20de%20soporte">info@rpg-wall.eu</a> con una
+    descripción de lo que ocurre.</p>
+
+  <h3 id="os-apagar">Apagar y reiniciar</h3>
+  <p>En los ajustes, pestaña <b>Equipo</b>, o en el operador, <b>Ajustes → Apagar o reiniciar…</b>. Desde un puesto
+    remoto, solo los administradores. Si se apaga, hay que ir hasta el equipo para volver a encenderlo. Al arrancar se
+    carga el layout <code>principal</code>.</p>
+
+  <h3 id="os-ssh">Mantenimiento avanzado</h3>
+  <p>Con contraseña de root se puede entrar por SSH, o en el propio equipo con
+    <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F2</kbd> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd> vuelve al videowall):</p>
+<pre class="code"><code>rpg-wall-actualizar --estado              <span class="c"># versión en marcha y la otra instalada</span>
+rpg-wall-actualizar ARCHIVO.rpgwall       <span class="c"># actualizar</span>
+rpg-wall-actualizar --volver              <span class="c"># usar la anterior desde el próximo arranque</span>
+systemctl restart videowall@rpgwall       <span class="c"># cerrar y abrir el videowall</span>
+journalctl -b -u videowall@rpgwall        <span class="c"># registro del videowall</span></code></pre>
+  <p>El sistema es de solo lectura: no se instalan paquetes con <code>apt</code>. La configuración del videowall está en
+    <code>/home/rpgwall/.config/wall-monitors</code>.</p>
 </section>
 
 <section id="primer-arranque">
   <h2>Primer arranque</h2>
+  <p>En RPG-Wall OS, sigue antes su <a href="#os-puesta">puesta en marcha</a>: allí las pantallas se colocan en los
+    ajustes del equipo, no en el escritorio, y no hay que activar ningún arranque automático.</p>
   <ol>
     <li><b>Abre RPG-Wall.</b> Aparece una ventana sin bordes a pantalla completa en cada monitor y, encima, la
       interfaz del operador. En Linux, inicia antes la sesión en modo Wayland (en Kubuntu, «Plasma
@@ -490,7 +664,8 @@ wallui 192.168.10.21 &amp;
     <tr><td>Fuentes</td><td>Añadir, editar y eliminar cámaras, páginas web, escritorios remotos, documentos y
       vídeos.</td></tr>
     <tr><td>Ajustes</td><td>Conexión con otro videowall, tamaño de la interfaz, imagen en vivo, usuarios, licencia y
-      <b>Cerrar videowall…</b>, que lo para todo y devuelve los monitores al escritorio (pide confirmación).</td></tr>
+      <b>Cerrar videowall…</b>, que lo para todo y devuelve los monitores al escritorio (pide confirmación). En RPG-Wall OS, en
+      su lugar, <b>Apagar o reiniciar…</b> y <b>Abrir los ajustes…</b> del equipo.</td></tr>
   </table></div>
   <p>Arriba siempre se lee el layout que está puesto, o el motivo por el que no conecta. <b>Guardar</b> guarda el
     videowall en ese layout, y <b>Guardar como…</b>, en uno nuevo. En la interfaz del propio videowall,
@@ -551,6 +726,26 @@ wallui 192.168.10.21 &amp;
     que ofrece. Por Kernel Streaming, RPG-Wall pide Full HD de 25 a 60 imágenes por segundo si la tarjeta lo da;
     aún no se ha probado con una capturadora Datapath real.</p>
 
+  <h3 id="subir">Subir archivos al videowall</h3>
+  <p><img src="assets/capturas/subir-archivo.webp" width="1320" height="125" loading="lazy" style="max-width:100%;height:auto"
+    alt="Pestaña Fuentes del operador remoto, con el botón Subir archivo y el espacio libre del videowall"></p>
+  <p>Para poner una imagen, un PDF o un vídeo que no está en el equipo del videowall, por ejemplo para una visita.
+    Disponible desde la versión 0.1.29 (en el videowall y en el operador) y en RPG-Wall OS.</p>
+  <ul>
+    <li><b>Desde otro ordenador:</b> en el operador remoto, <b>Fuentes → Subir archivo…</b>. Se abre un explorador
+      con las carpetas de <b>ese</b> ordenador; un clic en el archivo lo copia en el videowall y lo añade a las
+      fuentes. Se ve el progreso, se puede cancelar y se puede seguir trabajando mientras tanto.</li>
+    <li><b>Con un pendrive</b> en el equipo del videowall: <b>Documento o imagen</b> o <b>Vídeo</b> y, en el
+      explorador, <b>USB: …</b>. El archivo se copia, y el pendrive se puede quitar cuando avisa de que está
+      añadido.</li>
+    <li>En <b>Fuentes</b> se ve el espacio libre; siempre se deja 1 GB sin usar. Si ya hay un archivo con el mismo
+      nombre, el nuevo lleva un número.</li>
+    <li>Al <b>eliminar</b> de la lista uno de estos archivos, se borra también del disco.</li>
+    <li>Puede subir y borrar cualquier operador, pero no los usuarios «Solo botonera».</li>
+  </ul>
+  <p>Para una visita: sube el material, colócalo, pulsa <b>Guardar como…</b> con el nombre «Visita» y lánzalo cuando
+    haga falta desde <b>Layouts</b> o con la <a href="#botoneras">botonera</a>.</p>
+
   <h3>Documentos e imágenes</h3>
   <ul>
     <li>Formatos: PDF, PNG, JPEG, WebP, GIF, BMP, SVG y SVGZ.</li>
@@ -562,7 +757,7 @@ wallui 192.168.10.21 &amp;
       anteriores se preparan de antemano; en documentos pesados, las demás salen primero en borrador.</li>
     <li>Las imágenes de más de 4096 píxeles se reducen. Las partes transparentes se ven en negro; los SVG se
       dibujan sobre fondo blanco, como una página.</li>
-    <li>Quitar de la lista no borra el fichero. Si el fichero se mueve o se borra, la ficha pasa a «SIN
+    <li>Quitar de la lista no borra el fichero, salvo que sea uno <a href="#subir">subido al videowall</a>. Si el fichero se mueve o se borra, la ficha pasa a «SIN
       SEÑAL» y se reintenta.</li>
   </ul>
 
@@ -570,7 +765,8 @@ wallui 192.168.10.21 &amp;
   <p>MP4, MKV, MOV, AVI, WebM, TS, MPEG, WMV, FLV y otros. Se reproducen <b>en bucle y con su sonido</b>, con
     decodificación por GPU si es posible. Se añaden en <b>Fuentes → Vídeo</b>, igual que los documentos.</p>
   <ul>
-    <li>El sonido sale por la <b>salida predeterminada</b> del equipo del videowall. Si hay varios vídeos,
+    <li>El sonido sale por la <b>salida predeterminada</b> del equipo del videowall (en RPG-Wall OS se elige en
+      <a href="#os-sonido">Sonido</a>). Si hay varios vídeos,
       suenan todos a la vez.</li>
     <li>El <b>altavoz</b> de la ficha en la miniatura, o su menú con clic derecho, lo silencia o lo activa, y
       se guarda con el layout. Solo aparece en los vídeos con pista de sonido.</li>
@@ -747,7 +943,8 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   </ul>
   <p>Aún no se ha probado con una NVIDIA real: compruébalo antes de una instalación.</p>
   <h3>Colocación de las pantallas</h3>
-  <p>El videowall coloca las pantallas en el lienzo como las tenga la configuración de pantallas del sistema:
+  <p>En RPG-Wall OS se colocan en los <a href="#os-pantallas">ajustes del equipo</a>. En los demás sistemas, el
+    videowall coloca las pantallas en el lienzo como las tenga la configuración de pantallas del sistema:
     misma posición relativa, mismo desplazamiento y tamaño real de cada monitor. En Linux sigue los cambios
     con el videowall en marcha; en Windows se leen al arrancar. Una pantalla del layout cuyo monitor no está
     conectado aparece como «(sin monitor)» y no recibe fuentes nuevas.</p>
@@ -963,7 +1160,9 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td>Cambiar de layout con la botonera</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
     <tr><td>Configurar los botones</td><td>No</td><td>Sí</td><td>Sí</td></tr>
     <tr><td>Manejar el videowall, fuentes, layouts, rejillas y marcos</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Subir y borrar archivos</td><td>No</td><td>Sí</td><td>Sí</td></tr>
     <tr><td>Gestionar usuarios</td><td>No</td><td>No</td><td>Sí</td></tr>
+    <tr><td>Apagar y reiniciar el equipo (RPG-Wall OS)</td><td>No</td><td>No</td><td>Sí</td></tr>
     <tr><td>Instalar la licencia</td><td>No</td><td>No</td><td>Sí</td></tr>
   </table></div>
   <p>Los límites de «Solo botonera» los pone el propio videowall: a esos usuarios no les manda las cámaras ni ninguna
@@ -1035,6 +1234,8 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>add_web_page</code> / <code>remove_web_page</code></td><td><code>page</code> / <code>name</code></td><td>Páginas web. <code>page</code>: <code>name</code>, <code>url</code>, y opcionales <code>zoom</code> y <code>browser</code> (<code>edge</code>, <code>chrome</code>, <code>brave</code>, <code>chromium</code>, <code>firefox</code>).</td></tr>
     <tr><td><code>preview</code></td><td><code>width</code></td><td>Pide la imagen en vivo a ese ancho (máx. 3840), o <code>0</code> para dejar de recibirla.</td></tr>
     <tr><td><code>quit</code></td><td></td><td>Cierra el videowall.</td></tr>
+    <tr><td><code>open_system_settings</code></td><td></td><td>Solo RPG-Wall OS. Abre los ajustes del equipo en el propio videowall.</td></tr>
+    <tr><td><code>power_off</code></td><td><code>restart</code></td><td>Solo RPG-Wall OS, desde el propio equipo o un administrador remoto. Apaga el equipo, o lo reinicia con <code>restart: true</code>.</td></tr>
   </table></div>
   <p>Tipos de <code>kind</code> (igual que en los layouts):</p>
 <pre class="code"><code>{"uri":{"uri":"rtsp://…","tcp":true,"latency_ms":300,"sub_uri":"rtsp://…","stream":"auto"}}
@@ -1059,6 +1260,8 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>grids</code></td><td>Plantillas de rejilla guardadas.</td></tr>
     <tr><td><code>buttons</code></td><td>Botones configurados de la botonera.</td></tr>
     <tr><td><code>preview</code></td><td><code>width</code>, <code>height</code>, <code>jpeg</code> (base64). Solo si se pidió.</td></tr>
+    <tr><td><code>storage</code></td><td><code>folder</code>, <code>free</code>, <code>total</code>: carpeta de los archivos subidos y bytes libres y totales de su disco (desde la 0.1.29).</td></tr>
+    <tr><td><code>system_settings</code></td><td>Solo RPG-Wall OS: el equipo tiene ajustes que se pueden abrir.</td></tr>
     <tr><td><code>notice</code></td><td><code>message</code>: aviso para el operador (layout guardado, error…).</td></tr>
   </table></div>
   <p><code>signal</code> vale <code>ok</code>, <code>connecting</code> (abriendo, antes de la primera imagen) o
@@ -1351,6 +1554,7 @@ while True:
     <tr><td><kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>4</kbd></td><td>Cuadrícula de la pantalla bajo el puntero.</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>S</kbd></td><td>Guardar el layout.</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>O</kbd></td><td>Mostrar u ocultar la interfaz del operador.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>P</kbd></td><td>Abrir los <a href="#os-ajustes">ajustes del equipo</a> (solo RPG-Wall OS).</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>Q</kbd></td><td>Cerrar el videowall. En Windows, <kbd>Alt</kbd>+<kbd>F4</kbd> no lo cierra, a propósito.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Retroceso</kbd></td><td>Salida de emergencia, siempre (Linux).</td></tr>
   </table></div>
@@ -1407,6 +1611,7 @@ while True:
       <code>videowall.anterior.log</code> en la carpeta de configuración (bandeja → <b>Ver el registro</b>)</td></tr>
     <tr><td colspan="3">El registro tiene un tope de 10 MB: al llegar, o al arrancar el videowall, el actual pasa a
       <code>videowall.anterior.log</code> (sustituyendo al que hubiera) y empieza uno nuevo.</td></tr>
+    <tr><td>Archivos subidos al videowall</td><td><code>~/.local/share/wall-monitors/archivos</code></td><td><code>%LOCALAPPDATA%\wall-monitors\archivos</code></td></tr>
     <tr><td>Perfiles de páginas web y escritorios remotos</td><td><code>~/.local/share/wall-monitors/</code></td><td><code>%LOCALAPPDATA%\wall-monitors\</code></td></tr>
   </table></div>
   <p>Si el videowall arranca con <code>--config CARPETA</code>, todo lo de la tabla siguiente va en esa carpeta.</p>
@@ -1419,6 +1624,7 @@ while True:
     <tr><td><code>remotes.json</code></td><td>Escritorios remotos (con sus contraseñas).</td></tr>
     <tr><td><code>web.json</code></td><td>Páginas web.</td></tr>
     <tr><td><code>monitors.json</code></td><td>División en pantallas de los monitores gigantes (Windows).</td></tr>
+    <tr><td><code>screens.json</code></td><td>Colocación de las pantallas (RPG-Wall OS).</td></tr>
     <tr><td><code>grids.json</code></td><td>Plantillas de rejilla.</td></tr>
     <tr><td><code>buttons.json</code></td><td>Botones de la botonera.</td></tr>
     <tr><td><code>remote-users.json</code></td><td>Usuarios remotos (contraseñas derivadas con PBKDF2, nunca en claro).</td></tr>
@@ -1428,6 +1634,8 @@ while True:
     <tr><td><code>botonera.json</code></td><td>Lo mismo, de la botonera.</td></tr>
   </table></div>
   <h3>Copia y traslado</h3>
+  <p>En RPG-Wall OS, la copia se guarda y se restaura desde los ajustes, con un pendrive: ver <a href="#os-copia">Copia
+    de seguridad y restauración</a>. En los demás sistemas:</p>
   <ul>
     <li>Con el videowall cerrado, copia la carpeta de configuración entera. Restaurarla en el mismo equipo deja el
       videowall como estaba.</li>
@@ -1524,10 +1732,32 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
       en Linux, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Retroceso</kbd>. En Windows, <kbd>Alt</kbd>+<kbd>F4</kbd> no lo
       cierra a propósito.</p></div>
 
+  <h3>RPG-Wall OS</h3>
+  <div class="fault"><h4>He cambiado la red y ha vuelto la de antes</h4>
+    <p><span>Causa</span>Nadie confirmó el cambio en 60 segundos.</p>
+    <p><span>Solución</span>Repítelo y pulsa <b>Sí, dejarla así</b> cuando hayas comprobado que funciona.</p></div>
+  <div class="fault"><h4>El equipo ha vuelto a la versión anterior después de actualizar</h4>
+    <p><span>Causa</span>La versión nueva no consiguió abrir el videowall en tres arranques.</p>
+    <p><span>Solución</span>Guarda el <a href="#os-informe">informe para soporte</a> y envíanoslo antes de volver a
+      actualizar.</p></div>
+  <div class="fault"><h4>«No se puede escribir en ese USB»</h4>
+    <p><span>Causas</span>El pendrive está protegido contra escritura, o se quitó de un Windows sin expulsarlo.</p>
+    <p><span>Solución</span>Conéctalo a un Windows y expúlsalo con <b>Quitar hardware de forma segura</b>, o usa
+      otro.</p></div>
+  <div class="fault"><h4>No aparece el pendrive, o no aparece su archivo</h4>
+    <p><span>Causas</span>El formato no es FAT32, exFAT ni NTFS, o el archivo está dentro de una carpeta.</p>
+    <p><span>Solución</span>Formatéalo en exFAT y pon el archivo fuera de carpetas.</p></div>
+  <div class="fault"><h4>Una web interna sale como «no segura»</h4>
+    <p><span>Solución</span>Instala el certificado de la autoridad de la organización (ver
+      <a href="#os-navegadores">Navegadores y certificados</a>). Si el equipo no está en hora, corrígela también: los
+      certificados tienen fechas.</p></div>
+
   <h3>Monitores y pantallas</h3>
   <div class="fault"><h4>Las pantallas salen en otro orden que en el videowall físico</h4>
-    <p><span>Causa</span>El videowall copia la disposición de la configuración de pantallas del sistema.</p>
-    <p><span>Solución</span>Ordena los monitores en la configuración de pantallas del sistema. En Windows,
+    <p><span>Causa</span>El videowall copia la disposición de la configuración de pantallas del sistema. En RPG-Wall OS,
+      la primera vez las pone todas en una fila.</p>
+    <p><span>Solución</span>En RPG-Wall OS, <kbd>Alt</kbd>+<kbd>P</kbd> → <a href="#os-pantallas">Pantallas</a>. En
+      los demás, ordena los monitores en la configuración de pantallas del sistema. En Windows,
       reinicia después el videowall.</p></div>
   <div class="fault"><h4>Una pantalla aparece como «(sin monitor)»</h4>
     <p><span>Causa</span>El layout se hizo con el monitor en otro conector (otro cable, otra GPU) o el monitor
@@ -1658,7 +1888,8 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
     <p><span>Solución</span>Instala <code>poppler-utils</code> (<code>pdftoppm</code>).</p></div>
   <div class="fault"><h4>No encuentro mis ficheros al añadir un documento desde un puesto remoto</h4>
     <p><span>Causa</span>El explorador recorre el equipo <b>del videowall</b>, que es quien los muestra.</p>
-    <p><span>Solución</span>Copia los ficheros al equipo del videowall (o a una carpeta compartida montada en él).</p></div>
+    <p><span>Solución</span>Copia los ficheros al equipo del videowall (o a una carpeta compartida montada en él). Desde la
+      versión 0.1.29, usa <a href="#subir">Subir archivo…</a>.</p></div>
 
   <h3>Licencia</h3>
   <div class="fault"><h4>Sigue apareciendo «DEMO» tras instalar la licencia</h4>
