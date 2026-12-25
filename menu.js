@@ -4,7 +4,7 @@ const menu = document.querySelector(".menu");
 const panel = menu.querySelector(".menu__panel");
 
 // En el manual lleva además el índice de capítulos, el mismo de la página.
-const toc = document.querySelectorAll(".toc a");
+const toc = document.querySelectorAll(".toc > ol > li > a");
 if (toc.length) {
   const title = document.createElement("p");
   title.textContent = "Capítulos";
