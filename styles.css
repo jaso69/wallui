@@ -53,6 +53,11 @@ main p a:not(.btn), main li a, main td a { text-decoration: underline; text-unde
 .top__in { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; font-size: 1.15rem; }
 .brand--small { font-size: 1rem; }
+/* Bandera de España, pequeña, junto al nombre de la cabecera */
+.flag {
+  width: 18px; height: 12px; border-radius: 2px; flex: none;
+  background: linear-gradient(#c8202a 0 25%, #f1bf00 25% 75%, #c8202a 75%);
+}
 .nav { display: flex; align-items: center; gap: 18px; }
 .nav a:not(.btn) { color: var(--muted); font-size: .95rem; }
 .nav a:not(.btn):hover { color: var(--text); }
