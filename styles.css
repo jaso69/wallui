@@ -213,6 +213,7 @@ main p a:not(.btn), main li a, main td a { text-decoration: underline; text-unde
 /* Listas largas y bloques */
 .ticks--wide li { padding-bottom: 12px; }
 .sources--grid { grid-template-columns: repeat(2, 1fr); }
+.sources__wide { grid-column: 1 / -1; }
 .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; }
 .detail > div { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; }
 .detail p, .muted { color: var(--muted); }

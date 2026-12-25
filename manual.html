@@ -49,7 +49,10 @@
     <li><a href="#primer-arranque">Primer arranque</a></li>
     <li><a href="#red">Puertos y red</a></li>
     <li><a href="#operador">La interfaz del operador</a></li>
-    <li><a href="#fuentes">Fuentes</a></li>
+    <li><a href="#fuentes">Fuentes</a>
+      <ul>
+        <li><a href="#carruseles">Carruseles</a></li>
+      </ul></li>
     <li><a href="#camaras">Cámaras IP</a></li>
     <li><a href="#disposicion">Celdas, rejillas y monitores</a></li>
     <li><a href="#marcos">Compensación de marcos</a></li>
@@ -74,7 +77,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de RPG-Wall</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.29 en Linux, en Windows y en RPG-Wall OS.</p>
+    solución de problemas. Válido para la versión 0.1.30 en Linux, en Windows y en RPG-Wall OS.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -214,13 +217,13 @@
 
   <h3><svg class="os os--ubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></svg>Ubuntu y <svg class="os os--kubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.257 14.292a.2065.2065 0 01.1097.2374l-.5765 1.5293a.2063.2063 0 01-.2033.155l-2.3369-.2283c-.0628.001-.1623-.008-.2776.1255-.0178.0207-.7472.9328-.9783 1.1832-.079.0708-.1067.1652-.0878.281l.5521 2.1962a.2064.2064 0 01-.098.2314l-1.513.8906a.2063.2063 0 01-.2556-.0418l-1.5494-1.7055c-.0516-.0555-.1551-.0994-.2271-.0759l-1.645.2391c-.0804.011-.1267.0635-.1603.1164l-.9938 2.0793a.2063.2063 0 01-.2353.089l-1.6687-.3945a.2065.2065 0 01-.1462-.1824.209.209 0 01.0105-.0815l.8812-3.244a.222.222 0 01.2828-.1373l.0033-.001a5.8423 5.8423 0 002.7168.2176c2.3222-.3696 4.1964-2.0953 4.756-4.3791l.011-.0407c.0277-.1194.1768-.1827.2963-.155 0 0 2.8684.9737 3.2936 1.0816a.2089.2089 0 01.0394.0143zM5.539 4.9898l.0001.0001a.2051.2051 0 01.0659.0489l2.392 2.3567a.222.222 0 01-.0186.3138l-.0008.0034A5.8422 5.8422 0 006.4594 9.976c-.8132 2.2063-.2244 4.685 1.494 6.29l.0353.0396c.0906.0827.0678.2335-.0148.3241 0 0-2.2452 2.0243-2.5472 2.3425a.2064.2064 0 01-.2924.007l-1.0521-1.2507a.2063.2063 0 01-.0358-.253l1.335-1.9253c.0297-.0553.0863-.1376.0262-.3035-.0092-.0256-.4482-1.108-.5536-1.432-.0232-.1035-.092-.1738-.2022-.214l-2.1789-.594a.2064.2064 0 01-.154-.1986l-.0368-1.7552a.2065.2065 0 01.1615-.2026l2.2384-.516c.0737-.0177.1625-.0866.1772-.1609l.5958-1.5517c.0298-.0755.0068-.1417-.023-.1968L4.111 6.5396a.2064.2064 0 01.0374-.2488l1.1602-1.2626a.2066.2066 0 01.2305-.0385zm10.4906-1.747a.2139.2139 0 01.0313.0147l1.5385.8455a.2065.2065 0 01.0947.2412l-.6793 2.198c-.0214.0727-.0062.1841.0508.234l1.046 1.2918c.0505.0636.1193.0767.182.0785l2.3-.2029a.2064.2064 0 01.1968.1567l.5134 1.6361a.2064.2064 0 01-.082.2189h-.0001a.205.205 0 01-.0753.0326l-3.244.8946a.222.222 0 01-.2624-.1729.012.012 0 01-.0025-.0024 5.8422 5.8422 0 00-1.201-2.4466c-1.5041-1.8073-3.9452-2.5368-6.1943-1.851l-.0402.0123c-.1169.0371-.248-.0597-.285-.1766 0 0-.6236-2.958-.7481-3.3786a.2063.2063 0 01.14-.2568l1.6093-.2858a.2063.2063 0 01.237.0955l.9929 2.1203c.033.0534.076.1436.2498.1744.0268.0048 1.1835.1658 1.5169.2366.1012.0316.1966.0073.2864-.068l1.6107-1.5916a.2064.2064 0 01.2177-.0486zM16.021.6955A11.9968 11.9968 0 007.794.763C1.5889 3.086-1.5582 9.9993.7647 16.2044c2.323 6.205 9.2362 9.3522 15.4413 7.0293 6.2051-2.3229 9.3522-9.2362 7.0293-15.4413A11.997 11.997 0 0016.021.6955z"/></svg>Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.29_amd64.deb
+sudo apt install ./videowall_0.1.30_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.29_amd64.deb
+sudo apt install ./videowall-operador_0.1.30_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.29_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.30_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>RPG-Wall</b> y <b>RPG-Wall ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -228,13 +231,13 @@ sudo apt install ./videowall-botonera_0.1.29_amd64.deb</code></pre>
 
   <h3><svg class="os os--fedora" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671 0 .197.001.395-.03.619a1.002 1.002 0 0 1-1.137.893 1.002 1.002 0 0 1-.842-1.175 2.61 2.61 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672-.934 0-1.775.784-1.777 1.672.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093 0 0 .015 1.01-.016 1.776-.209 2.25-2.124 4.046-4.424 4.046-2.438 0-4.448-1.993-4.448-4.437.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.438 2.438 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407.23-1.848 1.883-3.256 3.754-3.256z"/></svg>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.29-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.30-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.29-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.30-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.29-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.30-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -661,8 +664,8 @@ wallui 192.168.10.21 &amp;
       <b>Botonera</b> abre la <a href="#botoneras">botonera</a>.</td></tr>
     <tr><td>Rejillas</td><td>Las rejillas de todo el videowall, la cuadrícula de cada monitor, la división de un
       monitor gigante y los marcos.</td></tr>
-    <tr><td>Fuentes</td><td>Añadir, editar y eliminar cámaras, páginas web, escritorios remotos, documentos y
-      vídeos.</td></tr>
+    <tr><td>Fuentes</td><td>Añadir, editar y eliminar cámaras, páginas web, escritorios remotos, documentos,
+      vídeos y <a href="#carruseles">carruseles</a>.</td></tr>
     <tr><td>Ajustes</td><td>Conexión con otro videowall, tamaño de la interfaz, imagen en vivo, usuarios, licencia y
       <b>Cerrar videowall…</b>, que lo para todo y devuelve los monitores al escritorio (pide confirmación). En RPG-Wall OS, en
       su lugar, <b>Apagar o reiniciar…</b> y <b>Abrir los ajustes…</b> del equipo. Con el videowall en Windows, también
@@ -679,7 +682,7 @@ wallui 192.168.10.21 &amp;
   <ul>
     <li>Buscador por nombre y grupos plegables: capturadoras y cámaras detectadas, señales de prueba,
       aplicaciones instaladas, cámaras del directorio por zona, documentos e imágenes, vídeos, escritorios
-      remotos y páginas web.</li>
+      remotos, páginas web y carruseles.</li>
     <li><b>Arrastrar</b> una fuente a la miniatura la pone en el videowall.</li>
     <li><b>Un clic</b> en una fuente guardada abre su cuadro para editarla o eliminarla (con confirmación).
       Renombrar no cambia lo que ya está en el videowall hasta que se vuelve a poner.</li>
@@ -697,7 +700,8 @@ wallui 192.168.10.21 &amp;
       píxeles, para escribirlos. <kbd>Intro</kbd> los aplica; <kbd>Esc</kbd> los deja como estaban.</li>
     <li>Clic derecho (también en el <a href="#atajos">propio videowall</a>): <b>Ocupar su pantalla</b>, <b>Ocupar todo el videowall</b>, <b>Volver a una celda</b>; en
       cámaras con dos streams, <b>Automático / Principal / Secundario</b>; en PDF, <b>Página siguiente /
-      anterior</b>; en vídeos con sonido, silenciarlo o activarlo.</li>
+      anterior</b>; en vídeos con sonido, silenciarlo o activarlo; en <a href="#carruseles">carruseles</a>, <b>Siguiente / Anterior</b> y
+      <b>Pausar</b>.</li>
     <li>En los vídeos locales con sonido, un <b>altavoz</b> lo silencia o lo activa.</li>
     <li>Marcas: <b>SD</b> (la cámara va por el stream secundario), «página N de M» en los PDF, y en rojo
       «SIN SEÑAL · reintentando» cuando una fuente se ha caído.</li>
@@ -795,6 +799,33 @@ wallui 192.168.10.21 &amp;
     <li>Carpeta de perfiles: Linux <code>~/.local/share/wall-monitors/web/&lt;nombre&gt;</code>; Windows
       <code>%LOCALAPPDATA%\wall-monitors\web</code>. Para cerrar la sesión de una página, borra su
       carpeta con la página quitada del videowall.</li>
+  </ul>
+
+  <h3 id="carruseles">Carruseles</h3>
+  <p>Un carrusel pasa varias fuentes por la misma celda, por turnos: cámaras, capturadoras, páginas web, imágenes, PDF y
+    vídeos. Las aplicaciones y los escritorios remotos no pueden ir en un carrusel. Disponible desde la versión 0.1.30,
+    en el videowall y en el operador.</p>
+  <p><img src="assets/capturas/carrusel.webp" width="810" height="632" loading="lazy" style="max-width:100%;height:auto"
+    alt="Cuadro de un carrusel: a la izquierda sus fuentes en orden, cada una con su tiempo; a la derecha, las que se pueden añadir"></p>
+  <ul>
+    <li><b>Crearlo:</b> <b>Fuentes → Carrusel</b>. Ponle un nombre, pulsa las fuentes de la derecha para añadirlas y
+      ordénalas con las flechas. Sale en el catálogo, en el grupo «Carruseles», y se arrastra al videowall como
+      cualquier otra fuente. Un clic en él abre su cuadro para cambiarlo o eliminarlo.</li>
+    <li><b>Tiempo:</b> el de <b>Cada fuente</b>, de 3 segundos a una hora, y cada fuente puede tener el suyo. Sin tiempo
+      propio, un vídeo se ve entero. Un PDF pasa todas sus páginas, cada una con ese tiempo.</li>
+    <li><b>Manejarlo:</b> anterior, pausa y siguiente, en la miniatura o con el clic derecho, también en el propio
+      videowall. En pausa se puede seguir pasando a mano.</li>
+    <li><b>Sin negros entre fuentes:</b> la siguiente se abre unos segundos antes y entra cuando ya tiene imagen.</li>
+    <li><b>Una cámara sin imagen</b> se salta, y se vuelve a probar pasado un minuto. Mientras se comprueba, la fuente
+      anterior puede quedarse unos segundos más.</li>
+    <li><b>Páginas web:</b> se quedan abiertas entre turnos, sin verse, para no recargarse ni perder la sesión. Cada
+      carrusel tiene cuatro abiertas como mucho; con más, se cierra la que lleva más tiempo sin salir y se vuelve a
+      abrir antes de su turno. En su turno se usan con el ratón y el teclado.</li>
+    <li><b>Páginas con contraseña:</b> la primera vez, pon el carrusel en pausa cuando salga la página, inicia sesión con
+      el ratón y el teclado del videowall y reanúdalo. La sesión dura lo que permita la página.</li>
+    <li>Se guarda con el layout, pero la pausa no: al cargarlo, empieza por la primera fuente.</li>
+    <li>Si cambias un carrusel, o una cámara que va en él, el que ya está en el videowall o en un layout sigue como estaba:
+      quítalo, vuelve a ponerlo y guarda el layout.</li>
   </ul>
 
   <h3>Escritorios remotos (RDP y VNC)</h3>
@@ -1025,8 +1056,8 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   </table></div>
   <p>Tipos de <code>kind</code>: <code>uri</code> (cámaras, vídeos con <code>file:///</code>),
     <code>v4l2</code> (capturadora en Linux, <code>{"device":"/dev/video0"}</code>), <code>test_h264</code>,
-    <code>app</code> (<code>{"command":"…"}</code>), <code>web</code>, <code>remote</code> y
-    <code>document</code>. Edita los ficheros con el videowall cerrado, o guarda desde la interfaz después: el
+    <code>app</code> (<code>{"command":"…"}</code>), <code>web</code>, <code>remote</code>,
+    <code>document</code> y <code>carousel</code>. Edita los ficheros con el videowall cerrado, o guarda desde la interfaz después: el
     videowall reescribe el layout al guardar.</p>
 </section>
 
@@ -1239,6 +1270,9 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>add_video</code> / <code>remove_video</code></td><td><code>path</code> / <code>name</code></td><td>Lista de vídeos.</td></tr>
     <tr><td><code>add_remote</code> / <code>remove_remote</code></td><td><code>desktop</code> / <code>name</code></td><td>Escritorios remotos. <code>desktop</code>: <code>name</code>, <code>protocol</code> (<code>rdp</code>/<code>vnc</code>), <code>host</code>, y opcionales <code>user</code>, <code>password</code>, <code>view_only</code>.</td></tr>
     <tr><td><code>add_web_page</code> / <code>remove_web_page</code></td><td><code>page</code> / <code>name</code></td><td>Páginas web. <code>page</code>: <code>name</code>, <code>url</code>, y opcionales <code>zoom</code> y <code>browser</code> (<code>edge</code>, <code>chrome</code>, <code>brave</code>, <code>chromium</code>, <code>firefox</code>).</td></tr>
+    <tr><td><code>add_carousel</code> / <code>remove_carousel</code></td><td><code>carousel</code> / <code>name</code></td><td>Carruseles (desde la 0.1.30). <code>carousel</code>: <code>name</code>, <code>seconds</code> (3 a 3600) e <code>items[]</code>, cada uno con <code>name</code>, <code>kind</code> y <code>seconds</code> opcional.</td></tr>
+    <tr><td><code>carousel_step</code></td><td><code>tile</code>, <code>forward</code></td><td>Carrusel: a la fuente siguiente (<code>true</code>) o a la anterior (<code>false</code>).</td></tr>
+    <tr><td><code>carousel_pause</code></td><td><code>tile</code>, <code>paused</code></td><td>Carrusel: se queda en la fuente que se ve (<code>true</code>) o sigue (<code>false</code>).</td></tr>
     <tr><td><code>preview</code></td><td><code>width</code></td><td>Pide la imagen en vivo a ese ancho (máx. 3840), o <code>0</code> para dejar de recibirla.</td></tr>
     <tr><td><code>quit</code></td><td></td><td>Cierra el videowall.</td></tr>
     <tr><td><code>open_system_settings</code></td><td></td><td>Solo RPG-Wall OS. Abre los ajustes del equipo en el propio videowall.</td></tr>
@@ -1253,7 +1287,10 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
 {"app":{"command":"kate -n"}}
 {"web":{"url":"https://…","zoom":150,"browser":"chrome"}}
 {"remote":{"protocol":"rdp","host":"192.168.10.50","user":"usuario","password":"…","view_only":false}}
-{"document":{"path":"C:\\Planos\\planta.pdf","page":1}}</code></pre>
+{"document":{"path":"C:\\Planos\\planta.pdf","page":1}}
+{"carousel":{"seconds":15,"items":[
+  {"name":"Patio","kind":{"uri":{"uri":"rtsp://…"}}},
+  {"name":"Plano","kind":{"document":{"path":"C:\\Planos\\planta.pdf"}},"seconds":30}]}}</code></pre>
   <p>Lo más práctico es no escribir el <code>kind</code> a mano: tomarlo del evento <code>catalog</code>,
     que trae todas las fuentes guardadas con su <code>group</code>, <code>name</code> y <code>kind</code> listos
     para usar en <code>place</code>.</p>
@@ -1264,7 +1301,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><th>Evento</th><th>Contenido</th></tr>
     <tr><td><code>hello</code></td><td><code>version</code> del videowall.</td></tr>
     <tr><td><code>catalog</code></td><td><code>entries[]</code>: <code>group</code>, <code>name</code>, <code>kind</code>.</td></tr>
-    <tr><td><code>state</code></td><td><code>canvas</code> (<code>width</code>, <code>height</code>), <code>bezel</code>, <code>grid</code> (rejilla aplicada o ausente), <code>screens[]</code> (<code>screen</code>: <code>name</code>, <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>grid</code>; y <code>visible</code>), <code>monitors[]</code> (los que se pueden dividir en pantallas, en Windows: <code>name</code>, <code>width</code>, <code>height</code>, <code>cols</code>, <code>rows</code>) y <code>tiles[]</code> de abajo arriba (<code>id</code>, <code>name</code>, <code>app</code>, <code>rect</code>, <code>signal</code>, y según el caso <code>page</code>, <code>pages</code>, <code>stream</code>, <code>on_sub</code>).</td></tr>
+    <tr><td><code>state</code></td><td><code>canvas</code> (<code>width</code>, <code>height</code>), <code>bezel</code>, <code>grid</code> (rejilla aplicada o ausente), <code>screens[]</code> (<code>screen</code>: <code>name</code>, <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>grid</code>; y <code>visible</code>), <code>monitors[]</code> (los que se pueden dividir en pantallas, en Windows: <code>name</code>, <code>width</code>, <code>height</code>, <code>cols</code>, <code>rows</code>) y <code>tiles[]</code> de abajo arriba (<code>id</code>, <code>name</code>, <code>app</code>, <code>rect</code>, <code>signal</code>, y según el caso <code>page</code>, <code>pages</code>, <code>stream</code>, <code>on_sub</code> o <code>carousel</code>: <code>name</code>, <code>index</code>, <code>total</code>, <code>paused</code>).</td></tr>
     <tr><td><code>layouts</code></td><td><code>current</code> y <code>available[]</code>.</td></tr>
     <tr><td><code>grids</code></td><td>Plantillas de rejilla guardadas.</td></tr>
     <tr><td><code>buttons</code></td><td>Botones configurados de la botonera.</td></tr>
@@ -1634,6 +1671,7 @@ while True:
     <tr><td><code>documents.json</code>, <code>videos.json</code></td><td>Listas de documentos y vídeos (rutas absolutas).</td></tr>
     <tr><td><code>remotes.json</code></td><td>Escritorios remotos (con sus contraseñas).</td></tr>
     <tr><td><code>web.json</code></td><td>Páginas web.</td></tr>
+    <tr><td><code>carousels.json</code></td><td>Carruseles (con las contraseñas de sus cámaras).</td></tr>
     <tr><td><code>monitors.json</code></td><td>División en pantallas de los monitores gigantes (Windows).</td></tr>
     <tr><td><code>screens.json</code></td><td>Colocación de las pantallas (RPG-Wall OS).</td></tr>
     <tr><td><code>grids.json</code></td><td>Plantillas de rejilla.</td></tr>
@@ -1894,6 +1932,15 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
       texto, pero no las imágenes ni los ficheros.</p>
     <p><span>Solución</span>Actualiza el videowall a la 0.1.18 o posterior.</p></div>
 
+  <h3>Carruseles</h3>
+  <div class="fault"><h4>Una fuente del carrusel no sale nunca</h4>
+    <p><span>Causa</span>No da imagen (cámara apagada, contraseña incorrecta, archivo movido) y el carrusel la salta.</p>
+    <p><span>Solución</span>Ponla sola en una celda para ver si conecta. Si has corregido sus datos, quita el carrusel del
+      videowall y vuelve a ponerlo.</p></div>
+  <div class="fault"><h4>No aparece «Carrusel» en Fuentes, o no se guarda</h4>
+    <p><span>Causa</span>El videowall o el operador son anteriores a la 0.1.30.</p>
+    <p><span>Solución</span>Instala la misma versión en los dos.</p></div>
+
   <h3>Documentos y vídeos</h3>
   <div class="fault"><h4>Un documento o vídeo pasa a «SIN SEÑAL»</h4>
     <p><span>Causa</span>El fichero se movió, se renombró o se borró (las listas guardan la ruta absoluta).</p>
@@ -1958,7 +2005,7 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
     <tr><td><code>--license-request</code></td><td>Mostrar el estado de la licencia y el código de solicitud, y salir.</td></tr>
     <tr><td><code>--set-license FICHERO</code></td><td>Instalar una licencia <code>.lic</code> y salir.</td></tr>
     <tr><td><code>--activate CLAVE</code></td><td>Pedir la licencia de este equipo con la clave de activación (necesita internet), instalarla y salir.</td></tr>
-    <tr><td><code>--cameras</code>, <code>--documents</code>, <code>--videos</code>, <code>--remotes</code>, <code>--grids</code>, <code>--web</code></td><td>Usar otro fichero para cada lista.</td></tr>
+    <tr><td><code>--cameras</code>, <code>--documents</code>, <code>--videos</code>, <code>--remotes</code>, <code>--grids</code>, <code>--web</code>, <code>--carousels</code></td><td>Usar otro fichero para cada lista.</td></tr>
   </table></div>
   <p>Variables de entorno: <code>RUST_LOG=debug</code> (registro detallado), <code>WALLC_BROWSER=firefox</code>
     (navegador para las páginas en «Automático»), <code>WALLC_NO_DMABUF=1</code> (desactiva el vídeo sin copias,
@@ -2000,7 +2047,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> RPG-Wall</span>
-    <span>© 2026 RPG-Wall. Manual técnico, versión 0.1.29.</span>
+    <span>© 2026 RPG-Wall. Manual técnico, versión 0.1.30.</span>
   </div>
 </footer>
 
