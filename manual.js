@@ -19,6 +19,7 @@
     movil: ["android"], tablet: ["android"], tableta: ["android"], apk: ["android"],
     backup: ["copia"], respaldo: ["copia"], restaurar: ["copia"],
     foto: ["imagen"], logo: ["imagen"], pelicula: ["video"], presentacion: ["carrusel", "pdf"],
+    sala: ["videowalls"], crisis: ["videowalls"], secundario: ["videowalls"],
     rotar: ["carrusel"], turno: ["carrusel"], navegador: ["web"], internet: ["web", "red"],
     lento: ["rendimiento"], tirones: ["rendimiento"], teclas: ["atajo"], teclado: ["atajo"],
     api: ["protocolo"], error: ["problema"], fallo: ["problema"], iso: ["imagen"],

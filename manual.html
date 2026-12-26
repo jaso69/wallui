@@ -58,6 +58,7 @@
     <li><a href="#disposicion">Celdas, rejillas y monitores</a></li>
     <li><a href="#marcos">Compensación de marcos</a></li>
     <li><a href="#layouts">Layouts</a></li>
+    <li><a href="#varios-videowalls">Varios videowalls en un equipo</a></li>
     <li><a href="#botoneras">Botonera y Stream Deck</a></li>
     <li><a href="#remotos">Operadores remotos y usuarios</a></li>
     <li><a href="#protocolo">Protocolo de control</a></li>
@@ -78,7 +79,7 @@
   <span class="eyebrow">Documentación</span>
   <h1>Manual técnico de RPG-Wall</h1>
   <p class="lead">Instalación, puesta en marcha, operación diaria, integración con sistemas externos y
-    solución de problemas. Válido para la versión 0.1.32 en Linux, en Windows y en RPG-Wall OS.</p>
+    solución de problemas. Válido para la versión 0.1.33 en Linux, en Windows y en RPG-Wall OS.</p>
   <p class="muted">En los ejemplos, el equipo del videowall tiene la dirección <code>192.168.10.20</code> y las
     cámaras están en <code>192.168.10.101</code> y siguientes. Cámbialas por las de tu instalación.</p>
 </header>
@@ -218,13 +219,13 @@
 
   <h3><svg class="os os--ubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></svg>Ubuntu y <svg class="os os--kubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.257 14.292a.2065.2065 0 01.1097.2374l-.5765 1.5293a.2063.2063 0 01-.2033.155l-2.3369-.2283c-.0628.001-.1623-.008-.2776.1255-.0178.0207-.7472.9328-.9783 1.1832-.079.0708-.1067.1652-.0878.281l.5521 2.1962a.2064.2064 0 01-.098.2314l-1.513.8906a.2063.2063 0 01-.2556-.0418l-1.5494-1.7055c-.0516-.0555-.1551-.0994-.2271-.0759l-1.645.2391c-.0804.011-.1267.0635-.1603.1164l-.9938 2.0793a.2063.2063 0 01-.2353.089l-1.6687-.3945a.2065.2065 0 01-.1462-.1824.209.209 0 01.0105-.0815l.8812-3.244a.222.222 0 01.2828-.1373l.0033-.001a5.8423 5.8423 0 002.7168.2176c2.3222-.3696 4.1964-2.0953 4.756-4.3791l.011-.0407c.0277-.1194.1768-.1827.2963-.155 0 0 2.8684.9737 3.2936 1.0816a.2089.2089 0 01.0394.0143zM5.539 4.9898l.0001.0001a.2051.2051 0 01.0659.0489l2.392 2.3567a.222.222 0 01-.0186.3138l-.0008.0034A5.8422 5.8422 0 006.4594 9.976c-.8132 2.2063-.2244 4.685 1.494 6.29l.0353.0396c.0906.0827.0678.2335-.0148.3241 0 0-2.2452 2.0243-2.5472 2.3425a.2064.2064 0 01-.2924.007l-1.0521-1.2507a.2063.2063 0 01-.0358-.253l1.335-1.9253c.0297-.0553.0863-.1376.0262-.3035-.0092-.0256-.4482-1.108-.5536-1.432-.0232-.1035-.092-.1738-.2022-.214l-2.1789-.594a.2064.2064 0 01-.154-.1986l-.0368-1.7552a.2065.2065 0 01.1615-.2026l2.2384-.516c.0737-.0177.1625-.0866.1772-.1609l.5958-1.5517c.0298-.0755.0068-.1417-.023-.1968L4.111 6.5396a.2064.2064 0 01.0374-.2488l1.1602-1.2626a.2066.2066 0 01.2305-.0385zm10.4906-1.747a.2139.2139 0 01.0313.0147l1.5385.8455a.2065.2065 0 01.0947.2412l-.6793 2.198c-.0214.0727-.0062.1841.0508.234l1.046 1.2918c.0505.0636.1193.0767.182.0785l2.3-.2029a.2064.2064 0 01.1968.1567l.5134 1.6361a.2064.2064 0 01-.082.2189h-.0001a.205.205 0 01-.0753.0326l-3.244.8946a.222.222 0 01-.2624-.1729.012.012 0 01-.0025-.0024 5.8422 5.8422 0 00-1.201-2.4466c-1.5041-1.8073-3.9452-2.5368-6.1943-1.851l-.0402.0123c-.1169.0371-.248-.0597-.285-.1766 0 0-.6236-2.958-.7481-3.3786a.2063.2063 0 01.14-.2568l1.6093-.2858a.2063.2063 0 01.237.0955l.9929 2.1203c.033.0534.076.1436.2498.1744.0268.0048 1.1835.1658 1.5169.2366.1012.0316.1966.0073.2864-.068l1.6107-1.5916a.2064.2064 0 01.2177-.0486zM16.021.6955A11.9968 11.9968 0 007.794.763C1.5889 3.086-1.5582 9.9993.7647 16.2044c2.323 6.205 9.2362 9.3522 15.4413 7.0293 6.2051-2.3229 9.3522-9.2362 7.0293-15.4413A11.997 11.997 0 0016.021.6955z"/></svg>Kubuntu</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo apt install ./videowall_0.1.32_amd64.deb
+sudo apt install ./videowall_0.1.33_amd64.deb
 
 <span class="c"># Puesto de operador</span>
-sudo apt install ./videowall-operador_0.1.32_amd64.deb
+sudo apt install ./videowall-operador_0.1.33_amd64.deb
 
 <span class="c"># Botonera</span>
-sudo apt install ./videowall-botonera_0.1.32_amd64.deb</code></pre>
+sudo apt install ./videowall-botonera_0.1.33_amd64.deb</code></pre>
   <p>apt instala lo necesario (GStreamer con sus plugins, ffmpeg, poppler) y, como recomendados, los
     controladores VA-API y Remmina. En el menú de aplicaciones aparecen <b>RPG-Wall</b> y <b>RPG-Wall ·
     operador</b>. Se desinstala con <code>sudo apt remove videowall</code> (o <code>videowall-operador</code>); la
@@ -232,13 +233,13 @@ sudo apt install ./videowall-botonera_0.1.32_amd64.deb</code></pre>
 
   <h3><svg class="os os--fedora" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671 0 .197.001.395-.03.619a1.002 1.002 0 0 1-1.137.893 1.002 1.002 0 0 1-.842-1.175 2.61 2.61 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672-.934 0-1.775.784-1.777 1.672.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093 0 0 .015 1.01-.016 1.776-.209 2.25-2.124 4.046-4.424 4.046-2.438 0-4.448-1.993-4.448-4.437.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.438 2.438 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407.23-1.848 1.883-3.256 3.754-3.256z"/></svg>Fedora</h3>
 <pre class="code"><code><span class="c"># Equipo del videowall (lleva también la interfaz del operador)</span>
-sudo dnf install ./videowall-0.1.32-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-0.1.33-1.fc44.x86_64.rpm
 
 <span class="c"># Puesto de operador</span>
-sudo dnf install ./videowall-operador-0.1.32-1.fc44.x86_64.rpm
+sudo dnf install ./videowall-operador-0.1.33-1.fc44.x86_64.rpm
 
 <span class="c"># Botonera</span>
-sudo dnf install ./videowall-botonera-0.1.32-1.fc44.x86_64.rpm</code></pre>
+sudo dnf install ./videowall-botonera-0.1.33-1.fc44.x86_64.rpm</code></pre>
   <div class="box"><b>Códecs en Fedora</b>
     <p>Fedora no trae de serie los decodificadores completos de H.264 y H.265. Para cámaras IP, activa RPM
       Fusion e instala <code>ffmpeg</code> completo y, con GPU Intel, <code>intel-media-driver</code>. Sin
@@ -623,9 +624,10 @@ wallui 192.168.10.21 &amp;
     <code>127.0.0.1</code>/<code>localhost</code>. Cada videowall tiene su certificado; el operador recuerda la
     huella de cada uno por separado.</p>
 
-  <h3>Dos videowalls en el mismo PC (avanzado)</h3>
-  <p>Lo normal es un PC por videowall. Si en un mismo equipo hace falta otra instancia (por ejemplo, para
-    pruebas), cada una necesita sus propios puertos y su propia carpeta de configuración; si no, la segunda
+  <h3>Dos videowalls en el mismo PC</h3>
+  <p>Para una sala principal y otra de crisis en el mismo equipo no hace falta nada de esto: se reparten las pantallas, como
+    se explica en <a href="#varios-videowalls">Varios videowalls en un equipo</a>.</p>
+  <p>Si hace falta otra instancia aparte, con otras fuentes y otros usuarios (por ejemplo, para pruebas), cada una necesita sus propios puertos y su propia carpeta de configuración; si no, la segunda
     no arranca («no se pudo abrir el puerto de control 7820»):</p>
 <pre class="code"><code>wallc --config ~/videowall-b --port 7830 --remote 0.0.0.0:7831 --only DP-3 --only DP-4</code></pre>
   <p><code>--only</code> reserva para esa instancia solo esos monitores. Los operadores se conectan entonces a
@@ -667,13 +669,15 @@ wallui 192.168.10.21 &amp;
       monitor gigante y los marcos.</td></tr>
     <tr><td>Fuentes</td><td>Añadir, editar y eliminar cámaras, páginas web, escritorios remotos, documentos,
       vídeos y <a href="#carruseles">carruseles</a>.</td></tr>
-    <tr><td>Ajustes</td><td>Conexión con otro videowall, tamaño de la interfaz, imagen en vivo, usuarios, licencia y
+    <tr><td>Ajustes</td><td>Conexión con otro videowall, tamaño de la interfaz, imagen en vivo,
+      <a href="#varios-videowalls">varios videowalls</a>, usuarios, licencia y
       <b>Cerrar videowall…</b>, que lo para todo y devuelve los monitores al escritorio (pide confirmación). En RPG-Wall OS, en
       su lugar, <b>Apagar o reiniciar…</b> y <b>Abrir los ajustes…</b> del equipo. Con el videowall en Windows, también
       <b>Arrancar con Windows</b> y <b>Ver el registro…</b> (desde otro equipo, solo los administradores).</td></tr>
     <tr><td>Ayuda</td><td>Cómo se hace lo de cada día, paso a paso (ver <a href="#ayuda">Ayuda para el operador</a>).</td></tr>
   </table></div>
-  <p>Arriba siempre se lee el layout que está puesto, o el motivo por el que no conecta. <b>Guardar</b> guarda el
+  <p>Arriba siempre se lee el layout que está puesto, o el motivo por el que no conecta. Con
+    <a href="#varios-videowalls">varios videowalls</a>, hay un botón por cada uno. <b>Guardar</b> guarda el
     videowall en ese layout, y <b>Guardar como…</b>, en uno nuevo. En la interfaz del propio videowall,
     <b>Minimizar</b> deja una pestaña naranja arriba en el centro de su monitor; un clic en ella o
     <kbd>Alt</kbd>+<kbd>O</kbd> la recuperan.</p>
@@ -1076,6 +1080,55 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
 </section>
 
 <!-- ================================================================== -->
+<section id="varios-videowalls">
+  <h2>Varios videowalls en un equipo</h2>
+  <p>Desde la versión 0.1.33, un mismo PC lleva varios videowalls: por ejemplo, un 3×2 en la sala principal y un 2×2
+    en la de crisis, con todos los monitores en el mismo equipo. Se manejan desde el mismo operador, con un solo ratón
+    y un solo teclado, y basta la licencia de ese PC.</p>
+  <p><img src="assets/capturas/salas-crisis.webp" width="1440" height="810" loading="lazy" style="max-width:100%;height:auto"
+    alt="Operador con dos videowalls arriba, Principal y Sala de crisis; está elegida la sala de crisis y se ve su miniatura de 2×2 pantallas"></p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Propio de cada videowall</th><th>Común a todos</th></tr>
+    <tr><td>Sus pantallas y lo que hay en ellas, los layouts, las rejillas, los marcos y los botones de la botonera.</td>
+      <td>Las fuentes, los usuarios, la licencia, el ratón y el teclado.</td></tr>
+  </table></div>
+
+  <h3 id="repartir-pantallas">Repartir las pantallas</h3>
+  <ol>
+    <li>En el operador, pulsa <b>Ajustes → Repartir las pantallas…</b> y después <b>Nuevo videowall…</b>.</li>
+    <li>Escribe su nombre, como «Sala de crisis».</li>
+    <li>Pulsa en el dibujo las pantallas que son suyas y termina con <b>Guardar</b>. Las demás son del principal, que
+      necesita al menos una.</li>
+  </ol>
+  <p><img src="assets/capturas/repartir-pantallas.webp" width="652" height="374" loading="lazy" style="max-width:100%;height:auto"
+    alt="Cuadro «Repartir las pantallas»: seis pantallas del videowall principal en azul y cuatro de la sala de crisis en naranja"></p>
+  <p>Lo que ya estaba en esas pantallas se queda en ellas. Pueden hacerse más de dos videowalls. Solo los reparten quien
+    maneja el propio equipo y los <a href="#remotos">administradores</a>.</p>
+
+  <h3>Manejarlos</h3>
+  <ul>
+    <li>Arriba sale un botón por videowall, con su nombre y el layout que tiene puesto. Al pulsar uno, la miniatura, los
+      layouts, las rejillas, los marcos, <b>Guardar</b> y la botonera pasan a ser los suyos.</li>
+    <li>Lanzar un layout en un videowall no cambia nada en los demás.</li>
+    <li>Cada uno tiene su layout <code>principal</code>, que es el que carga al arrancar.</li>
+    <li>Una fuente está en un solo videowall. Para verla en los dos, ponla en cada uno.</li>
+    <li>La <a href="#botoneras">botonera</a>, también la de Android, tiene una pestaña por videowall y se acuerda de la
+      última: la tablet de la sala de crisis se abre siempre en la suya.</li>
+    <li>Con <kbd>Alt</kbd>+<kbd>S</kbd> en el propio videowall se guarda el que está bajo el puntero. El menú de la bandeja y la
+      <a href="#stream-deck">Stream Deck</a> lanzan los layouts del principal.</li>
+  </ul>
+
+  <h3>Cambiar o quitar uno</h3>
+  <p>En <b>Ajustes → Repartir las pantallas…</b>, <b>Cambiar</b> le pone otro nombre u otras pantallas. <b>Quitar…</b>
+    devuelve sus pantallas al principal, con lo que haya en ellas. Sus layouts, rejillas y botones ya no se pueden usar,
+    tampoco si después creas otro con el mismo nombre.</p>
+  <div class="box"><b>Actualiza todo a la 0.1.33</b>
+    <p>Un operador o una botonera anteriores siguen funcionando, pero sus layouts, rejillas y botones son solo los del videowall principal.</p></div>
+  <p class="note">Esta función es nueva. Si la pruebas, cuéntanos qué monitores usas y cómo te ha ido:
+    <a href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20-%20Varios%20videowalls">info@rpg-wall.eu</a>.</p>
+</section>
+
+<!-- ================================================================== -->
 <section id="botoneras">
   <h2>Botonera y Stream Deck</h2>
   <p>Desde la versión 0.1.13, la <b>botonera</b> es una ventana con un botón grande por layout, para los puestos que
@@ -1099,6 +1152,8 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
       <b>verde</b>, es el que está; <b>todos en rojo</b>, no hay conexión.</li>
     <li>Sin conexión, los botones no responden y una franja dice por qué. Vuelve sola. Si se abre sin conexión,
       enseña en rojo los últimos botones que vio.</li>
+    <li>Si el equipo tiene <a href="#varios-videowalls">varios videowalls</a> (desde la versión 0.1.33), arriba hay una pestaña por
+      cada uno, con sus botones. Se abre en la última que se usó.</li>
     <li>Si la abres con <b>Botonera</b>, en la pestaña <b>Layouts</b> del operador, <b>Cerrar botonera</b> vuelve a ella. Dentro
       del videowall también tiene <b>Minimizar</b>, que deja la pestaña naranja arriba.</li>
   </ul>
@@ -1142,7 +1197,10 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   </ul>
   <p><img src="assets/capturas/botonera-android.webp" width="540" height="1200" loading="lazy"
     style="max-width: 270px; width: 100%; height: auto; border-radius: 12px"
-    alt="Botonera de RPG-Wall en un móvil Android, con seis botones: Aparcamiento en verde, «En el videowall», y los demás en gris"></p>
+    alt="Botonera de RPG-Wall en un móvil Android, con seis botones: Aparcamiento en verde, «En el videowall», y los demás en gris">
+    <img src="assets/capturas/botonera-salas.webp" width="540" height="1200" loading="lazy"
+    style="max-width: 270px; width: 100%; height: auto; border-radius: 12px"
+    alt="Botonera en un móvil con dos pestañas, Principal y Sala de crisis, y los tres botones de la sala de crisis"></p>
 
   <h3 id="stream-deck">Stream Deck: un layout con una orden</h3>
   <p>Desde la versión 0.1.6, un botón físico puede cargar un layout con una sola orden:</p>
@@ -1150,6 +1208,8 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
   <p>Carga ese layout en el videowall del mismo equipo y termina, sin abrir la interfaz del operador. No pide
     usuario ni contraseña, porque habla con el videowall por el puerto local 7820. Por eso la Stream Deck tiene que
     estar conectada al <b>PC del videowall</b>. Da igual que el nombre se escriba con mayúsculas o minúsculas.</p>
+
+  <p>Con <a href="#varios-videowalls">varios videowalls</a> en el equipo, carga el layout en el principal.</p>
 
   <h3>Configurar un botón en Windows</h3>
   <ol>
@@ -1213,6 +1273,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td>Configurar los botones</td><td>No</td><td>Sí</td><td>Sí</td></tr>
     <tr><td>Manejar el videowall, fuentes, layouts, rejillas y marcos</td><td>No</td><td>Sí</td><td>Sí</td></tr>
     <tr><td>Subir y borrar archivos</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Repartir las pantallas entre videowalls</td><td>No</td><td>No</td><td>Sí</td></tr>
     <tr><td>Gestionar usuarios</td><td>No</td><td>No</td><td>Sí</td></tr>
     <tr><td>Apagar y reiniciar el equipo (RPG-Wall OS)</td><td>No</td><td>No</td><td>Sí</td></tr>
     <tr><td>Instalar la licencia</td><td>No</td><td>No</td><td>Sí</td></tr>
@@ -1275,6 +1336,8 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>save_as</code></td><td><code>name</code></td><td>Guarda como layout nuevo (letras, números, espacios, <code>-</code>, <code>_</code>) y lo hace actual.</td></tr>
     <tr><td><code>load_layout</code></td><td><code>name</code></td><td>Carga un layout.</td></tr>
     <tr><td><code>remove_layout</code></td><td><code>name</code></td><td>Elimina un layout guardado (desde la versión 0.1.27). El que está en el videowall no se puede: contesta con <code>notice</code>.</td></tr>
+    <tr><td><code>set_wall</code></td><td><code>id</code> (opcional), <code>name</code>, <code>screens[]</code></td><td>Crea un <a href="#varios-videowalls">videowall secundario</a> con esas pantallas, por su nombre, o cambia el <code>id</code> (desde la 0.1.33). Solo desde el propio equipo o un administrador remoto.</td></tr>
+    <tr><td><code>remove_wall</code></td><td><code>id</code></td><td>Quita un videowall secundario: sus pantallas vuelven al principal. Mismo permiso.</td></tr>
     <tr><td><code>set_stream</code></td><td><code>tile</code>, <code>stream</code></td><td><code>auto</code>, <code>main</code> o <code>sub</code>.</td></tr>
     <tr><td><code>set_audio</code></td><td><code>tile</code>, <code>on</code></td><td>Sonido de un vídeo local: <code>true</code> suena, <code>false</code> silenciado.</td></tr>
     <tr><td><code>set_page</code></td><td><code>tile</code>, <code>page</code></td><td>Página de un PDF (desde 1).</td></tr>
@@ -1294,6 +1357,10 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>set_autostart</code></td><td><code>on</code></td><td>Solo Windows, desde el propio equipo o un administrador remoto. Arrancar el videowall al iniciar sesión, o no (desde la 0.1.29).</td></tr>
     <tr><td><code>show_log</code></td><td></td><td>Solo Windows, con el mismo permiso. Abre en el videowall la carpeta del registro (desde la 0.1.29).</td></tr>
   </table></div>
+  <p>Con <a href="#varios-videowalls">varios videowalls</a>, <code>save</code>, <code>save_as</code>, <code>load_layout</code>,
+    <code>remove_layout</code>, <code>apply_grid</code>, <code>add_grid</code>, <code>remove_grid</code>, <code>set_buttons</code>
+    y <code>set_bezel</code> admiten <code>wall</code>, el número del videowall: <code>{"cmd":"load_layout","name":"alarma","wall":1}</code>.
+    Sin él, son para el principal. <code>place</code>, <code>move</code> y <code>set_rect</code> van por coordenadas y valen para todos.</p>
   <p>Tipos de <code>kind</code> (igual que en los layouts):</p>
 <pre class="code"><code>{"uri":{"uri":"rtsp://…","tcp":true,"latency_ms":300,"sub_uri":"rtsp://…","stream":"auto"}}
 {"v4l2":{"device":"/dev/video0"}}
@@ -1319,6 +1386,7 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <tr><td><code>layouts</code></td><td><code>current</code> y <code>available[]</code>.</td></tr>
     <tr><td><code>grids</code></td><td>Plantillas de rejilla guardadas.</td></tr>
     <tr><td><code>buttons</code></td><td>Botones configurados de la botonera.</td></tr>
+    <tr><td><code>walls</code></td><td><code>walls[]</code>: los videowalls secundarios, cada uno con <code>id</code>, <code>name</code>, <code>current</code>, <code>available[]</code>, <code>grids[]</code> y <code>buttons[]</code> (desde la 0.1.33). <code>layouts</code>, <code>grids</code> y <code>buttons</code> son los del principal, y las pantallas de cada uno van en <code>state.walls[]</code>.</td></tr>
     <tr><td><code>preview</code></td><td><code>width</code>, <code>height</code>, <code>jpeg</code> (base64). Solo si se pidió.</td></tr>
     <tr><td><code>storage</code></td><td><code>folder</code>, <code>free</code>, <code>total</code>: carpeta de los archivos subidos y bytes libres y totales de su disco (desde la 0.1.29).</td></tr>
     <tr><td><code>system_settings</code></td><td>Solo RPG-Wall OS: el equipo tiene ajustes que se pueden abrir.</td></tr>
@@ -1690,6 +1758,8 @@ while True:
     <tr><td><code>screens.json</code></td><td>Colocación de las pantallas (RPG-Wall OS).</td></tr>
     <tr><td><code>grids.json</code></td><td>Plantillas de rejilla.</td></tr>
     <tr><td><code>buttons.json</code></td><td>Botones de la botonera.</td></tr>
+    <tr><td><code>walls.json</code></td><td>Reparto de las pantallas entre <a href="#varios-videowalls">varios videowalls</a>.</td></tr>
+    <tr><td><code>videowalls/N/</code></td><td>Los layouts, rejillas y botones de cada videowall secundario.</td></tr>
     <tr><td><code>remote-users.json</code></td><td>Usuarios remotos (contraseñas derivadas con PBKDF2, nunca en claro).</td></tr>
     <tr><td><code>remote-cert.der</code>, <code>remote-key.der</code></td><td>Certificado y clave de la puerta remota.</td></tr>
     <tr><td><code>licencia.lic</code></td><td>Licencia instalada.</td></tr>
@@ -1825,6 +1895,11 @@ wallprobe --json <span class="c"># perfil de la máquina en JSON, para soporte</
     <p><span>Solución</span>En RPG-Wall OS, <kbd>Alt</kbd>+<kbd>P</kbd> → <a href="#os-pantallas">Pantallas</a>. En
       los demás, ordena los monitores en la configuración de pantallas del sistema. En Windows,
       reinicia después el videowall.</p></div>
+  <div class="fault"><h4>No aparecen los videowalls arriba, en el operador o en la botonera</h4>
+    <p><span>Causa</span>Solo salen si hay más de uno, y hacen falta la versión 0.1.33 o posterior en el videowall y en ese
+      puesto.</p>
+    <p><span>Solución</span>Actualiza los dos. Si nadie ha repartido las pantallas todavía, se hace en
+      <a href="#repartir-pantallas">Ajustes → Repartir las pantallas…</a></p></div>
   <div class="fault"><h4>Una pantalla aparece como «(sin monitor)»</h4>
     <p><span>Causa</span>El layout se hizo con el monitor en otro conector (otro cable, otra GPU) o el monitor
       está apagado o desconectado.</p>
@@ -2061,7 +2136,7 @@ wallui --botonera            <span class="c"># la botonera; igual que el program
 <footer class="foot">
   <div class="wrap foot__in">
     <span class="brand brand--small"><img src="assets/logo.svg" alt="" width="22" height="22"> RPG-Wall</span>
-    <span>© 2026 RPG-Wall. Manual técnico, versión 0.1.32.</span>
+    <span>© 2026 RPG-Wall. Manual técnico, versión 0.1.33.</span>
   </div>
 </footer>
 
