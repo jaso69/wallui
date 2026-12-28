@@ -1173,11 +1173,12 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     alt="Catálogo de iconos de la botonera, con los temas a la izquierda y los iconos de seguridad a la derecha"></p>
 
   <h3 id="android">Botonera en Android</h3>
-  <p>La misma botonera, para tablets y móviles con Android 8 o posterior. No está en Google Play: se instala con el
-    fichero <code>videowall-botonera-VERSIÓN.apk</code> de las <a href="index.html#descargas">descargas</a>.</p>
+  <p>La misma botonera, para tablets y móviles con Android 8 o posterior. Está en
+    <a href="https://play.google.com/store/apps/details?id=eu.rpgwall.botonera">Google Play</a>, gratis: búscala como
+    <b>RPG-Wall botonera</b>.</p>
   <ol>
-    <li>Descarga el <code>.apk</code> en la tablet y ábrelo. Android pide permiso para instalar aplicaciones de
-      origen desconocido: acéptalo para el navegador o el gestor de archivos con el que lo abras.</li>
+    <li>Instala la aplicación en la tablet desde <a href="https://play.google.com/store/apps/details?id=eu.rpgwall.botonera">Google
+      Play</a>. Si la tablet no tiene internet o cuenta de Google, <a href="#android-apk">instala el <code>.apk</code></a>.</li>
     <li>Conecta la tablet a la misma red que el videowall y abre <b>RPG-Wall botonera</b>.</li>
     <li>Escribe la dirección del videowall, un usuario <b>Solo botonera</b> y su contraseña, y toca
       <b>Conectar</b>. El puerto es el 7821 si no se pone otro.</li>
@@ -1191,7 +1192,9 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
       pantalla</b>.</li>
     <li>La contraseña se guarda en la tablet. Crea un usuario para cada una: si se pierde, basta con borrar el suyo
       en <b>Ajustes → Usuarios</b>.</li>
-    <li>Para actualizarla, instala el <code>.apk</code> nuevo encima: conserva la conexión.</li>
+    <li>Desde Google Play se actualiza sola, si la tablet tiene internet.</li>
+    <li>Para conocerla sin tener un videowall, toca <b>Probar sin videowall</b> en la primera pantalla: sale con botones
+      de ejemplo.</li>
     <li>Si tienes la app de la 0.1.24 o anterior, que se llamaba <b>WallUI botonera</b>, Android la trata como otra
       distinta: instala la nueva, escribe en ella la conexión y desinstala la antigua.</li>
   </ul>
@@ -1201,6 +1204,15 @@ Sala de bombas,Planta,rtsp://visor:clave@192.168.10.110:554/cam/realmonitor?chan
     <img src="assets/capturas/botonera-salas.webp" width="540" height="1200" loading="lazy"
     style="max-width: 270px; width: 100%; height: auto; border-radius: 12px"
     alt="Botonera en un móvil con dos pestañas, Principal y Sala de crisis, y los tres botones de la sala de crisis"></p>
+
+  <h4 id="android-apk">Sin Google Play</h4>
+  <p>Para tablets en una red cerrada o sin cuenta de Google está el fichero <code>videowall-botonera-VERSIÓN.apk</code> de las
+    <a href="index.html#descargas">descargas</a>. Es la misma aplicación.</p>
+  <ul>
+    <li>Descárgalo o cópialo en la tablet y ábrelo. Android pide permiso para instalar aplicaciones de origen
+      desconocido: acéptalo para el navegador o el gestor de archivos con el que lo abras.</li>
+    <li>Para actualizarla, instala el <code>.apk</code> nuevo encima: conserva la conexión.</li>
+  </ul>
 
   <h3 id="stream-deck">Stream Deck: un layout con una orden</h3>
   <p>Desde la versión 0.1.6, un botón físico puede cargar un layout con una sola orden:</p>
