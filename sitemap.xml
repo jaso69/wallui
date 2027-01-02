@@ -2,14 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.rpg-wall.eu/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.rpg-wall.eu/en/</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.rpg-wall.eu/manual.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.rpg-wall.eu/en/manual.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.rpg-wall.eu/privacidad.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.rpg-wall.eu/en/privacidad.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>

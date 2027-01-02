@@ -6,8 +6,11 @@
   const toc = document.querySelector(".toc");
   const tocList = toc.querySelector("ol");
 
+  const ES = document.documentElement.lang === "es";
+  const say = (es, en) => (ES ? es : en);
+
   // Palabras que se buscan y que el manual llama de otra forma.
-  const SYNONYMS = {
+  const SYNONYMS = ES ? {
     mosaico: ["rejilla", "mosaic"], cuadricula: ["rejilla"], grid: ["rejilla"],
     escena: ["layout"], preset: ["layout"], diseno: ["layout"],
     clave: ["licencia", "contrasena"], password: ["contrasena"], serial: ["licencia"],
@@ -23,8 +26,22 @@
     rotar: ["carrusel"], turno: ["carrusel"], navegador: ["web"], internet: ["web", "red"],
     lento: ["rendimiento"], tirones: ["rendimiento"], teclas: ["atajo"], teclado: ["atajo"],
     api: ["protocolo"], error: ["problema"], fallo: ["problema"], iso: ["imagen"],
+    lengua: ["idioma"], ingles: ["idioma"], language: ["idioma"], english: ["idioma"],
+  } : {
+    mosaic: ["grid"], tiling: ["grid"], split: ["grid"], scene: ["layout"], preset: ["layout"],
+    key: ["licence"], serial: ["licence"], license: ["licence"], pin: ["password"],
+    pendrive: ["usb"], flash: ["usb"], drive: ["usb"], stick: ["usb"], thumb: ["usb"], wifi: ["network"], wireless: ["network"], ethernet: ["network"], lan: ["network"],
+    frame: ["bezel"], border: ["bezel"], gap: ["bezel"], display: ["monitor", "screen"], monitor: ["screen"], screen: ["monitor"],
+    audio: ["sound"], volume: ["sound"], speaker: ["sound", "loudspeaker"], mute: ["sound"],
+    phone: ["android"], mobile: ["android"], tablet: ["android"], apk: ["android"],
+    photo: ["image"], picture: ["image"], film: ["video"], movie: ["video"], slideshow: ["carousel"], presentation: ["carousel", "pdf"],
+    room: ["videowalls"], crisis: ["videowalls"], rotate: ["carousel"], browser: ["web"], internet: ["web", "network"],
+    slow: ["performance"], stutter: ["performance"], lag: ["delay"], hotkey: ["shortcut"], keyboard: ["shortcut"],
+    api: ["protocol"], error: ["problem"], troubleshooting: ["problem"], iso: ["image"], restore: ["backup"], copy: ["backup"],
+    upgrade: ["update"], shutdown: ["turn off"], reboot: ["restart"], clock: ["time"], spanish: ["language"], english: ["language"],
   };
-  const STOP = new Set("a al como con de del donde el en es la las lo los me mi o para por que se si su un una y".split(" "));
+  const STOP = new Set(say("a al como con de del donde el en es la las lo los me mi o para por que se si su un una y",
+    "a an and at can do does for from how i in is it my of on or the to what where with").split(" "));
 
   // Sin tildes ni mayúsculas, letra por letra, para que las posiciones sigan valiendo en el original.
   const fold = (s) => Array.from({ length: s.length }, (_, i) => s[i].normalize("NFD")[0].toLowerCase()[0]).join("");
@@ -186,15 +203,15 @@
   const icon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
   const dialog = document.createElement("dialog");
   dialog.className = "find";
-  dialog.setAttribute("aria-label", "Buscar en el manual");
+  dialog.setAttribute("aria-label", say("Buscar en el manual", "Search the manual"));
   dialog.innerHTML = `
     <div class="find__box">${icon}
-      <input type="search" placeholder="Buscar en el manual" aria-label="Buscar en el manual" autocomplete="off"
+      <input type="search" placeholder="${say("Buscar en el manual", "Search the manual")}" aria-label="${say("Buscar en el manual", "Search the manual")}" autocomplete="off"
         autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="false"
         aria-autocomplete="list" aria-controls="find-list">
-      <button type="button" class="find__close">Cerrar</button></div>
+      <button type="button" class="find__close">${say("Cerrar", "Close")}</button></div>
     <p class="find__info" role="status"></p>
-    <div class="find__list" id="find-list" role="listbox" aria-label="Resultados"></div>`;
+    <div class="find__list" id="find-list" role="listbox" aria-label="${say("Resultados", "Results")}"></div>`;
   document.body.append(dialog);
   const input = dialog.querySelector("input");
   const info = dialog.querySelector(".find__info");
@@ -237,10 +254,11 @@
       list.append(a);
     });
     input.setAttribute("aria-expanded", String(found.length > 0));
-    if (!result) info.textContent = "Escribe una o varias palabras: «cortafuegos», «cambiar hora», «subir vídeo»…";
-    else if (!found.length) info.textContent = "Ningún apartado con esas palabras. Prueba con otra o con menos.";
-    else if (found.length > MAX) info.textContent = `${found.length} apartados; se ven los ${MAX} primeros`;
-    else info.textContent = found.length === 1 ? "1 apartado" : `${found.length} apartados`;
+    if (!result) info.textContent = say("Escribe una o varias palabras: «cortafuegos», «cambiar hora», «subir vídeo»…",
+      "Type one or more words: “firewall”, “change time”, “upload video”…");
+    else if (!found.length) info.textContent = say("Ningún apartado con esas palabras. Prueba con otra o con menos.", "No section with those words. Try another one, or fewer.");
+    else if (found.length > MAX) info.textContent = say(`${found.length} apartados; se ven los ${MAX} primeros`, `${found.length} sections; the first ${MAX} are shown`);
+    else info.textContent = found.length === 1 ? say("1 apartado", "1 section") : `${found.length} ${say("apartados", "sections")}`;
     active = -1;
     activate(found.length ? 0 : -1);
   };
@@ -322,11 +340,11 @@
     b.type = "button";
     b.className = cls;
     b.innerHTML = html;
-    b.setAttribute("aria-label", "Buscar en el manual");
+    b.setAttribute("aria-label", say("Buscar en el manual", "Search the manual"));
     b.addEventListener("click", open);
     return b;
   };
-  toc.prepend(button("toc__find", `${icon}<span>Buscar</span><kbd>/</kbd>`));
+  toc.prepend(button("toc__find", `${icon}<span>${say("Buscar", "Search")}</span><kbd>/</kbd>`));
   document.querySelector(".menu").before(button("top__find", icon));
 
   // ---- Índice: subapartados del capítulo que se está leyendo ----

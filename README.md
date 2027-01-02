@@ -7,6 +7,7 @@ Web estática (HTML, CSS y un poco de JavaScript, sin compilación) publicada en
 | `index.html` | La página entera |
 | `manual.html` | Manual técnico (instalación, red, protocolo, alarmas, problemas) |
 | `manual.js` | Buscador del manual e índice desplegable; lee los apartados de la propia página. Los sinónimos (`SYNONYMS`) están al principio |
+| `en/` | Las mismas páginas en inglés, con los mismos nombres y anclas: lo que se cambie en una hay que cambiarlo en la otra. Las capturas en inglés, en `assets/capturas/en/` |
 | `styles.css` | Estilos |
 | `main.js` | Enlaza las descargas con los ficheros de la última versión de GitHub Releases |
 | `assets/logo.svg` | Símbolo de RPG (redibujado del de www.rpg.es) e icono de la pestaña |

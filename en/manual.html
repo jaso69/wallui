@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical manual · RPG-Wall</title>
+  <meta name="description" content="RPG-Wall technical manual: installation, ports and network, operators, sources, grids, bezels, layouts, integration with alarm systems, licences and troubleshooting.">
+  <link rel="canonical" href="https://www.rpg-wall.eu/en/manual.html">
+  <link rel="alternate" hreflang="es" href="https://www.rpg-wall.eu/manual.html">
+  <link rel="alternate" hreflang="en" href="https://www.rpg-wall.eu/en/manual.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.rpg-wall.eu/en/manual.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../menu.js" defer></script>
+  <script src="../manual.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html"><img src="../assets/logo.svg" alt="" width="30" height="30"> RPG-Wall <span class="flag" role="img" aria-label="Made in Spain" title="Made in Spain"></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html#funciones">Features</a>
+      <a href="index.html#descargas">Downloads</a>
+      <a href="#problemas">Problems</a>
+      <a class="btn btn--small" href="index.html#contacto">Contact</a>
+    </nav>
+    <a class="lang" href="../manual.html" hreflang="es" lang="es" aria-label="Español">ES</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav class="menu__panel" aria-label="Menu">
+        <a href="index.html">Home page</a>
+        <a href="index.html#descargas">Downloads</a>
+        <a href="index.html#contacto">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="wrap manual">
+
+<nav class="toc" aria-label="Contents of the manual">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#conceptos">Concepts</a></li>
+    <li><a href="#requisitos">Requirements</a></li>
+    <li><a href="#instalacion">Installation</a></li>
+    <li><a href="#rpg-wall-os">RPG-Wall OS</a>
+      <ul>
+        <li><a href="#os-puesta">Commissioning</a></li>
+        <li><a href="#os-ajustes">Computer settings</a></li>
+        <li><a href="#os-mantenimiento">Updates and backups</a></li>
+      </ul></li>
+    <li><a href="#primer-arranque">First start</a></li>
+    <li><a href="#red">Ports and network</a></li>
+    <li><a href="#operador">The operator interface</a></li>
+    <li><a href="#fuentes">Sources</a>
+      <ul>
+        <li><a href="#carruseles">Carousels</a></li>
+      </ul></li>
+    <li><a href="#camaras">IP cameras</a></li>
+    <li><a href="#disposicion">Cells, grids and monitors</a></li>
+    <li><a href="#marcos">Bezel compensation</a></li>
+    <li><a href="#layouts">Layouts</a></li>
+    <li><a href="#varios-videowalls">Several videowalls on one computer</a></li>
+    <li><a href="#botoneras">Button panel and Stream Deck</a></li>
+    <li><a href="#remotos">Remote operators and users</a></li>
+    <li><a href="#protocolo">Control protocol</a></li>
+    <li><a href="#alarmas">Integration with alarm systems</a></li>
+    <li><a href="#atajos">Keyboard shortcuts</a></li>
+    <li><a href="#licencia">Licence</a></li>
+    <li><a href="#ficheros">Files and backups</a></li>
+    <li><a href="#rendimiento">Performance and sizing</a></li>
+    <li><a href="#seguridad">Security</a></li>
+    <li><a href="#problemas">Problems and solutions</a></li>
+    <li><a href="#opciones">Start-up options</a></li>
+    <li><a href="#glosario">Glossary</a></li>
+  </ol>
+</nav>
+
+<main class="doc" id="contenido" tabindex="-1">
+<header>
+  <span class="eyebrow">Documentation</span>
+  <h1>RPG-Wall technical manual</h1>
+  <p class="lead">Installation, commissioning, daily operation, integration with external systems and troubleshooting. Valid
+    for version 0.1.36 on Linux, on Windows and on RPG-Wall OS.</p>
+  <p class="muted">In the examples, the videowall computer has the address <code>192.168.10.20</code> and the cameras are at
+    <code>192.168.10.101</code> and onwards. Change them for those of your installation.</p>
+</header>
+
+<section id="conceptos">
+  <h2>Concepts</h2>
+  <p>RPG-Wall has three programs, which can be on the same computer or on different ones:</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Program</th><th>What it does</th><th>Name of the executable</th></tr>
+    <tr><td><b>The videowall</b></td><td>Draws the sources on the monitors, decodes the video, launches the applications, web pages and remote desktops, keeps the configuration and serves the operators. It has no windows of its own apart from the screen of each monitor.</td><td>Linux: <code>wallc</code><br>Windows: <code>videowall.exe</code></td></tr>
+    <tr><td><b>The operator</b></td><td>The interface used to run the videowall: source catalog, videowall thumbnail and controls. It keeps no state of its own: it draws what the videowall sends it.</td><td>Linux: <code>wallui</code><br>Windows: <code>wallui.exe</code></td></tr>
+    <tr><td><b>The button panel</b></td><td>One big button per layout, for people who only change the layout (see <a href="#botoneras">Button panel</a>).</td><td>Linux: <code>wallui-botonera</code><br>Windows: <code>wallui-botonera.exe</code><br>Android: <b>RPG-Wall button panel</b></td></tr>
+  </table></div>
+  <p>The videowall opens its own operator interface, which always floats above the sources on one of the monitors. In addition, any number of workstations on the network can run the same videowall with their own operator (see <a href="#red">Ports and network</a>).</p>
+  <h3>Vocabulary</h3>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Canvas</td><td>The whole videowall seen as a single image in pixels. All the coordinates (of the layouts and the protocol) are canvas pixels, with the origin at the top left.</td></tr>
+    <tr><td>Screen</td><td>A physical monitor of the videowall and its rectangle within the canvas. It is named after the GPU and the connector: <code>GPU1 DP-5</code> on Linux, <code>DISPLAY1</code> on Windows.</td></tr>
+    <tr><td>Cells of a monitor</td><td>Division of a screen into N×N cells (from 1×1 to 8×8; the interface offers up to 4×4).</td></tr>
+    <tr><td>Videowall grid</td><td>Division of the whole videowall into rows and columns (up to 12×12), with cells joined into zones. When one is applied, it replaces the cells of each screen.</td></tr>
+    <tr><td>Source</td><td>Something that can be shown: camera, capture card, video, document, web page, remote desktop or application.</td></tr>
+    <tr><td>Tile</td><td>A source placed on the videowall, with its rectangle. It has a number (<code>id</code>) that identifies it while it is on the videowall.</td></tr>
+    <tr><td>Catalog</td><td>The list of sources that can be dragged to the videowall, grouped by type and by zone.</td></tr>
+    <tr><td>Layout</td><td>A saved arrangement of the videowall: tiles, cells, grid and bezels. You change from one to another with a click or with a command.</td></tr>
+  </table></div>
+</section>
+
+<section id="requisitos">
+  <h2>Requirements</h2>
+  <h3>Videowall computer</h3>
+  <ul>
+    <li><b>System:</b> 64-bit Windows (tested on Windows 11), or Linux with a <b>Wayland</b> session: Ubuntu, Kubuntu (<code>.deb</code> packages) or Fedora (<code>.rpm</code> packages), with KDE Plasma or GNOME. It does not work in X11 sessions. It can also run without a desktop, as a <a href="#dedicado">dedicated computer</a>.</li>
+    <li><b>GPU:</b> Intel, AMD or NVIDIA, one or several. A PC with several graphics cards drives all its monitors as a single videowall. For many cameras, a GPU with hardware decoding of H.264/H.265 (practically all current ones).</li>
+    <li><b>Monitors:</b> no limit set by the licence. The limit is the number of outputs of the GPUs.</li>
+    <li><b>Memory:</b> 8 GB for a videowall of cameras; 16 GB or more if several web pages or remote desktops are going to be open at once (each browser uses its own memory).</li>
+    <li><b>Network:</b> wired, 1 Gb/s recommended if there are many cameras at full resolution.</li>
+  </ul>
+  <h3>Operator workstation</h3>
+  <ul>
+    <li>64-bit Windows or Linux with Wayland. Very light: it does not decode video, it only receives a reduced JPEG picture of the videowall about 5 times a second (around 45 KB per picture at 1280 pixels wide).</li>
+    <li>Network access to TCP port <b>7821</b> of the videowall computer.</li>
+  </ul>
+  <h3>Optional components</h3>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>For</th><th>Linux</th><th>Windows</th></tr>
+    <tr><td>RDP remote desktops</td><td>Remmina with its RDP plugin (the package installs it as recommended)</td><td>Windows Remote Desktop (<code>mstsc</code>), already included</td></tr>
+    <tr><td>VNC remote desktops</td><td>Remmina with its VNC plugin</td><td>TightVNC viewer (<code>tvnviewer.exe</code>), installed separately</td></tr>
+    <tr><td>Web pages</td><td>Chromium, Chrome, Brave, Edge or Firefox</td><td>Edge (included), Chrome, Brave, Chromium or Firefox</td></tr>
+    <tr><td>GPU decoding</td><td>VA-API drivers (Intel, AMD) or NVIDIA</td><td>Included (Direct3D 11/12)</td></tr>
+    <tr><td>PDF</td><td><code>poppler-utils</code> (dependency of the package)</td><td>Included</td></tr>
+  </table></div>
+</section>
+
+<section id="instalacion">
+  <h2>Installation</h2>
+  <p>There are three installers per system. Download them from the <a href="index.html#descargas">downloads page</a>, always the <b>same version</b> for the videowall, the operators and the button panels.</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Installer</th><th>Where it is installed</th></tr>
+    <tr><td><code>videowall-VERSION-instalador.exe</code><br><code>videowall_VERSION_amd64.deb</code><br><code>videowall-VERSION-1.fc44.x86_64.rpm</code></td><td>On the <b>videowall computer</b>. It has the videowall and its own operator interface: the other one is not needed.</td></tr>
+    <tr><td><code>videowall-operador-VERSION-instalador.exe</code><br><code>videowall-operador_VERSION_amd64.deb</code><br><code>videowall-operador-VERSION-1.fc44.x86_64.rpm</code></td><td>On the <b>operator workstations</b> that run the videowall over the network. Just the interface, without decoders or anything of the videowall.</td></tr>
+    <tr><td><code>videowall-botonera-VERSION-instalador.exe</code><br><code>videowall-botonera_VERSION_amd64.deb</code><br><code>videowall-botonera-VERSION-1.fc44.x86_64.rpm</code><br><code>videowall-botonera-VERSION.apk</code></td><td>On the workstations that <b>only change the layout</b> (see <a href="#botoneras">Button panel</a>). It is a separate program: it can be alone or on the same computer as either of the other two.</td></tr>
+  </table></div>
+  <div class="box"><b>The installers are in Spanish</b>
+    <p>The Windows installers and the names of the files are in Spanish (“instalador” is installer, “operador” is operator and “botonera” is button panel). The programs themselves are in <a href="#idioma">English or Spanish</a>.</p></div>
+  <h3><svg class="os os--windows" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z"/></svg>Windows</h3>
+  <ol>
+    <li>Run the videowall installer and accept the administrator permission. As the installer is not signed yet, Windows may show “Windows protected your PC”: click <b>More info → Run anyway</b>.</li>
+    <li>Installer options: <b>Arrancar el videowall al iniciar sesión en Windows</b> (start the videowall when logging in to Windows; ticked) and <b>Acceso directo en el escritorio</b> (desktop shortcut).</li>
+    <li>What it installs: <ul><li>the program in <code>C:\Program Files\RPG-Wall</code>, protected against changes without administrator permission (GStreamer, ffmpeg and the PDF tools are inside). If you update an older version, from when the program was called WallUI, it stays in its former folder: <code>C:\Program Files\WallUI</code>;</li><li>in the Start menu: <b>RPG-Wall</b> (the videowall), <b>Interfaz del operador</b> (the operator interface) and <b>Desinstalar RPG-Wall</b> (uninstall);</li><li>a Windows Firewall rule that opens port 7821 to the videowall on <b>private and domain</b> networks (not on public networks).</li></ul></li>
+    <li>To update, install the new version on top: it closes the videowall if it is open and keeps all the configuration.</li>
+    <li>To uninstall: <b>Settings → Apps → Installed apps → RPG-Wall</b>. It removes the program, the shortcuts, the firewall rule and the automatic start. The configuration (<code>%APPDATA%\wall-monitors</code>) is kept.</li>
+  </ol>
+  <p>The operator installer leaves the interface in <code>C:\Program Files\RPG-Wall operador</code>, with its shortcut in the Start menu and (optionally) on the desktop. It opens nothing in the firewall. The button panel one does the same in <code>C:\Program Files\RPG-Wall botonera</code>.</p>
+  <p>On Linux, each computer has <b>a single package</b>, installed with a double click (Discover or the App Center) or from the terminal, as below. To update, install the one of the new version in the same way.</p>
+  <div class="box box--warn"><b>Linux: on the videowall computer, only the videowall package</b>
+    <p>The videowall package already has the operator interface, and the two cannot be installed at the same time. When updating from 0.1.7 or earlier, which had two packages, the videowall one removes the old operator one by itself. Do not install the operator one on that computer afterwards: apt would offer to remove the videowall and dnf refuses it.</p></div>
+  <h3><svg class="os os--ubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></svg>Ubuntu and <svg class="os os--kubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.257 14.292a.2065.2065 0 01.1097.2374l-.5765 1.5293a.2063.2063 0 01-.2033.155l-2.3369-.2283c-.0628.001-.1623-.008-.2776.1255-.0178.0207-.7472.9328-.9783 1.1832-.079.0708-.1067.1652-.0878.281l.5521 2.1962a.2064.2064 0 01-.098.2314l-1.513.8906a.2063.2063 0 01-.2556-.0418l-1.5494-1.7055c-.0516-.0555-.1551-.0994-.2271-.0759l-1.645.2391c-.0804.011-.1267.0635-.1603.1164l-.9938 2.0793a.2063.2063 0 01-.2353.089l-1.6687-.3945a.2065.2065 0 01-.1462-.1824.209.209 0 01.0105-.0815l.8812-3.244a.222.222 0 01.2828-.1373l.0033-.001a5.8423 5.8423 0 002.7168.2176c2.3222-.3696 4.1964-2.0953 4.756-4.3791l.011-.0407c.0277-.1194.1768-.1827.2963-.155 0 0 2.8684.9737 3.2936 1.0816a.2089.2089 0 01.0394.0143zM5.539 4.9898l.0001.0001a.2051.2051 0 01.0659.0489l2.392 2.3567a.222.222 0 01-.0186.3138l-.0008.0034A5.8422 5.8422 0 006.4594 9.976c-.8132 2.2063-.2244 4.685 1.494 6.29l.0353.0396c.0906.0827.0678.2335-.0148.3241 0 0-2.2452 2.0243-2.5472 2.3425a.2064.2064 0 01-.2924.007l-1.0521-1.2507a.2063.2063 0 01-.0358-.253l1.335-1.9253c.0297-.0553.0863-.1376.0262-.3035-.0092-.0256-.4482-1.108-.5536-1.432-.0232-.1035-.092-.1738-.2022-.214l-2.1789-.594a.2064.2064 0 01-.154-.1986l-.0368-1.7552a.2065.2065 0 01.1615-.2026l2.2384-.516c.0737-.0177.1625-.0866.1772-.1609l.5958-1.5517c.0298-.0755.0068-.1417-.023-.1968L4.111 6.5396a.2064.2064 0 01.0374-.2488l1.1602-1.2626a.2066.2066 0 01.2305-.0385zm10.4906-1.747a.2139.2139 0 01.0313.0147l1.5385.8455a.2065.2065 0 01.0947.2412l-.6793 2.198c-.0214.0727-.0062.1841.0508.234l1.046 1.2918c.0505.0636.1193.0767.182.0785l2.3-.2029a.2064.2064 0 01.1968.1567l.5134 1.6361a.2064.2064 0 01-.082.2189h-.0001a.205.205 0 01-.0753.0326l-3.244.8946a.222.222 0 01-.2624-.1729.012.012 0 01-.0025-.0024 5.8422 5.8422 0 00-1.201-2.4466c-1.5041-1.8073-3.9452-2.5368-6.1943-1.851l-.0402.0123c-.1169.0371-.248-.0597-.285-.1766 0 0-.6236-2.958-.7481-3.3786a.2063.2063 0 01.14-.2568l1.6093-.2858a.2063.2063 0 01.237.0955l.9929 2.1203c.033.0534.076.1436.2498.1744.0268.0048 1.1835.1658 1.5169.2366.1012.0316.1966.0073.2864-.068l1.6107-1.5916a.2064.2064 0 01.2177-.0486zM16.021.6955A11.9968 11.9968 0 007.794.763C1.5889 3.086-1.5582 9.9993.7647 16.2044c2.323 6.205 9.2362 9.3522 15.4413 7.0293 6.2051-2.3229 9.3522-9.2362 7.0293-15.4413A11.997 11.997 0 0016.021.6955z"/></svg>Kubuntu</h3>
+<pre class="code"><code><span class="c"># Videowall computer (it has the operator interface too)</span>
+sudo apt install ./videowall_0.1.36_amd64.deb
+
+<span class="c"># Operator workstation</span>
+sudo apt install ./videowall-operador_0.1.36_amd64.deb
+
+<span class="c"># Button panel</span>
+sudo apt install ./videowall-botonera_0.1.36_amd64.deb</code></pre>
+  <p>apt installs what is needed (GStreamer with its plugins, ffmpeg, poppler) and, as recommended packages, the VA-API drivers and Remmina. <b>RPG-Wall</b> and <b>RPG-Wall · operator</b> appear in the applications menu. It is uninstalled with <code>sudo apt remove videowall</code> (or <code>videowall-operador</code>); the user's configuration is kept.</p>
+  <h3><svg class="os os--fedora" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671 0 .197.001.395-.03.619a1.002 1.002 0 0 1-1.137.893 1.002 1.002 0 0 1-.842-1.175 2.61 2.61 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672-.934 0-1.775.784-1.777 1.672.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093 0 0 .015 1.01-.016 1.776-.209 2.25-2.124 4.046-4.424 4.046-2.438 0-4.448-1.993-4.448-4.437.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.438 2.438 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407.23-1.848 1.883-3.256 3.754-3.256z"/></svg>Fedora</h3>
+<pre class="code"><code><span class="c"># Videowall computer (it has the operator interface too)</span>
+sudo dnf install ./videowall-0.1.36-1.fc44.x86_64.rpm
+
+<span class="c"># Operator workstation</span>
+sudo dnf install ./videowall-operador-0.1.36-1.fc44.x86_64.rpm
+
+<span class="c"># Button panel</span>
+sudo dnf install ./videowall-botonera-0.1.36-1.fc44.x86_64.rpm</code></pre>
+  <div class="box"><b>Codecs on Fedora</b>
+    <p>Fedora does not come with the full H.264 and H.265 decoders. For IP cameras, enable RPM Fusion and install the full <code>ffmpeg</code> and, with an Intel GPU, <code>intel-media-driver</code>. Without them, many cameras will not be shown or will be decoded by the CPU.</p></div>
+  <h3><svg class="os os--android" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>Android</h3>
+  <p>Only the button panel, for tablets and phones. It is installed as explained in <a href="#android">Button panel on Android</a>.</p>
+  <h3>Check the version</h3>
+  <p>The title of the operator window shows its version, and when it connects the videowall tells it its own. If they do not match, the top bar of the operator warns in orange (for example, “⚠ videowall 0.1.4, interface 0.1.5”). It works, but it is best to update both.</p>
+</section>
+
+<section id="rpg-wall-os">
+  <h2><img class="h2-logo" src="../assets/logo.svg" alt="" width="32" height="32"> RPG-Wall OS</h2>
+  <p>RPG-Wall OS is an <b>operating system optimised for videowalls</b>, based on Ubuntu 26.04 LTS. It is installed from a USB stick on the disk of the computer and, when turned on, it opens the videowall directly in full screen on every output, without a desktop. There are no packages, drivers or codecs to install: everything is inside. The network, the time, the sound, the screens, the updates and the backups are handled from the interface itself.</p>
+  <p>It is designed for control rooms with a <b>closed network</b>: internet is only useful during commissioning, and afterwards it is updated with a USB stick.</p>
+  <h3>Features</h3>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Part</th><th>What it has</th></tr>
+    <tr><td>Base</td><td>Minimal Ubuntu 26.04 LTS, without a desktop and read-only: a power cut does not damage the system. Improvements and patches come with each version of RPG-Wall OS.</td></tr>
+    <tr><td>RPG-Wall</td><td>The videowall with its operator interface, in <a href="#dedicado">dedicated computer</a> mode: it starts by itself when turned on and opens again if it crashes.</td></tr>
+    <tr><td>Intel and AMD graphics</td><td>Mesa with OpenGL, Vulkan and VA-API: the video goes from the decoder to the screen without passing through the CPU.</td></tr>
+    <tr><td>NVIDIA graphics</td><td>NVIDIA driver 620, from the Turing generation on (RTX 20, Quadro RTX, T400, T1000, RTX A400, A1000, RTX 30, 40, 50 and RTX PRO), with NVDEC decoding. Earlier ones (Maxwell, Pascal) are not supported.</td></tr>
+    <tr><td>Capture cards</td><td>Datapath Vision driver (such as the VisionSC-HD4+) built in, with its firmware and the inputs in a fixed order (<code>/dev/dada0</code>, <code>/dev/dada1</code>…). If the card has a different firmware, it is updated by itself at start-up; afterwards the computer has to be turned off and on. Also, any capture card or webcam that works with Linux (V4L2).</td></tr>
+    <tr><td>Video</td><td>Full GStreamer and ffmpeg, with H.264 and H.265.</td></tr>
+    <tr><td>Web pages</td><td>Chromium and Firefox ESR included; Google Chrome is <a href="#os-navegadores">installed with a button</a>. With fonts for emojis, Chinese, Japanese, Korean, Arabic and other scripts.</td></tr>
+    <tr><td>Remote desktops</td><td>Remmina, with RDP and VNC.</td></tr>
+    <tr><td>Images and videos</td><td>They are <a href="#subir">uploaded from the operator</a> or copied from a USB stick.</td></tr>
+    <tr><td>Updates</td><td>With a USB stick, without internet and with <a href="#os-actualizar">automatic return</a> to the previous version if the new one fails.</td></tr>
+    <tr><td>Network</td><td>Fixed IP or DHCP, chosen when installing or <a href="#os-red">later</a>. The videowall accepts remote operators on port 7821 (see <a href="#red">Ports and network</a>).</td></tr>
+    <tr><td>Language</td><td>The interface and the computer settings are in <a href="#idioma">English or Spanish</a>. The installer is in Spanish, and the keyboard is the Spanish one. The time zone is that of Madrid, and it <a href="#os-hora">can be changed</a>.</td></tr>
+  </table></div>
+  <h3>Requirements</h3>
+  <ul>
+    <li>64-bit x86 PC with <b>UEFI</b> boot and <b>Secure Boot disabled</b> in the BIOS.</li>
+    <li>A disk of <b>32 GB or more</b>, which is completely erased when installing.</li>
+    <li>Intel graphics (integrated from the 7th generation, Kaby Lake, and Intel Arc), current AMD Radeon and Radeon PRO, or NVIDIA from Turing on.</li>
+    <li>A USB stick of <b>4 GB or more</b> for the installation (it is erased when written).</li>
+  </ul>
+  <h3>How to get the image</h3>
+  <p>The image is delivered on request: write to us at <a href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20OS%20-%20Information">info@rpg-wall.eu</a>. It is a file called <code>rpg-wall_VERSION.iso</code>, of about 3 GB, which is written to a USB stick. Later versions are also delivered as a <code>.rpgwall</code> file, to update the computers already installed.</p>
+  <h3>Write the USB stick</h3>
+  <p>The ISO is written <b>as it is</b>, block by block, to the USB stick. Copying the file to the stick is not enough, and it does not boot from a DVD.</p>
+  <h4>On Linux</h4>
+  <ol>
+    <li>Plug in the USB stick and find its name with <code>lsblk</code>: it is the disk with the size of the stick, for example <code>/dev/sdb</code>. <b>Make quite sure</b>: whatever is on that disk is erased.</li>
+    <li>Write it: <pre class="code"><code>sudo dd if=rpg-wall_VERSION.iso of=/dev/sdb bs=4M conv=fsync status=progress</code></pre></li>
+    <li>When it finishes, take the stick out.</li>
+  </ol>
+  <p>The graphical tool of the desktop for restoring or writing disk images also works, such as <b>Disks</b> on Ubuntu (Restore Disk Image) or <b>ISO Image Writer</b> on Kubuntu.</p>
+  <h4>On Windows</h4>
+  <ol>
+    <li>Download <b>Rufus</b> (rufus.ie), plug in the USB stick and open it.</li>
+    <li>In <b>Device</b>, choose the USB stick; in <b>Boot selection</b>, the RPG-Wall OS ISO.</li>
+    <li>Click <b>Start</b>. When Rufus asks how to write the image, choose <b>Write in DD Image mode</b> (not ISO mode).</li>
+  </ol>
+  <p><b>balenaEtcher</b> works too: choose the ISO and the USB stick, and write.</p>
+  <h3>Install</h3>
+  <p>The installer is in Spanish; here is what it asks.</p>
+  <ol>
+    <li>Plug the USB stick into the videowall computer and turn it on from it: press the boot menu key when turning it on (depending on the manufacturer, <kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>F8</kbd> or <kbd>Esc</kbd>) and choose the USB stick in UEFI mode.</li>
+    <li>The installer appears with the list of disks of the computer (the USB stick is not shown). Type the <b>number</b> of the disk to install on and press <kbd>Enter</kbd>.</li>
+    <li><b>Network</b> (Red). The wired network cards appear, with their MAC address and whether the cable is plugged in. Press <kbd>Enter</kbd> to leave them all on DHCP, or type the number of the card of the videowall network and then: <ul><li>the <b>IP address with its mask</b>, for example <code>192.168.10.20/24</code> (without a mask, <code>/24</code> is used);</li><li>the <b>gateway</b> and the <b>DNS server</b>: on a videowall network of its own without internet access, leave both blank with <kbd>Enter</kbd>.</li></ul> The other cards stay on DHCP.</li>
+    <li><b>Password</b> (Contraseña). Type the <b>root</b> password twice (8 characters or more): it is used to log in to the computer and over <b>SSH</b> (<code>ssh root@192.168.10.20</code>), for maintenance. If you press <kbd>Enter</kbd> without typing anything, the computer is left without a root password and with SSH turned off.</li>
+    <li>Check the summary (disk, network and access) and confirm by typing <b>SI</b> (yes): the whole disk is erased. Writing takes a few minutes, depending on the disk and the USB stick.</li>
+    <li>When it says “RPG-Wall está instalado” (RPG-Wall is installed), take the USB stick out and press <kbd>Enter</kbd>: the computer restarts.</li>
+    <li>When it starts, the videowall opens. If there are several screens, the first time the <a href="#os-ajustes">computer settings</a> open too, to place them. From there, go on with the <a href="#os-puesta">commissioning</a>.</li>
+  </ol>
+  <div class="box"><b>The disk already has RPG-Wall OS</b>
+  <p>The installer recognises it and asks what to do:</p>
+  <ol>
+    <li>Put the version of the USB stick and keep everything: layouts, licence, videos and network.</li>
+    <li>Install from scratch, which erases the whole disk.</li>
+  </ol>
+  <p>Images older than 0.1.29.5 cannot be updated: they have to be installed from scratch, with a backup made beforehand (see <a href="#ficheros">Files and backups</a>).</p></div>
+  <h3 id="os-puesta">Commissioning</h3>
+  <p>The easiest way is to do it with internet and then move the computer to its final network. From day to day it needs no connection.</p>
+  <ol>
+    <li><b>Choose the language</b> in the operator, <b>Settings → Idioma · Language</b> (see <a href="#idioma">Language</a>).</li>
+    <li><b>Place the screens</b> in the <a href="#os-ajustes">computer settings</a>.</li>
+    <li><b>Activate the licence</b> in the operator, <b>Settings → Licence</b> (see <a href="#licencia">Licence</a>).</li>
+    <li>If any web page requires Chrome, <b>install it</b> in <a href="#os-navegadores">Browsers</a>.</li>
+    <li>Set the <b>time server</b> and the <b>certificates</b> of the organisation, if there are any.</li>
+    <li>Create the <a href="#remotos">remote users</a>, set up the sources and save the layout.</li>
+    <li>Set the <a href="#os-red">final network</a>.</li>
+    <li>Save a <a href="#os-copia">backup</a> on a USB stick.</li>
+  </ol>
+  <h3 id="os-ajustes">Computer settings</h3>
+  <p>Everything about the computer is changed from a single window, without a desktop or a terminal. It is opened with <kbd>Alt</kbd>+<kbd>P</kbd> with the mouse over the videowall, or in the operator, in <b>Settings → Open the settings…</b>. It can also be opened from a remote operator, but it always appears <b>on the videowall itself</b> and is used with its mouse and keyboard. <b>Done</b> closes it.</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Tab</th><th>What for</th></tr>
+    <tr><td><a href="#os-pantallas">Screens</a></td><td>Which monitor goes in each place.</td></tr>
+    <tr><td><a href="#os-red">Network</a></td><td>DHCP or fixed IP on each card.</td></tr>
+    <tr><td><a href="#os-hora">Time</a></td><td>Time zone and time server, or the time by hand.</td></tr>
+    <tr><td><a href="#os-sonido">Sound</a></td><td>Which output it sounds through, volume and test.</td></tr>
+    <tr><td><a href="#os-navegadores">Browsers</a></td><td>Google Chrome and the certificates of the organisation.</td></tr>
+    <tr><td><a href="#os-mantenimiento">Maintenance</a></td><td>Update, backup and support report.</td></tr>
+    <tr><td><a href="#os-apagar">Computer</a></td><td>Turn off, restart and see the version.</td></tr>
+  </table></div>
+  <h3 id="os-pantallas">Screens: identify and place them</h3>
+  <p><img src="../assets/capturas/os-pantallas.webp" width="1600" height="900" loading="lazy" style="max-width:100%;height:auto"
+    alt="Identify screens: each monitor shows its number, its row, its column and its output, and the settings place them in 2×2"></p>
+  <ol>
+    <li>Click <b>Identify screens</b>: each monitor shows a giant number, with its row, its column and the graphics output it is connected to (for example, <code>GPU0 DP-1</code>).</li>
+    <li>Choose the <b>shape of the videowall</b> (4×1, 2×2, 1×4…) or adjust the columns and the rows.</li>
+    <li><b>Drag each number</b> to the place its monitor has. It is applied at once and the sources go with their monitor.</li>
+  </ol>
+  <ul>
+    <li>The placement is saved apart from the layouts: loading an old one does not upset the videowall. A source that takes up several screens may be out of place if they are no longer next to each other.</li>
+    <li>A monitor connected later shows its number and “Not placed” until it is dragged to its place.</li>
+    <li>Each monitor uses its preferred resolution. It cannot be changed, nor can the picture be rotated.</li>
+  </ul>
+  <h3 id="os-red">Network</h3>
+  <p><img src="../assets/capturas/os-red.webp" width="1240" height="430" loading="lazy" style="max-width:100%;height:auto"
+    alt="Network on trial: countdown to confirm the change or go back to the previous network"></p>
+  <ol>
+    <li>On the card you want to change, choose <b>Automatic (DHCP)</b> or <b>Fixed IP</b>. The address is written with its mask (<code>192.168.10.20/24</code>); the gateway and the DNS can be left empty on a network without internet access.</li>
+    <li>Click <b>Try the change</b>. The new network is set at that moment.</li>
+    <li>Check that it works and click <b>Yes, keep it</b>. If nobody confirms it within <b>60 seconds</b>, the previous network comes back by itself. A power cut during the trial also undoes it.</li>
+  </ol>
+  <p>Only wired network cards appear. Wi-Fi is not available.</p>
+  <h3 id="os-hora">Time</h3>
+  <ul>
+    <li><b>Automatic:</b> without typing anything, it uses Ubuntu's time server, over the internet. On a closed network, type the address of the network's <b>time server (NTP)</b>; several are accepted, separated by commas.</li>
+    <li><b>By hand:</b> for networks without a time server. The clock will slowly run late or early.</li>
+    <li>At the top you can read the time of the computer and whether it is right, and with which server.</li>
+    <li>The <b>time zone</b> is searched for by its name (<code>madrid</code>, <code>london</code>…).</li>
+  </ul>
+  <h3 id="os-sonido">Sound</h3>
+  <p>Choose which output the videos sound through: the HDMI and DisplayPort outputs appear with the name of the monitor when it reports it. <b>Test the sound</b> plays two notes through the chosen output. The choice is kept when restarting.</p>
+  <h3 id="os-navegadores">Browsers and certificates</h3>
+  <p><img src="../assets/capturas/os-navegadores.webp" width="1240" height="490" loading="lazy" style="max-width:100%;height:auto"
+    alt="Browsers: install Google Chrome and the certificates of the organisation"></p>
+  <p><b>Chromium</b> and <b>Firefox ESR</b> are included and are enough for almost all <a href="#fuentes">web pages</a>. <b>Google Chrome</b> cannot be included in the image and is installed on each computer:</p>
+  <ul>
+    <li>with internet, <b>Install Chrome from the internet</b>, which downloads it from Google;</li>
+    <li>without internet, download the Chrome installer for Linux (<code>.deb</code>) on another computer, put it on a USB stick outside any folder and click <b>Install Chrome from the USB stick</b>.</li>
+  </ul>
+  <p>Updating RPG-Wall OS keeps Chrome, but does not bring it up to date: for that, click its button again.</p>
+  <p><b>Certificates of the organisation.</b> If internal web pages show as “not secure”, install the certificate of the <b>authority (CA)</b> that signs them. Ask your IT department for it, put it on a USB stick outside any folder (<code>.crt</code>, <code>.cer</code>, <code>.pem</code> or <code>.der</code>) and click <b>Install</b>. The certificate of a single web page is no use. Afterwards, take the pages that were already open off the videowall and put them back.</p>
+  <h3 id="os-mantenimiento">Maintenance with a USB stick</h3>
+  <p><img src="../assets/capturas/os-mantenimiento.webp" width="1240" height="780" loading="lazy" style="max-width:100%;height:auto"
+    alt="Maintenance: update, save and restore backups and support report"></p>
+  <p>Any USB stick in FAT32, exFAT or NTFS will do; it is recognised by itself when plugged in. While a job is running, do not take it out or turn off the computer; the settings can be closed.</p>
+  <h4 id="os-actualizar">Update, without internet</h4>
+  <ol>
+    <li>Copy the file of the new version (<code>rpg-wall-os_VERSION.rpgwall</code>) to a USB stick, outside any folder, and plug it into the videowall computer.</li>
+    <li>In <b>Maintenance</b>, click <b>Update with “…”</b>. The videowall keeps running while it is written.</li>
+    <li>When it finishes, <b>Restart now…</b>, or later: the new version is used from the next start.</li>
+  </ol>
+  <ul>
+    <li>The layouts, the images and videos, the licence, the users, the network and Chrome are kept.</li>
+    <li>The file is signed: if it is damaged or is not from RPG-Wall, it is refused without touching anything.</li>
+    <li>The new version is written next to the one that is running. If the power goes off meanwhile, the computer starts with the usual one; and if the new one cannot open the videowall in three starts, <b>the previous one comes back by itself</b>.</li>
+    <li><b>Go back to…</b> brings back the previous version by hand at the next start.</li>
+    <li>The “updates until” date of the licence also counts here (see <a href="#licencia">Licence</a>).</li>
+  </ul>
+  <h4 id="os-copia">Backup and restore</h4>
+  <ul>
+    <li><b>Save a backup</b> creates on the USB stick the folder <code>RPG-Wall copia IP DATE</code> with the layouts, the sources, the users, the licence, the placement of the screens, the network, the time and the certificates. With <b>With images and videos</b> on, also the files uploaded to the computer.</li>
+    <li>It does not include Google Chrome, the sound output, the root password or the sessions open in web pages.</li>
+    <li><b>Restore…</b> checks the whole backup before changing anything; if it is damaged, it is refused. The videowall closes for a few seconds and comes back with the backup.</li>
+    <li>It is used to recover a newly installed computer, and to take the configuration to another one: one that already has a licence keeps its own, and the fixed IP is only set if it is the same network card.</li>
+    <li>A video of 4 GB or more does not fit on a FAT32 stick: format it as exFAT.</li>
+  </ul>
+  <div class="box box--warn"><b>The backup has passwords in it</b>
+    <p>Those of the cameras and the remote desktops are not encrypted. Keep the USB stick in a safe place.</p></div>
+  <h4 id="os-informe">Support report</h4>
+  <p>If something fails, <b>Save the report</b> leaves on the USB stick a file <code>RPG-Wall informe IP DATE.tar.gz</code> with the logs, the hardware, the monitors and the configuration. The passwords are removed before saving it; the IP addresses and the names of the sources are included. Send it to <a href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20OS%20-%20Support%20report">info@rpg-wall.eu</a> with a description of what happens.</p>
+  <h3 id="os-apagar">Turn off and restart</h3>
+  <p>In the settings, <b>Computer</b> tab, or in the operator, <b>Settings → Turn off or restart…</b>. From a remote workstation, administrators only. If it is turned off, someone has to go to the computer to turn it on again. When it starts, the layout <code>principal</code> is loaded.</p>
+  <h3 id="os-ssh">Advanced maintenance</h3>
+  <p>With a root password you can log in over SSH, or on the computer itself with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F2</kbd> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd> goes back to the videowall):</p>
+<pre class="code"><code>rpg-wall-actualizar --estado              <span class="c"># version running and the other one installed</span>
+rpg-wall-actualizar FILE.rpgwall          <span class="c"># update</span>
+rpg-wall-actualizar --volver              <span class="c"># use the previous one from the next start</span>
+systemctl restart videowall@rpgwall       <span class="c"># close and open the videowall</span>
+journalctl -b -u videowall@rpgwall        <span class="c"># videowall log</span></code></pre>
+  <p>The system is read-only: packages are not installed with <code>apt</code>. The videowall configuration is in <code>/home/rpgwall/.config/wall-monitors</code>.</p>
+</section>
+
+<section id="primer-arranque">
+  <h2>First start</h2>
+  <p>On RPG-Wall OS, go through its <a href="#os-puesta">commissioning</a> first: there the screens are placed in the computer settings, not in the desktop, and no automatic start has to be turned on.</p>
+  <ol>
+    <li><b>Open RPG-Wall.</b> A borderless full-screen window appears on each monitor and, on top, the operator interface. On Linux, log in first in Wayland mode (on Kubuntu, “Plasma (Wayland)” on the login screen).</li>
+    <li><b>Language.</b> It starts in the language of the system. It is changed in <b>Settings → Idioma · Language</b> (see <a href="#idioma">Language</a>).</li>
+    <li><b>Initial layout.</b> The first time, the layout <code>principal</code> (“main”) is created with the monitors connected, placed as they are in the display settings of the system. If the monitors are not in the physical order of the videowall, put them in order first in <b>Settings → Display</b> (Windows) or in the display settings of KDE/GNOME. The layout starts empty: drag the sources from the catalog.</li>
+    <li><b>Demo mode.</b> Without a licence, the videowall works in full with the label “DEMO · RPG-Wall · no licence” on each monitor. See <a href="#licencia">Licence</a>.</li>
+    <li><b>First remote user.</b> If the videowall is going to be run from other workstations, create a user for them in the interface of the videowall itself, with the permission they need: <b>Settings → Users</b>. While there are no users, the remote door refuses every connection.</li>
+    <li><b>Automatic start.</b> On Windows, the installer leaves it on; it is changed in <b>Settings → Start with Windows</b>, in the operator interface. On Linux: right click on <b>RPG-Wall</b> in the applications menu → <b>Start the videowall at login</b> (or <code>wallc --autostart si</code>).</li>
+    <li><b>Set up the sources</b> (cameras, pages, desktops…), place them and click <b>Save</b>. At the next start the videowall loads the layout as it is, by itself.</li>
+  </ol>
+  <div class="box"><b>Unattended videowall</b>
+    <p>For a videowall that has to start by itself after a power cut: set the BIOS to turn on the PC when the power comes back, automatic login in the system and automatic start of the videowall. Cameras and remote desktops that do not answer yet stay at “no signal · retrying” and appear by themselves as soon as they are available. On Linux, a <a href="#dedicado">dedicated computer</a> needs neither the automatic login nor the automatic start.</p></div>
+  <h3 id="dedicado">Dedicated computer: turn it on and get the videowall (Linux)</h3>
+  <p>The computer can open the videowall when it is turned on, without a desktop. It comes <b>turned off</b>: installing or updating does not change how it starts. It is turned on from the account of the videowall, the one that has the configuration and the licence (the options are in Spanish: <code>si</code> is yes and <code>estado</code> is status):</p>
+<pre class="code"><code><span class="c"># From the next time it is turned on, the videowall without a desktop</span>
+sudo wallc --dedicated si
+
+<span class="c"># From the next time it is turned on, as always</span>
+sudo wallc --dedicated no
+
+wallc --dedicated estado</code></pre>
+  <ul>
+    <li>If the videowall crashes, it opens again by itself. If it is closed with <b>Close videowall</b> or <kbd>Alt</kbd>+<kbd>Q</kbd>, it stays closed until the computer is next turned on.</li>
+    <li>The desktop is not uninstalled. To open it without changing the start-up, <code>sudo systemctl isolate graphical.target</code>; to go back to the videowall, <code>sudo systemctl isolate videowall.target</code>. Each command closes whatever is open in the other.</li>
+    <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd> opens a console for maintenance; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F8</kbd> goes back to the videowall.</li>
+    <li>It opens without asking for a password: whoever has the keyboard runs the videowall.</li>
+    <li>The mouse pointer is that of the system theme (up to 0.1.19, a square). To see it bigger, run <code>sudo systemctl edit videowall@.service</code>, add the lines <code>[Service]</code> and <code>Environment=XCURSOR_SIZE=48</code>, save and open the videowall again. With <code>XCURSOR_THEME</code> you choose another theme.</li>
+    <li>Uninstalling the package brings back the usual start-up.</li>
+  </ul>
+  <div class="box"><b>Try it on your computer first</b>
+    <p>The dedicated start has only been tested in a virtual machine with Fedora 44. To see it without changing the start-up, run <code>sudo systemctl start videowall@USER</code>, with the name of the videowall account: the desktop stays open behind it and you go back to it when the videowall is closed.</p></div>
+</section>
+
+<section id="red">
+  <h2>Ports and network</h2>
+  <p>The videowall uses two TCP ports. Neither can be set from the interface; they are changed with start-up options (see <a href="#opciones">Start-up options</a>).</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Port</th><th>Address</th><th>Encryption</th><th>Who uses it</th></tr>
+    <tr><td><b>7820</b>/TCP</td><td>Only <code>127.0.0.1</code> (the videowall computer itself). It is never opened to the network.</td><td>No, and no password</td><td>The operator interface of the videowall itself and the programs that run on that same computer (scripts, alarm gateways).</td></tr>
+    <tr><td><b>7821</b>/TCP</td><td><code>0.0.0.0</code> (every network interface)</td><td>TLS, with user and password</td><td>Remote operators and external systems that are on other computers.</td></tr>
+  </table></div>
+  <p>In addition, the videowall opens <b>outgoing</b> connections to the sources: RTSP (usually 554/TCP and UDP for the video, or only TCP with the TCP option), SRT, HTTP/HTTPS, RDP (3389/TCP) and VNC (5900/TCP).</p>
+  <h3>Several operators at once</h3>
+  <p>All the operators connect to the <b>same port</b>: those on the network to 7821 of the videowall and the interface of the videowall itself to 7820. There is no need for one port per operator.</p>
+  <ul>
+    <li>There is room for <b>32 remote operators at the same time</b> through door 7821, counting the button panels (8 up to 0.1.12). The next one is refused (the videowall log says so: «ya hay 32 operadores», there are already 32 operators). Local connections through 7820 do not count towards that limit.</li>
+    <li>They all see the same in real time: the videowall sends its state to each operator every time it changes (it checks for changes every 100 ms).</li>
+    <li>There is no locking between operators: if two move the same tile, the last command wins. Organise the shifts or share out the monitors between workstations.</li>
+    <li>Each operator chooses whether to receive the live picture (<b>Settings → Live picture</b>). The videowall draws a single thumbnail, at the largest width requested, and shares it.</li>
+  </ul>
+  <h3>One workstation that runs several videowalls</h3>
+  <p>Each videowall is on its own PC and listens on its own 7821. From one workstation, you open one operator window per videowall:</p>
+<pre class="code"><code><span class="c"># Linux</span>
+wallui 192.168.10.20 &amp;
+wallui 192.168.10.21 &amp;
+
+<span class="c"># Windows (or from the Start menu shortcut and Settings → “Change videowall…”)</span>
+"C:\Program Files\RPG-Wall operador\wallui.exe" 192.168.10.20
+"C:\Program Files\RPG-Wall operador\wallui.exe" 192.168.10.21</code></pre>
+  <p>Without a port, the operator uses 7821 for a network address and 7820 for <code>127.0.0.1</code>/<code>localhost</code>. Each videowall has its certificate; the operator remembers the fingerprint of each one separately.</p>
+  <h3>Two videowalls on the same PC</h3>
+  <p>For a main room and a crisis room on the same computer, none of this is needed: the screens are shared out, as explained in <a href="#varios-videowalls">Several videowalls on one computer</a>.</p>
+  <p>If you need another separate instance, with other sources and other users (for example, for tests), each one needs its own ports and its own configuration folder; otherwise the second one does not start («no se pudo abrir el puerto de control 7820», control port 7820 could not be opened):</p>
+<pre class="code"><code>wallc --config ~/videowall-b --port 7830 --remote 0.0.0.0:7831 --only DP-3 --only DP-4</code></pre>
+  <p><code>--only</code> reserves only those monitors for that instance. The operators then connect to <code>192.168.10.20:7831</code>.</p>
+  <p><code>--config</code> separates everything: layouts, source lists, remote users, certificate and licence. Each instance needs its own licence in its folder, and its users are created with <code>--set-remote-user</code> together with the same <code>--config</code> option.</p>
+  <h3>Firewall</h3>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>System</th><th>What to do</th></tr>
+    <tr><td>Windows</td><td>The installer creates the rule for private and domain networks. If the computer is on a network marked as <b>Public</b>, the operators will not be able to get in: change it to private in <b>Settings → Network &amp; internet → Ethernet → Network profile type</b>.</td></tr>
+    <tr><td>Ubuntu / Kubuntu (ufw)</td><td><code>sudo ufw allow 7821/tcp</code></td></tr>
+    <tr><td>Fedora (firewalld)</td><td><code>sudo firewall-cmd --permanent --add-port=7821/tcp &amp;&amp; sudo firewall-cmd --reload</code></td></tr>
+    <tr><td>Network firewall</td><td>Allow 7821/TCP from the operator workstations to the videowall, and from the videowall to the cameras (554 and the RTP video if TCP is not used).</td></tr>
+  </table></div>
+  <p>To limit the remote door to a single network card (for example, that of the operation network and not that of the cameras), start the videowall with <code>--remote 192.168.10.20:7821</code>. To close it altogether, <code>--no-remote</code>.</p>
+</section>
+
+<section id="operador">
+  <h2>The operator interface</h2>
+  <p>Since version 0.1.28 it is organised in tabs, with big buttons and cards so that it can also be used from afar, on the videowall itself.</p>
+  <p><img src="../assets/capturas/en/layouts.webp" width="1440" height="810" loading="lazy" style="max-width:100%;height:auto"
+    alt="Layouts tab: one big card per layout, with the one on the videowall in green"></p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Tab</th><th>What for</th></tr>
+    <tr><td>Videowall</td><td>The catalog and the thumbnail: put sources, move them, stretch them and take them off.</td></tr>
+    <tr><td>Layouts</td><td>One card per layout. Clicking anywhere on it launches it; it asks for confirmation and offers to save the current one first. The one on the videowall is in green. <b>Delete…</b> deletes it, with confirmation. <b>Button panel</b> opens the <a href="#botoneras">button panel</a>.</td></tr>
+    <tr><td>Grids</td><td>The grids of the whole videowall, the cells of each monitor, the division of a giant monitor and the bezels.</td></tr>
+    <tr><td>Sources</td><td>Add, edit and delete cameras, web pages, remote desktops, documents, videos and <a href="#carruseles">carousels</a>.</td></tr>
+    <tr><td>Settings</td><td><a href="#idioma">Language</a>, connection to another videowall, size of the interface, live picture, <a href="#varios-videowalls">several videowalls</a>, users, licence and <b>Close videowall…</b>, which stops everything and gives the monitors back to the desktop (it asks for confirmation). On RPG-Wall OS, <b>Turn off or restart…</b> instead, and <b>Open the settings…</b> of the computer. With the videowall on Windows, also <b>Start with Windows</b> and <b>See the log…</b> (from another computer, administrators only).</td></tr>
+    <tr><td>Help</td><td>How to do the everyday things, step by step (see <a href="#ayuda">Help for the operator</a>).</td></tr>
+  </table></div>
+  <p>The layout that is on, or the reason why it does not connect, can always be read at the top. With <a href="#varios-videowalls">several videowalls</a>, there is one button for each. <b>Save</b> saves the videowall in that layout, and <b>Save as…</b>, in a new one. In the interface of the videowall itself, <b>Minimize</b> leaves an orange tab at the top in the centre of its monitor; a click on it or <kbd>Alt</kbd>+<kbd>O</kbd> brings it back.</p>
+  <h3 id="ayuda">Help for the operator</h3>
+  <p>Since version 0.1.31, the <b>Help</b> tab explains in a few steps what is needed to run the videowall: putting, moving and taking off sources, layouts, grids, cameras, web pages and remote desktops, images, PDFs and videos, carousels, <a href="#varios-videowalls">several videowalls</a>, shortcuts and what to check if something fails.</p>
+  <p><img src="../assets/capturas/en/ayuda.webp" width="1440" height="505" loading="lazy" style="max-width:100%;height:auto"
+    alt="Help tab: cards with the topics, under the question “What do you want to do?”"></p>
+  <p>It is inside the program, so it also works on networks without internet and without a connection to the videowall. The installation, the network, the licences, the protocol and the alarms are only in this manual.</p>
+  <h3 id="idioma">Language</h3>
+  <p>Since version 0.1.36, RPG-Wall is in English and in Spanish. It is chosen in <b>Settings → Idioma · Language</b> and changes at once.</p>
+  <ul>
+    <li><b>Until you choose</b>, it uses the language of the system: Spanish if the system is in Spanish, Catalan, Galician or Basque (or has no language set), and English if it is in any other.</li>
+    <li><b>In the interface of the videowall itself</b>, it also changes the menus, the messages and the demo label of the videowall, and the computer settings of RPG-Wall OS. The videowall remembers it.</li>
+    <li><b>In an operator on another computer</b>, it only changes that operator. The messages sent by the videowall arrive in the language of the videowall.</li>
+    <li><b>Button panel:</b> on a computer, it is chosen in the window to connect to a videowall; on Android, it follows the language of the device.</li>
+    <li>The names you give to layouts, sources and zones are not translated. The log and the terminal commands are in Spanish.</li>
+  </ul>
+  <h3>Size of the interface</h3>
+  <p>In <b>Settings</b>, from 100 to 200 %. It starts at 100 %. If the window is small, it stays at the largest that fits: make it bigger from a corner. It is remembered on each workstation.</p>
+  <h3>Catalog (Videowall tab)</h3>
+  <ul>
+    <li>Search by name and folding groups: capture cards and webcams detected, installed applications, cameras of the directory by zone, documents and images, videos, remote desktops, web pages and carousels.</li>
+    <li><b>Dragging</b> a source to the thumbnail puts it on the videowall.</li>
+    <li><b>One click</b> on a saved source opens its box to edit or delete it (with confirmation). Renaming does not change what is already on the videowall until it is put back.</li>
+    <li><b>An address, without saving it</b> (<code>rtsp://</code>, <code>srt://</code>, <code>http://</code>, <code>file:///</code>): type it and drag the source that appears below.</li>
+  </ul>
+  <h3>Videowall thumbnail</h3>
+  <ul>
+    <li>The screens with their cells and, on top, the tiles with their name. The real picture is shown, unless it is turned off in <b>Settings → Live picture</b>.</li>
+    <li>Dragging a tile to another cell moves it; if the cell is taken, the two change places.</li>
+    <li>Red <b>×</b> or right click → take off. Applications are closed.</li>
+    <li>Edges and corners of a tile: stretch it, to the pixel within its cell or over several cells or monitors.</li>
+    <li>Click on a tile: it is marked in orange and its <b>Width</b> and <b>Height</b> in pixels appear below, to type them. <kbd>Enter</kbd> applies them; <kbd>Esc</kbd> leaves them as they were.</li>
+    <li>Right click (also on the <a href="#atajos">videowall itself</a>): <b>Fill its screen</b>, <b>Fill the whole videowall</b>, <b>Back to one cell</b>; on cameras with two streams, <b>Automatic / Main / Secondary</b>; on PDFs, <b>Next / Previous page</b>; on videos with sound, mute it or turn it on; on <a href="#carruseles">carousels</a>, <b>Next / Previous</b> and <b>Pause</b>.</li>
+    <li>On local videos with sound, a <b>loudspeaker</b> mutes it or turns it on.</li>
+    <li>Marks: <b>SD</b> (the camera uses the secondary stream), “page N of M” on PDFs, and in red “NO SIGNAL · retrying” when a source has gone down.</li>
+  </ul>
+  <h3>Grids tab</h3>
+  <ul>
+    <li><b>The whole videowall</b>: one card per saved grid. Clicking it applies it; it can also be dragged to the thumbnail. <b>Edit</b>, <b>Delete…</b> and <b>New grid…</b></li>
+    <li><b>Each monitor</b>: 1×1, 2×2, 3×3 and 4×4 for each screen.</li>
+    <li><b>Bezels</b>: pixels between monitors, side by side and one above another.</li>
+  </ul>
+  <p>On the videowall, the interface is moved by dragging its top bar and resized from any edge or corner (minimum 760×460).</p>
+  <h3 id="barra-tareas">The Windows taskbar</h3>
+  <p>Since version 0.1.29, while the videowall is open, the taskbar is hidden on the monitors it takes up, and with it the tray icon if it is there. It comes back when it is closed. The operator interface is brought back with <kbd>Alt</kbd>+<kbd>O</kbd>, and what was in the menu of the icon is in its <b>Settings</b> tab.</p>
+</section>
+
+<section id="fuentes">
+  <h2>Sources</h2>
+  <p>They are all put on in the same way: by dragging them from the catalog to a cell. Video sources (cameras, capture cards, videos, documents) are drawn by the videowall and keep their proportions with black bars. Application sources (web pages, remote desktops, applications) are real windows that get the full size of the tile and can be used with the mouse and keyboard of the videowall.</p>
+  <h3>Capture cards and webcams</h3>
+  <p>Those the system sees appear by themselves in the catalog (Linux: V4L2; Windows: Media Foundation or Kernel Streaming), in the group “Capture cards and webcams”. The log notes, when each one starts, the formats it offers. Through Kernel Streaming, RPG-Wall asks for Full HD at 25 to 60 frames per second if the card gives it; it has not yet been tested with a real Datapath capture card.</p>
+  <h3 id="subir">Upload files to the videowall</h3>
+  <p><img src="../assets/capturas/en/subir-archivo.webp" width="1440" height="128" loading="lazy" style="max-width:100%;height:auto"
+    alt="Sources tab of the remote operator, with the Upload file button and the free space of the videowall"></p>
+  <p>To show an image, a PDF or a video that is not on the videowall computer, for example for a visit. Available since version 0.1.29 (on the videowall and on the operator) and on RPG-Wall OS.</p>
+  <ul>
+    <li><b>From another computer:</b> in the remote operator, <b>Sources → Upload file…</b>. A browser opens with the folders of <b>that</b> computer; a click on the file copies it to the videowall and adds it to the sources. The progress is shown, it can be cancelled and you can go on working meanwhile.</li>
+    <li><b>With a USB stick</b> in the videowall computer: <b>Document or image</b> or <b>Video</b> and, in the browser, <b>USB: …</b>. The file is copied, and the stick can be taken out when it says that it has been added.</li>
+    <li><b>Sources</b> shows the free space; 1 GB is always left unused. If there is already a file with the same name, the new one gets a number.</li>
+    <li>When one of these files is <b>deleted</b> from the list, it is also deleted from the disk.</li>
+    <li>Any operator can upload and delete, but not the “Button panel only” users.</li>
+  </ul>
+  <p>For a visit: upload the material, place it, click <b>Save as…</b> with the name “Visit” and launch it when needed from <b>Layouts</b> or with the <a href="#botoneras">button panel</a>.</p>
+  <h3>Documents and images</h3>
+  <ul>
+    <li>Formats: PDF, PNG, JPEG, WebP, GIF, BMP, SVG and SVGZ.</li>
+    <li><b>Sources → Document or image</b> opens a browser of the folders <b>of the videowall computer</b> (also from a remote workstation). A click on a file adds it to the group “Documents and images”.</li>
+    <li><b>PDF</b>: each page is drawn at 2160 pixels on its long side. Pages are turned with <b>&lt;</b> and <b>&gt;</b> on the thumbnail, with the right click or with the arrows that appear when the mouse is over it on the videowall itself. The page is saved with the layout. The next two and the previous two are prepared in advance; in heavy documents, the others are shown as a draft first.</li>
+    <li>Images of more than 4096 pixels are reduced. Transparent parts are shown in black; SVGs are drawn on a white background, like a page.</li>
+    <li>Taking it off the list does not delete the file, unless it is one <a href="#subir">uploaded to the videowall</a>. If the file is moved or deleted, the tile goes to “NO SIGNAL” and is retried.</li>
+  </ul>
+  <h3>Local videos</h3>
+  <p>MP4, MKV, MOV, AVI, WebM, TS, MPEG, WMV, FLV and others. They play <b>on a loop and with their sound</b>, with GPU decoding if possible. They are added in <b>Sources → Video</b>, just like documents.</p>
+  <ul>
+    <li>The sound comes out of the <b>default output</b> of the videowall computer (on RPG-Wall OS it is chosen in <a href="#os-sonido">Sound</a>). If there are several videos, they all sound at once.</li>
+    <li>The <b>loudspeaker</b> of the tile on the thumbnail, or its right click menu, mutes it or turns it on, and it is saved with the layout. It only appears on videos with a sound track.</li>
+    <li>Layouts saved with versions earlier than 0.1.22 load their videos muted.</li>
+    <li>If the sound output fails, the video goes on without it; turning the loudspeaker on again retries it.</li>
+    <li>Cameras, capture cards and remote desktops have no sound.</li>
+  </ul>
+  <h3>Web pages</h3>
+  <ul>
+    <li><b>Sources → Web page</b>: name, address (without <code>https://</code> is fine too; <code>hhtps://</code> is corrected), zoom in % and browser.</li>
+    <li>They open in a browser window without bars or frame, with <b>its own profile per page</b>: logins and cookies are kept between starts. If the same page is there twice, the second one uses another profile.</li>
+    <li><b>Zoom</b>: at 150 % the page is laid out as if the tile were 1.5 times smaller and drawn at full resolution, sharp, to be read from afar.</li>
+    <li><b>Browser</b>: the chosen one, if it is installed; on “Automatic”, the first there is. On Linux: Chromium, Chrome, Brave or Edge, and otherwise Firefox. On Windows: Edge, Chrome, Brave, Chromium and Firefox.</li>
+    <li>Profile folder: Linux <code>~/.local/share/wall-monitors/web/&lt;name&gt;</code>; Windows <code>%LOCALAPPDATA%\wall-monitors\web</code>. To log out of a page, delete its folder with the page off the videowall.</li>
+    <li><b>Disk space</b> (since 0.1.32): the cache of each page is limited to about 50 MB and, if what the browser keeps in it goes over 200 MB, it is emptied when the page is opened. Logins, cookies and passwords are kept. On Linux, the profiles of repeated pages (<code>&lt;name&gt;-2</code>, <code>-3</code>…) are deleted after 60 days without use, with any logins they had; that of the page itself is never deleted.</li>
+  </ul>
+  <h3 id="carruseles">Carousels</h3>
+  <p>A carousel shows several sources in the same cell, in turns: cameras, capture cards, web pages, images, PDFs and videos. Applications and remote desktops cannot go in a carousel. Available since version 0.1.30, on the videowall and on the operator.</p>
+  <p><img src="../assets/capturas/en/carrusel.webp" width="810" height="631" loading="lazy" style="max-width:100%;height:auto"
+    alt="Box of a carousel: on the left its sources in order, each one with its time; on the right, those that can be added"></p>
+  <ul>
+    <li><b>Create it:</b> <b>Sources → Carousel</b>. Give it a name, click the sources on the right to add them and put them in order with the arrows. It appears in the catalog, in the group “Carousels”, and is dragged to the videowall like any other source. A click on it opens its box to change or delete it.</li>
+    <li><b>Time:</b> that of <b>Each source</b>, from 3 seconds to one hour, and each source can have its own. Without a time of its own, a video is shown whole. A PDF goes through all its pages, each one with that time.</li>
+    <li><b>Run it:</b> previous, pause and next, on the thumbnail or with the right click, also on the videowall itself. While paused you can still go through it by hand.</li>
+    <li><b>No black between sources:</b> the next one is opened a few seconds earlier and comes in when it already has a picture.</li>
+    <li><b>A camera without a picture</b> is skipped, and tried again after a minute. While it is being checked, the previous source may stay a few seconds longer.</li>
+    <li><b>Web pages:</b> they stay open between turns, out of sight, so as not to reload or lose the login. Each carousel has four open at most; with more, the one that has gone longest without being shown is closed and opened again before its turn. During their turn they are used with the mouse and the keyboard.</li>
+    <li><b>Pages with a password:</b> the first time, pause the carousel when the page comes up, log in with the mouse and keyboard of the videowall and resume it. The login lasts for as long as the page allows.</li>
+    <li>It is saved with the layout, but the pause is not: when loaded, it starts with the first source.</li>
+    <li>If you change a carousel, or a camera that is in it, the one already on the videowall or in a layout stays as it was: take it off, put it back and save the layout.</li>
+  </ul>
+  <h3>Remote desktops (RDP and VNC)</h3>
+  <ul>
+    <li><b>Sources → Remote desktop</b>: name, protocol, computer (IP or name, with <code>:port</code> if it is not 3389/5900), user (in RDP <code>DOMAIN\user</code> is fine), password and, in VNC, <b>View only</b> (it is shown, but the mouse and keyboard of the videowall do not reach it).</li>
+    <li>In <b>RDP</b>, the remote desktop takes the resolution of the tile and follows it when it is stretched. In <b>VNC</b> the resolution is set by the server and it is scaled with black bars.</li>
+    <li>Linux uses Remmina; Windows uses the system's Remote Desktop (RDP) and TightVNC (VNC).</li>
+    <li><b>If the computer is off</b>, the tile stays at “connecting…” and then “no signal · retrying”, and the videowall tries every few seconds. As soon as it answers, it connects by itself.</li>
+    <li><b>If the session is cut once connected</b> (someone logs in to that PC, it is turned off), the tile is taken off so as not to throw out whoever has just sat down. It is put back by hand.</li>
+    <li>The Windows target must be <b>Pro or higher</b> with Remote Desktop turned on. Windows 10/11 allows a single session: when the videowall connects, the screen of the PC is locked.</li>
+    <li>RDP certificates are accepted without asking (nobody is in front of the videowall to answer).</li>
+  </ul>
+  <h3>Applications</h3>
+  <ul>
+    <li>The catalog has the installed applications (Linux: <code>.desktop</code> shortcuts; Windows: Start menu). They open <b>inside</b> the videowall, fitted to the tile.</li>
+    <li>Linux: an application already open on the desktop cannot be moved to the videowall; it has to be opened from the catalog. Dialogs (save, open) appear centred over their application.</li>
+    <li>Windows: the videowall opens the program, finds its window, removes its frame and fits it to its cell. If no window appears within 45 s, the tile is taken off. A program that hangs does not stop the videowall.</li>
+    <li>Windows: a program with a minimum size bigger than its cell sticks out of it. Those that run as administrator cannot be placed, unless the videowall is run that way too.</li>
+    <li>When it is taken off, it is asked to close (it may ask whether to save). If it is still open after 4 s on Linux, or 3 s on Windows, it is forced to close.</li>
+  </ul>
+</section>
+
+<section id="camaras">
+  <h2>IP cameras</h2>
+  <h3>Addresses accepted</h3>
+  <p><code>rtsp://</code>, <code>srt://</code>, <code>http://</code> and <code>https://</code>, in H.264, H.265 and the other usual codecs. The path of the stream depends on the manufacturer; some usual examples:</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Type of path</th><th>Main</th><th>Secondary</th></tr>
+    <tr><td>Channels</td><td><code>rtsp://user:password@IP:554/Streaming/Channels/101</code></td><td><code>…/Streaming/Channels/102</code></td></tr>
+    <tr><td>realmonitor</td><td><code>rtsp://user:password@IP:554/cam/realmonitor?channel=1&amp;subtype=0</code></td><td><code>…subtype=1</code></td></tr>
+    <tr><td>ch0</td><td><code>rtsp://user:password@IP:554/ch0_0.264</code></td><td><code>…/ch0_1.264</code></td></tr>
+    <tr><td>main/sub</td><td><code>rtsp://user:password@IP:554/main</code></td><td><code>…/sub</code></td></tr>
+  </table></div>
+  <p>Check the address first with VLC or with <code>ffplay rtsp://…</code> from the videowall computer.</p>
+  <h3>Camera directory</h3>
+  <p>In installations with many more cameras than cells, the cameras are kept in a directory, grouped by zone and with a search box, and are brought onto the videowall when they are needed (by hand or from an alarm system).</p>
+  <ul>
+    <li><b>Adding one</b>: <b>Sources → Camera</b> → name, zone, URL, user, password, TCP and secondary → <b>Save camera</b>.</li>
+    <li><b>Importing many</b>: <b>Sources → Import cameras…</b>, path of a file <b>on the videowall computer</b> and <b>Import</b>. It accepts JSON (<code>{"cameras":[…]}</code> or a list) and CSV with a header.</li>
+  </ul>
+<pre class="code"><code><span class="c"># cameras.csv — required columns: name, uri; optional: zone, tcp, latency_ms, sub_uri</span>
+name,zone,uri,tcp,sub_uri
+North entrance,Outdoors,rtsp://viewer:password@192.168.10.101:554/Streaming/Channels/101,true,rtsp://viewer:password@192.168.10.101:554/Streaming/Channels/102
+East perimeter,Outdoors,rtsp://viewer:password@192.168.10.102:554/Streaming/Channels/101,true,
+Pump room,Plant,rtsp://viewer:password@192.168.10.110:554/cam/realmonitor?channel=1&amp;subtype=0,true,</code></pre>
+  <p>A camera with the same name as one already saved replaces it.</p>
+  <h3>Options of each camera</h3>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Option</th><th>Default</th><th>When to change it</th></tr>
+    <tr><td><code>tcp</code></td><td>no (UDP)</td><td>Turn it on if there is a firewall or NAT in between, or if the picture arrives broken up or with artefacts. On camera networks it is the most reliable.</td></tr>
+    <tr><td><code>latency_ms</code></td><td>200 ms</td><td>Receive buffer. Raise it (500–1000) if the network loses packets; lower it for less delay on clean networks.</td></tr>
+    <tr><td><code>sub_uri</code></td><td>—</td><td>Address of the secondary stream (see below).</td></tr>
+  </table></div>
+  <h3>Main and secondary stream</h3>
+  <ul>
+    <li>With the secondary one set up (the <b>Guess</b> button fills it in for the usual paths), the videowall chooses by itself: a tile <b>less than 1280 pixels wide</b> uses the secondary; when it is made bigger it goes to the main one and when made smaller it goes back. It saves network and decoding without losing visible quality.</li>
+    <li>It can be fixed per tile: right click → Automatic, Main or Secondary. It is saved with the layout.</li>
+    <li>When the stream changes, the last picture stays until the new one arrives (1–2 s).</li>
+  </ul>
+  <h3>What happens when one goes down</h3>
+  <ul>
+    <li>If the camera stops sending, the tile turns dark red with “NO SIGNAL · retrying”. <b>The last picture is never left frozen</b>.</li>
+    <li>Automatic retry with a growing wait of 1 to 10 s, until it comes back.</li>
+    <li>A source that stops giving pictures for 5 s without an error is also restarted.</li>
+    <li>Cameras with a non-standard RTSP that the main client cannot open are retried by themselves with ffmpeg (in the log: «se prueba con ffmpeg», trying with ffmpeg).</li>
+    <li>The audio and any extra tracks are discarded.</li>
+  </ul>
+</section>
+
+<section id="disposicion">
+  <h2>Cells, grids and monitors</h2>
+  <h3>Cells of each monitor</h3>
+  <p>Each screen has its own N×N cells: in the <b>Grids</b> tab, or <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>4</kbd> with the pointer over the monitor on the videowall itself.</p>
+  <h3>Free composition inside a cell</h3>
+  <ul>
+    <li>Stretch the tile by an edge or a corner: inside its cell, the edge follows the mouse, to the pixel.</li>
+    <li>For an exact size, click the tile and type its <b>Width</b> and its <b>Height</b> below the thumbnail. Anything that fits in the cell is fine, or a size that covers whole cells.</li>
+    <li>A tile smaller than its cell moves freely inside it. If you take it to another cell, it fills it completely.</li>
+  </ul>
+  <h3>Sources over several monitors</h3>
+  <ul>
+    <li>When the tile is stretched beyond its cell, it takes up whole cells and shows the result, for example “2×2 screens · 3840×2160”. With <kbd>Shift</kbd>, free, without following the grid.</li>
+    <li>A big tile keeps its size when moved and never goes off the videowall.</li>
+    <li>Cameras keep their proportions across the monitors; applications get the full size.</li>
+  </ul>
+  <h3>Videowall grids</h3>
+  <p>They divide <b>the whole videowall</b> into rows and columns (up to 12×12) with joined zones: for example, a top band for a map, a 2×2 block for the main camera and the rest in cells. The zones can cross the bezels of the monitors.</p>
+  <ol>
+    <li><b>Grids</b> tab → <b>New grid…</b>: name, rows and columns.</li>
+    <li>Drag the mouse over several cells to join them; a click on a joined zone splits it.</li>
+    <li><b>Save</b>, or <b>Save and apply</b>.</li>
+    <li>To apply it later, click its card. The tiles already on do not move.</li>
+    <li><b>Back to each monitor's own</b> goes back to the cells of each screen.</li>
+  </ol>
+  <h3 id="mosaic">A single giant monitor (NVIDIA Mosaic, Windows)</h3>
+  <p>With Mosaic, Windows sees the whole videowall as a single monitor. RPG-Wall divides it into the screens it really has and treats each one as a monitor, with its cells, its name (<code>DISPLAY1-1</code>, <code>DISPLAY1-2</code>…, by rows) and the bezel compensation.</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Monitor Windows sees</th><th>Full HD screens</th><th>Division</th></tr>
+    <tr><td>5760×2160</td><td>3×2</td><td>Automatic</td></tr>
+    <tr><td>7680×1080</td><td>4×1</td><td>Automatic</td></tr>
+    <tr><td>7680×2160</td><td>4×2</td><td>Automatic</td></tr>
+    <tr><td>15360×2160</td><td>8×2</td><td>Automatic</td></tr>
+    <tr><td>3840×2160</td><td>2×2</td><td>It has to be chosen: a 4K monitor has the same size</td></tr>
+  </table></div>
+  <ul>
+    <li>It is changed in the <b>Grids</b> tab, under the name of the monitor. <b>Not divided</b> leaves it whole. It is applied at once, without moving the sources.</li>
+    <li>It is saved by monitor size and is valid for all the layouts.</li>
+    <li>If the NVIDIA driver already corrects the bezels, the size is not exact and it is not divided by itself. It is better to take off that correction in NVIDIA and use that of RPG-Wall.</li>
+  </ul>
+  <p>It has not yet been tested with a real NVIDIA: check it before an installation.</p>
+  <h3>Placement of the screens</h3>
+  <p>On RPG-Wall OS they are placed in the <a href="#os-pantallas">computer settings</a>. On the other systems, the videowall places the screens on the canvas as they are in the display settings of the system: same relative position, same offset and real size of each monitor. On Linux it follows the changes while the videowall is running; on Windows they are read at start-up. A screen of the layout whose monitor is not connected appears as “(no monitor)” and gets no new sources.</p>
+</section>
+
+<section id="marcos">
+  <h2>Bezel compensation</h2>
+  <p>Without compensation, a picture that crosses several monitors looks shifted at each bezel. With compensation, the picture goes <b>behind</b> the bezels and the lines stay straight; the strip covered by each bezel is lost, as in a window with mullions.</p>
+  <h3>Work out the value</h3>
+  <p>The value is the number of pixels of picture that would fit in the gap between the pictures of two neighbouring monitors (the two bezels together):</p>
+<pre class="code"><code>pixels = mm from bezel to bezel × width of the monitor in pixels ÷ width of the picture in mm
+
+<span class="c"># 55" 1080p videowall monitor: 1209 mm picture, 3.5 mm from bezel to bezel</span>
+3.5 × 1920 ÷ 1209 ≈ 6 px
+
+<span class="c"># 27" 1080p office monitors: 598 mm picture, 2 × 9 mm of bezel</span>
+18 × 1920 ÷ 598 ≈ 58 px</code></pre>
+  <p>Enter it in <b>Grids → Bezels</b>, in <b>Side by side</b> and <b>One above another</b>. It is applied live. To adjust it by eye, put a source with straight lines (for example, a spreadsheet) over two monitors and raise the value until the lines match.</p>
+  <p>Tiles that take up several monitors are moved by themselves to go on covering the same ones. The value is saved with the layout (<code>"bezel": {"x": 6, "y": 6}</code>).</p>
+</section>
+
+<section id="layouts">
+  <h2>Layouts</h2>
+  <p>A layout is a JSON file in the <code>layouts</code> folder of the configuration. They are created with <b>Save as…</b> and launched in the <b>Layouts</b> tab, with the tray menu or with the <code>load_layout</code> command. When the layout changes, the tiles, the cells and the grid are replaced; the monitors do not change.</p>
+  <p>A layout is deleted with <b>Delete…</b> on its card, or (since version 0.1.27) with the <code>remove_layout</code> command. Its file is deleted and it disappears from the button panel of every workstation; it cannot be undone. The one on the videowall cannot be deleted: change to another first. If you delete <code>principal</code>, which is the one loaded at start-up, next time an empty one is created with the monitors connected.</p>
+  <p>Typical case: a layout per shift or situation (<code>principal</code>, <code>night</code>, <code>incident</code>, <code>visit</code>) and an external system or a scheduled task that changes them.</p>
+  <h3>Format</h3>
+<pre class="code"><code>{
+  "canvas": { "width": 3840, "height": 1080 },
+  "bezel":  { "x": 6, "y": 0 },
+  "screens": [
+    { "name": "GPU0 DP-1", "x": 0,    "y": 0, "width": 1920, "height": 1080, "grid": 2 },
+    { "name": "GPU0 DP-2", "x": 1926, "y": 0, "width": 1920, "height": 1080, "grid": 1 }
+  ],
+  "sources": [
+    { "name": "North entrance",
+      "kind": { "uri": { "uri": "rtsp://viewer:password@192.168.10.101:554/Streaming/Channels/101",
+                         "tcp": true, "latency_ms": 300,
+                         "sub_uri": "rtsp://viewer:password@192.168.10.101:554/Streaming/Channels/102" } },
+      "x": 0, "y": 0, "width": 960, "height": 540 },
+    { "name": "SCADA · Pumping",
+      "kind": { "remote": { "protocol": "rdp", "host": "192.168.10.50", "user": "PLANT\\operator", "password": "…" } },
+      "x": 1926, "y": 0, "width": 1920, "height": 1080 },
+    { "name": "Dashboard", "kind": { "web": { "url": "https://dashboard.local", "zoom": 150 } },
+      "x": 960, "y": 0, "width": 960, "height": 540 },
+    { "name": "Procedure", "kind": { "document": { "path": "/home/videowall/Documents/startup.pdf", "page": 2 } },
+      "x": 0, "y": 540, "width": 960, "height": 540 }
+  ]
+}</code></pre>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Field of a source</th><th>Meaning</th></tr>
+    <tr><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td><td>Rectangle in canvas pixels.</td></tr>
+    <tr><td><code>stretch</code></td><td><code>true</code> stretches the video to fill the tile without black bars.</td></tr>
+    <tr><td><code>decode_gpu</code></td><td>Number of the GPU that decodes that source. Without it, the one that draws the videowall.</td></tr>
+  </table></div>
+  <p>Types of <code>kind</code>: <code>uri</code> (cameras, videos with <code>file:///</code>), <code>v4l2</code> (capture card on Linux, <code>{"device":"/dev/video0"}</code>), <code>test_h264</code>, <code>app</code> (<code>{"command":"…"}</code>), <code>web</code>, <code>remote</code>, <code>document</code> and <code>carousel</code>. Edit the files with the videowall closed, or save from the interface afterwards: the videowall rewrites the layout when saving.</p>
+</section>
+
+<section id="varios-videowalls">
+  <h2>Several videowalls on one computer</h2>
+  <p>Since version 0.1.33, a single PC can have several videowalls: for example, a 3×2 in the main room and a 2×2 in the crisis room, with all the monitors on the same computer. They are run from the same operator, with a single mouse and a single keyboard, and the licence of that PC is enough.</p>
+  <p><img src="../assets/capturas/en/salas-crisis.webp" width="1440" height="810" loading="lazy" style="max-width:100%;height:auto"
+    alt="Operator with two videowalls at the top, the main one and the crisis room; the crisis room is chosen and its thumbnail of 2×2 screens is shown"></p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Each videowall has its own</th><th>Shared by all</th></tr>
+    <tr><td>Screens and what is on them, layouts, grids, bezels and button panel buttons.</td><td>The sources, the users, the licence, the mouse and the keyboard.</td></tr>
+  </table></div>
+  <h3 id="repartir-pantallas">Share out the screens</h3>
+  <ol>
+    <li>In the operator, click <b>Settings → Share out the screens…</b> and then <b>New videowall…</b>.</li>
+    <li>Type its name, such as “Crisis room”.</li>
+    <li>Click in the drawing the screens that belong to it and finish with <b>Save</b>. The others belong to the main one, which needs at least one.</li>
+  </ol>
+  <p><img src="../assets/capturas/en/repartir-pantallas.webp" width="650" height="371" loading="lazy" style="max-width:100%;height:auto"
+    alt="“Share out the screens” box: six screens of the main videowall in blue and four of the crisis room in orange"></p>
+  <p>What was already on those screens stays on them. There can be more than two videowalls. Only whoever runs the computer itself and the <a href="#remotos">administrators</a> can share them out.</p>
+  <h3>Run them</h3>
+  <ul>
+    <li>At the top there is a button per videowall, with its name and the layout it has on. When you click one, the thumbnail, the layouts, the grids, the bezels, <b>Save</b> and the button panel become its own.</li>
+    <li>Launching a layout on one videowall changes nothing on the others.</li>
+    <li>Each one has its layout <code>principal</code>, which is the one it loads at start-up.</li>
+    <li>A source is on a single videowall. To see it on both, put it on each one.</li>
+    <li>The <a href="#botoneras">button panel</a>, also that of Android, has a tab per videowall and remembers the last one: the tablet of the crisis room always opens on its own.</li>
+    <li><kbd>Alt</kbd>+<kbd>S</kbd> on the videowall itself saves the one under the pointer. The tray menu and the <a href="#stream-deck">Stream Deck</a> launch the layouts of the main one.</li>
+  </ul>
+  <h3>Change or remove one</h3>
+  <p>In <b>Settings → Share out the screens…</b>, <b>Change</b> gives it another name or other screens. <b>Remove…</b> gives its screens back to the main one, with whatever is on them. Its layouts, grids and buttons can no longer be used, not even if you later create another one with the same name.</p>
+  <div class="box"><b>Update everything to 0.1.33</b>
+    <p>Earlier operators or button panels go on working, but their layouts, grids and buttons are only those of the main videowall.</p></div>
+  <p class="note">This feature is new. If you try it, tell us which monitors you use and how it went: <a href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20-%20Several%20videowalls">info@rpg-wall.eu</a>.</p>
+</section>
+
+<section id="botoneras">
+  <h2>Button panel and Stream Deck</h2>
+  <p>Since version 0.1.13, the <b>button panel</b> is a window with one big button per layout, for the workstations that only change the layout. It works on the videowall computer or on any other on the network.</p>
+  <h3>Set up a workstation</h3>
+  <ol>
+    <li>On the videowall, click <b>Settings → Users</b> and create a user with the permission <b>Button panel only</b>.</li>
+    <li>Install the button panel on the workstation and open it: <b>RPG-Wall · button panel</b> (on Windows, its shortcut is called <b>RPG-Wall botonera</b>).</li>
+    <li>The first time it asks for the address of the videowall, the user and the password, which it remembers unless you untick it. Confirm the fingerprint of the certificate, as on <a href="#remotos">any remote workstation</a>.</li>
+  </ol>
+  <p>The videowall has to be version 0.1.13 or later.</p>
+  <h3>Use it</h3>
+  <ul>
+    <li><b>One click</b> changes the videowall to that layout. The button says “Loading…” and, when the videowall confirms it, it turns green with “On the videowall”. If another workstation changes the layout, the green one changes too.</li>
+    <li><b>The colour tells the state</b> (since version 0.1.14): <b>grey</b>, the layout is not on the videowall; <b>green</b>, it is the one that is on; <b>all in red</b>, there is no connection.</li>
+    <li>Without a connection, the buttons do not respond and a strip says why. It comes back by itself. If it is opened without a connection, it shows in red the last buttons it saw.</li>
+    <li>If the computer has <a href="#varios-videowalls">several videowalls</a> (since version 0.1.33), there is a tab at the top for each one, with its buttons. It opens on the last one used.</li>
+    <li>If you open it with <b>Button panel</b>, in the <b>Layouts</b> tab of the operator, <b>Close button panel</b> goes back to it. On the videowall it also has <b>Minimize</b>, which leaves the orange tab at the top.</li>
+  </ul>
+  <div class="box box--warn"><b>It changes without asking</b>
+    <p>Changes on the videowall that have not been saved in a layout are lost when a button is clicked.</p></div>
+  <h3>Set up the buttons</h3>
+  <p>It is not necessary: each saved layout has its button. To change them, an operator or an administrator clicks <b>Button panel</b> in the <b>Layouts</b> tab of the operator (or opens the button panel with their user) and then <b>Edit buttons</b>. For each button you can change the text, the icon, the order and whether it is shown. They are saved on the videowall, so clicking <b>Save</b> changes them on <b>every workstation</b>.</p>
+  <p><b>Choose icon…</b> opens a catalog of 440 icons (since version 0.1.17), by subject: security, video and equipment, places, traffic and transport, work and industry, people, weather and nature, sport and leisure, hours, and numbers and signs. A click puts it on the button.</p>
+  <p><img src="../assets/capturas/en/botonera-iconos.webp" width="720" height="488" loading="lazy" style="max-width:100%;height:auto"
+    alt="Icon catalog of the button panel, with the subjects on the left and the security icons on the right"></p>
+  <h3 id="android">Button panel on Android</h3>
+  <p>The same button panel, for tablets and phones with Android 8 or later. It is on <a href="https://play.google.com/store/apps/details?id=eu.rpgwall.botonera">Google Play</a>, free: search for <b>RPG-Wall botonera</b>.</p>
+  <ol>
+    <li>Install the app on the tablet from <a href="https://play.google.com/store/apps/details?id=eu.rpgwall.botonera">Google Play</a>. If the tablet has no internet or no Google account, <a href="#android-apk">install the <code>.apk</code></a>.</li>
+    <li>Connect the tablet to the same network as the videowall and open <b>RPG-Wall button panel</b>.</li>
+    <li>Type the address of the videowall, a <b>Button panel only</b> user and its password, and tap <b>Connect</b>. The port is 7821 unless another is given.</li>
+    <li>The first time it shows the fingerprint of the certificate. Check that it is that of the videowall and tap <b>Trust and connect</b>.</li>
+  </ol>
+  <ul>
+    <li>The colours mean the same as on the computer, and the buttons have their text, their icon and their order. They are set up from a computer, with <b>Edit buttons</b>.</li>
+    <li>It is in English or Spanish, depending on the <a href="#idioma">language</a> of the device, since version 0.1.36.</li>
+    <li>The screen does not turn off while the button panel is open. It is changed in <b>⋮ → Connection… → Keep the screen on</b>.</li>
+    <li>The password is kept on the tablet. Create a user for each one: if it is lost, just delete its user in <b>Settings → Users</b>.</li>
+    <li>From Google Play it updates by itself, if the tablet has internet.</li>
+    <li>To get to know it without having a videowall, tap <b>Try without a videowall</b> on the first screen: it comes up with sample buttons.</li>
+    <li>If you have the app from 0.1.24 or earlier, which was called <b>WallUI botonera</b>, Android treats it as a different one: install the new one, type the connection in it and uninstall the old one.</li>
+  </ul>
+  <p><img src="../assets/capturas/botonera-android.webp" width="540" height="1200" loading="lazy"
+    style="max-width: 270px; width: 100%; height: auto; border-radius: 12px"
+    alt="RPG-Wall button panel on an Android phone, with six buttons: the one on the videowall in green and the others in grey">
+    <img src="../assets/capturas/botonera-salas.webp" width="540" height="1200" loading="lazy"
+    style="max-width: 270px; width: 100%; height: auto; border-radius: 12px"
+    alt="Button panel on a phone with two tabs, the main room and the crisis room, and the three buttons of the crisis room"></p>
+  <h4 id="android-apk">Without Google Play</h4>
+  <p>For tablets on a closed network or without a Google account there is the file <code>videowall-botonera-VERSION.apk</code> in the <a href="index.html#descargas">downloads</a>. It is the same app.</p>
+  <ul>
+    <li>Download it or copy it to the tablet and open it. Android asks for permission to install apps from unknown sources: accept it for the browser or the file manager you open it with.</li>
+    <li>To update it, install the new <code>.apk</code> on top: it keeps the connection.</li>
+  </ul>
+  <h3 id="stream-deck">Stream Deck: a layout with one command</h3>
+  <p>Since version 0.1.6, a physical button can load a layout with a single command:</p>
+<pre class="code"><code>wallui --layout=principal</code></pre>
+  <p>It loads that layout on the videowall of the same computer and ends, without opening the operator interface. It asks for no user or password, because it talks to the videowall through local port 7820. That is why the Stream Deck has to be connected to the <b>videowall PC</b>. Upper or lower case in the name makes no difference.</p>
+  <p>With <a href="#varios-videowalls">several videowalls</a> on the computer, it loads the layout on the main one.</p>
+  <h3>Set up a button on Windows</h3>
+  <ol>
+    <li>Save the layout on the videowall with <b>Save as…</b> (for example, <code>night</code>).</li>
+    <li>Open Notepad and write this line, with the name of the layout at the end: <pre class="code"><code>@start "" "C:\Program Files\RPG-Wall\wallui.exe" --layout=night</code></pre> If the program was installed when it was called WallUI, the folder is <code>C:\Program Files\WallUI</code>.</li>
+    <li>Save it with a name ending in <code>.cmd</code>, for example <code>C:\RPG-Wall\buttons\night.cmd</code>. In “Save as type”, choose “All files” so that Notepad does not add <code>.txt</code>.</li>
+    <li>In the Stream Deck program, drag the action <b>System → Open</b> to a button and, in “App/File”, choose that file.</li>
+    <li>Give the button a title and an icon. For another layout, copy the file and change the name at the end.</li>
+  </ol>
+  <p>When the button is pressed, a black window may be seen for an instant; it closes by itself. That is normal.</p>
+  <h3>What happens when it is pressed</h3>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Situation</th><th>What you see</th></tr>
+    <tr><td>All is well</td><td>The videowall changes layout. No window appears.</td></tr>
+    <tr><td>The layout does not exist</td><td>“There is no layout called “…””, with the list of saved layouts.</td></tr>
+    <tr><td>The videowall is closed</td><td>“The videowall is not open on this computer. Open it (the “RPG-Wall” icon) and press the button again.”</td></tr>
+    <tr><td>The videowall does not answer</td><td>“The videowall does not answer. Wait a moment and press the button again.”</td></tr>
+  </table></div>
+  <p>The messages appear in a small window with a button to accept them; it can also be closed with Enter or Esc.</p>
+  <h3>Technical details</h3>
+  <ul>
+    <li><code>wallui --layout night</code> works too, and in quotes if the name has spaces: <code>--layout="night shift"</code>.</li>
+    <li>Exit code: 0 if the videowall confirms the layout and 1 if not, useful for scheduled tasks.</li>
+    <li>If the videowall uses another control port, it is added at the end: <code>wallui --layout=night 127.0.0.1:7830</code>. An address of another computer is refused.</li>
+    <li>On Linux it is the same (<code>wallui --layout=night</code>). Elgato has no program for Linux; <a href="https://flathub.org/apps/com.core447.StreamController">StreamController</a> handles Stream Decks and can run a command on each button.</li>
+    <li>For buttons that do other things (put a given camera, change a grid), use the <a href="#protocolo">control protocol</a>, as in <a href="#alarmas">Integration with alarms</a>.</li>
+  </ul>
+</section>
+
+<section id="remotos">
+  <h2>Remote operators and users</h2>
+  <h3>Users</h3>
+  <ul>
+    <li>They are managed in <b>Settings → Users</b>: create (name, password of at least 6 characters and permission), change the password or the permission and delete.</li>
+    <li><b>The administrator is always whoever runs the videowall itself</b>: from its interface the users are managed without an account or a password. No remote administrator is needed (up to version 0.1.14, the first user had to be one).</li>
+    <li>If it is useful to manage them from another computer too, create a user with the <b>Administrator</b> permission. A remote administrator cannot delete themselves or take away their own permission.</li>
+    <li>Deleting a connected user disconnects them at once.</li>
+    <li>Without an interface at hand (Linux): <code>wallc --set-remote-user NAME</code> creates the user as an administrator, or changes their password, and asks for the password in the terminal.</li>
+  </ul>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Permission</th><th>Button panel only</th><th>Operator</th><th>Administrator</th></tr>
+    <tr><td>Change the layout with the button panel</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Set up the buttons</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Run the videowall, sources, layouts, grids and bezels</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Upload and delete files</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Share out the screens between videowalls</td><td>No</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Manage users</td><td>No</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Change the language of the videowall</td><td>No</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Turn off and restart the computer (RPG-Wall OS)</td><td>No</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Install the licence</td><td>No</td><td>No</td><td>Yes</td></tr>
+  </table></div>
+  <p>The limits of “Button panel only” are set by the videowall itself: it does not send those users the cameras or any other source, and discards any command other than loading a layout.</p>
+  <h3>Connect from a workstation</h3>
+  <ol>
+    <li>Open the operator. When newly installed, it asks for the videowall by itself; afterwards it is changed in <b>Settings</b> (or on Linux, <code>wallui 192.168.10.20</code>).</li>
+    <li>Enter the IP address of the videowall, without a port, the user and the password. Tick <b>Remember the password on this computer</b> if the workstation is trusted.</li>
+    <li>The first time, the <b>fingerprint of the certificate</b> of the videowall appears. Compare it with the one the videowall log notes at start-up («remoto: … huella del certificado: B9:00:08:…») and click <b>Trust and connect</b>.</li>
+  </ol>
+  <p>The operator remembers the fingerprint. If one day it changes (because the videowall was reinstalled or its certificate was deleted, or because another computer is posing as it), it warns in red <b>before</b> sending the password.</p>
+  <p>From a remote workstation everything works just as on the videowall. The document and video browsers go through the folders <b>of the videowall computer</b>.</p>
+</section>
+
+<section id="protocolo">
+  <h2>Control protocol</h2>
+  <p>Everything the operator interface does, it does with this protocol, and any external system can use it in the same way: an alarm system, a SCADA, a scheduled script or a gateway of your own.</p>
+  <h3>Transport</h3>
+  <ul>
+    <li><b>TCP, one JSON object per line</b>, in UTF-8, ending in <code>\n</code> (<code>\r\n</code> is accepted too).</li>
+    <li><b>From the videowall computer itself</b>: <code>127.0.0.1:7820</code>, without authentication.</li>
+    <li><b>From another computer</b>: <code>videowall-IP:7821</code> with TLS. After the TLS handshake, a line <code>{"user":"…","password":"…"}</code> is sent and the videowall answers <code>{"ok":true}</code> or <code>{"ok":false,"error":"…"}</code> (one second later, if it fails). There are 10 s to complete the login. From then on, the same protocol as locally.</li>
+    <li>The certificate of the videowall is its own (self-signed): the client verifies it by comparing the SHA-256 fingerprint of the certificate with the one shown in the videowall log.</li>
+    <li>Commands that are not understood are ignored; the videowall log notes it («control: orden no válida: …», invalid command).</li>
+    <li>On connecting, the videowall sends <code>hello</code>, <code>language</code>, <code>catalog</code>, <code>state</code> and <code>layouts</code>; afterwards, a new <code>state</code> every time the videowall changes.</li>
+  </ul>
+  <h3>Commands (client → videowall)</h3>
+  <p>Each command has its name in the <code>cmd</code> field.</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Command</th><th>Fields</th><th>Effect</th></tr>
+    <tr><td><code>place</code></td><td><code>name</code>, <code>kind</code>, <code>x</code>, <code>y</code></td><td>Puts a source in the cell under the point (x, y) of the canvas, or on the whole screen if there is no cell.</td></tr>
+    <tr><td><code>move</code></td><td><code>tile</code>, <code>x</code>, <code>y</code></td><td>Moves a tile to the cell under (x, y); if it is taken, they change places.</td></tr>
+    <tr><td><code>set_rect</code></td><td><code>tile</code>, <code>rect</code></td><td>New position and size <code>{x,y,width,height}</code>. To the pixel: it is only kept inside the canvas, with a minimum of 64×36. Up to 0.1.20, each edge snapped to that of a monitor or cell less than 32 pixels away.</td></tr>
+    <tr><td><code>remove</code></td><td><code>tile</code></td><td>Takes a tile off. Applications are closed.</td></tr>
+    <tr><td><code>grid</code></td><td><code>screen</code>, <code>n</code></td><td>n×n cells (1 to 8) on the screen <code>screen</code>: its position in <code>state.screens</code>, starting at 0.</td></tr>
+    <tr><td><code>apply_grid</code></td><td><code>grid</code></td><td>Applies a videowall grid (<code>name</code>, <code>rows</code>, <code>cols</code>, <code>merged</code>: list of <code>{row,col,rows,cols}</code> from 0), or with <code>null</code> goes back to that of each monitor.</td></tr>
+    <tr><td><code>add_grid</code> / <code>remove_grid</code></td><td><code>grid</code> / <code>name</code></td><td>Saves or removes a grid template.</td></tr>
+    <tr><td><code>set_buttons</code></td><td><code>buttons[]</code></td><td>Replaces the buttons of the button panel, in order. Each one: <code>layout</code> and, optionally, <code>label</code>, <code>icon</code>, <code>color</code> (<code>[r,g,b]</code>; only drawn by the 0.1.13 button panel) and <code>hidden</code>.</td></tr>
+    <tr><td><code>set_bezel</code></td><td><code>x</code>, <code>y</code></td><td>Bezel compensation in pixels (0 to 1000).</td></tr>
+    <tr><td><code>split_monitor</code></td><td><code>monitor</code>, <code>cols</code>, <code>rows</code></td><td>Windows only. Divides into screens a monitor that is the whole videowall (see <a href="#mosaic">NVIDIA Mosaic</a>); 1×1 leaves it whole. <code>monitor</code> is a name from the <code>monitors</code> list of <code>state</code>.</td></tr>
+    <tr><td><code>save</code></td><td></td><td>Saves the videowall in the current layout.</td></tr>
+    <tr><td><code>save_as</code></td><td><code>name</code></td><td>Saves as a new layout (letters, numbers, spaces, <code>-</code>, <code>_</code>) and makes it the current one.</td></tr>
+    <tr><td><code>load_layout</code></td><td><code>name</code></td><td>Loads a layout.</td></tr>
+    <tr><td><code>remove_layout</code></td><td><code>name</code></td><td>Deletes a saved layout (since version 0.1.27). The one on the videowall cannot be deleted: it answers with <code>notice</code>.</td></tr>
+    <tr><td><code>set_wall</code></td><td><code>id</code> (optional), <code>name</code>, <code>screens[]</code></td><td>Creates a <a href="#varios-videowalls">secondary videowall</a> with those screens, by name, or changes the one with that <code>id</code> (since 0.1.33). Only from the computer itself or a remote administrator.</td></tr>
+    <tr><td><code>remove_wall</code></td><td><code>id</code></td><td>Removes a secondary videowall: its screens go back to the main one. Same permission.</td></tr>
+    <tr><td><code>set_stream</code></td><td><code>tile</code>, <code>stream</code></td><td><code>auto</code>, <code>main</code> or <code>sub</code>.</td></tr>
+    <tr><td><code>set_audio</code></td><td><code>tile</code>, <code>on</code></td><td>Sound of a local video: <code>true</code> plays, <code>false</code> muted.</td></tr>
+    <tr><td><code>set_page</code></td><td><code>tile</code>, <code>page</code></td><td>Page of a PDF (from 1).</td></tr>
+    <tr><td><code>add_camera</code> / <code>remove_camera</code></td><td><code>camera</code> / <code>name</code></td><td>Adds to or removes from the directory. <code>camera</code>: <code>name</code>, <code>uri</code> and optionally <code>zone</code>, <code>tcp</code>, <code>latency_ms</code>, <code>sub_uri</code>.</td></tr>
+    <tr><td><code>import_cameras</code></td><td><code>path</code></td><td>Imports a JSON or CSV from the videowall computer.</td></tr>
+    <tr><td><code>add_document</code> / <code>remove_document</code></td><td><code>path</code> / <code>name</code></td><td>List of documents.</td></tr>
+    <tr><td><code>add_video</code> / <code>remove_video</code></td><td><code>path</code> / <code>name</code></td><td>List of videos.</td></tr>
+    <tr><td><code>add_remote</code> / <code>remove_remote</code></td><td><code>desktop</code> / <code>name</code></td><td>Remote desktops. <code>desktop</code>: <code>name</code>, <code>protocol</code> (<code>rdp</code>/<code>vnc</code>), <code>host</code>, and optionally <code>user</code>, <code>password</code>, <code>view_only</code>.</td></tr>
+    <tr><td><code>add_web_page</code> / <code>remove_web_page</code></td><td><code>page</code> / <code>name</code></td><td>Web pages. <code>page</code>: <code>name</code>, <code>url</code>, and optionally <code>zoom</code> and <code>browser</code> (<code>edge</code>, <code>chrome</code>, <code>brave</code>, <code>chromium</code>, <code>firefox</code>).</td></tr>
+    <tr><td><code>add_carousel</code> / <code>remove_carousel</code></td><td><code>carousel</code> / <code>name</code></td><td>Carousels (since 0.1.30). <code>carousel</code>: <code>name</code>, <code>seconds</code> (3 to 3600) and <code>items[]</code>, each one with <code>name</code>, <code>kind</code> and optionally <code>seconds</code>.</td></tr>
+    <tr><td><code>carousel_step</code></td><td><code>tile</code>, <code>forward</code></td><td>Carousel: to the next source (<code>true</code>) or the previous one (<code>false</code>).</td></tr>
+    <tr><td><code>carousel_pause</code></td><td><code>tile</code>, <code>paused</code></td><td>Carousel: it stays on the source being shown (<code>true</code>) or goes on (<code>false</code>).</td></tr>
+    <tr><td><code>preview</code></td><td><code>width</code></td><td>Asks for the live picture at that width (max. 3840), or <code>0</code> to stop receiving it.</td></tr>
+    <tr><td><code>set_language</code></td><td><code>lang</code></td><td>Language of the videowall: <code>es</code> or <code>en</code> (since 0.1.36). Only from the computer itself or a remote administrator.</td></tr>
+    <tr><td><code>quit</code></td><td></td><td>Closes the videowall.</td></tr>
+    <tr><td><code>open_system_settings</code></td><td></td><td>RPG-Wall OS only. Opens the computer settings on the videowall itself.</td></tr>
+    <tr><td><code>power_off</code></td><td><code>restart</code></td><td>RPG-Wall OS only, from the computer itself or a remote administrator. Turns off the computer, or restarts it with <code>restart: true</code>.</td></tr>
+    <tr><td><code>set_autostart</code></td><td><code>on</code></td><td>Windows only, from the computer itself or a remote administrator. Start the videowall at login, or not (since 0.1.29).</td></tr>
+    <tr><td><code>show_log</code></td><td></td><td>Windows only, with the same permission. Opens the log folder on the videowall (since 0.1.29).</td></tr>
+  </table></div>
+  <p>With <a href="#varios-videowalls">several videowalls</a>, <code>save</code>, <code>save_as</code>, <code>load_layout</code>, <code>remove_layout</code>, <code>apply_grid</code>, <code>add_grid</code>, <code>remove_grid</code>, <code>set_buttons</code> and <code>set_bezel</code> accept <code>wall</code>, the number of the videowall: <code>{"cmd":"load_layout","name":"alarm","wall":1}</code>. Without it, they are for the main one. <code>place</code>, <code>move</code> and <code>set_rect</code> go by coordinates and work for all of them.</p>
+  <p>Types of <code>kind</code> (the same as in the layouts):</p>
+<pre class="code"><code>{"uri":{"uri":"rtsp://…","tcp":true,"latency_ms":300,"sub_uri":"rtsp://…","stream":"auto"}}
+{"v4l2":{"device":"/dev/video0"}}
+{"test_h264":{"width":1920,"height":1080}}
+{"app":{"command":"kate -n"}}
+{"web":{"url":"https://…","zoom":150,"browser":"chrome"}}
+{"remote":{"protocol":"rdp","host":"192.168.10.50","user":"user","password":"…","view_only":false}}
+{"document":{"path":"C:\\Plans\\floor.pdf","page":1}}
+{"carousel":{"seconds":15,"items":[
+  {"name":"Yard","kind":{"uri":{"uri":"rtsp://…"}}},
+  {"name":"Plan","kind":{"document":{"path":"C:\\Plans\\floor.pdf"}},"seconds":30}]}}</code></pre>
+  <p>The most practical thing is not to write the <code>kind</code> by hand: take it from the <code>catalog</code> event, which has all the saved sources with their <code>group</code>, <code>name</code> and <code>kind</code> ready to use in <code>place</code>.</p>
+  <h3>Events (videowall → client)</h3>
+  <p>Each event has its type in the <code>event</code> field.</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Event</th><th>Contents</th></tr>
+    <tr><td><code>hello</code></td><td><code>version</code> of the videowall.</td></tr>
+    <tr><td><code>language</code></td><td><code>lang</code>: language of the videowall, <code>es</code> or <code>en</code>, which is that of its messages. On connecting and when it changes (since 0.1.36).</td></tr>
+    <tr><td><code>catalog</code></td><td><code>entries[]</code>: <code>group</code>, <code>name</code>, <code>kind</code>. The names of the groups always come in Spanish.</td></tr>
+    <tr><td><code>state</code></td><td><code>canvas</code> (<code>width</code>, <code>height</code>), <code>bezel</code>, <code>grid</code> (grid applied, or absent), <code>screens[]</code> (<code>screen</code>: <code>name</code>, <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>grid</code>; and <code>visible</code>), <code>monitors[]</code> (those that can be divided into screens, on Windows: <code>name</code>, <code>width</code>, <code>height</code>, <code>cols</code>, <code>rows</code>) and <code>tiles[]</code> from bottom to top (<code>id</code>, <code>name</code>, <code>app</code>, <code>rect</code>, <code>signal</code>, and where applicable <code>page</code>, <code>pages</code>, <code>stream</code>, <code>on_sub</code> or <code>carousel</code>: <code>name</code>, <code>index</code>, <code>total</code>, <code>paused</code>).</td></tr>
+    <tr><td><code>layouts</code></td><td><code>current</code> and <code>available[]</code>.</td></tr>
+    <tr><td><code>grids</code></td><td>Saved grid templates.</td></tr>
+    <tr><td><code>buttons</code></td><td>Buttons set up for the button panel.</td></tr>
+    <tr><td><code>walls</code></td><td><code>walls[]</code>: the secondary videowalls, each one with <code>id</code>, <code>name</code>, <code>current</code>, <code>available[]</code>, <code>grids[]</code> and <code>buttons[]</code> (since 0.1.33). <code>layouts</code>, <code>grids</code> and <code>buttons</code> are those of the main one, and the screens of each one are in <code>state.walls[]</code>.</td></tr>
+    <tr><td><code>preview</code></td><td><code>width</code>, <code>height</code>, <code>jpeg</code> (base64). Only if requested.</td></tr>
+    <tr><td><code>storage</code></td><td><code>folder</code>, <code>free</code>, <code>total</code>: folder of the uploaded files and free and total bytes of its disk (since 0.1.29).</td></tr>
+    <tr><td><code>system_settings</code></td><td>RPG-Wall OS only: the computer has settings that can be opened.</td></tr>
+    <tr><td><code>windows_settings</code></td><td>Windows only: <code>autostart</code>, whether it starts at login (since 0.1.29).</td></tr>
+    <tr><td><code>notice</code></td><td><code>message</code>: message for the operator (layout saved, error…), in the language of the videowall.</td></tr>
+  </table></div>
+  <p><code>signal</code> is <code>ok</code>, <code>connecting</code> (opening, before the first picture) or <code>lost</code> (no pictures; the videowall retries by itself). An external system can watch this field to raise its own “camera down” alarm.</p>
+  <h3>Try it from the command line</h3>
+<pre class="code"><code><span class="c"># Linux, on the videowall computer</span>
+(printf '%s\n' '{"cmd":"load_layout","name":"night"}'; sleep 1) | nc 127.0.0.1 7820 &gt; /dev/null
+
+<span class="c"># The same with Python, without depending on the version of nc</span>
+python3 -c 'import socket,sys,time; s=socket.create_connection(("127.0.0.1",7820)); s.sendall((sys.argv[1]+"\n").encode()); time.sleep(0.5)' '{"cmd":"load_layout","name":"night"}'
+
+<span class="c"># See the events the videowall sends (Ctrl+C to leave)</span>
+nc 127.0.0.1 7820</code></pre>
+<pre class="code"><code><span class="c"># Windows PowerShell, on the videowall computer</span>
+$c = New-Object Net.Sockets.TcpClient('127.0.0.1', 7820)
+$w = New-Object IO.StreamWriter($c.GetStream())
+$w.WriteLine('{"cmd":"load_layout","name":"night"}'); $w.Flush()
+Start-Sleep -Milliseconds 500; $c.Close()</code></pre>
+  <div class="box"><b>Clients that only send commands</b>
+    <p>A script can send its command and close the connection at once (for example, <code>printf '%s\n' '{"cmd":"load_layout","name":"night"}' &gt; /dev/tcp/127.0.0.1/7820</code>): the videowall still reads its commands, without answering, and the log says «ya no escucha; se leen sus órdenes sin contestarle» (it no longer listens; its commands are read without answering).</p></div>
+</section>
+
+<section id="alarmas">
+  <h2>Integration with alarm systems</h2>
+  <p>RPG-Wall does not decide what to show when there is an alarm: the system that knows about the alarm (intrusion panel, access control, VMS, SCADA, fire detection…) decides and commands the videowall. The pattern is always the same:</p>
+  <ol>
+    <li>The alarm arrives with a zone or a detector.</li>
+    <li>It is translated into a camera (or page, or remote desktop) and a monitor.</li>
+    <li><code>place</code> is sent and, if needed, <code>set_rect</code> to fill it completely.</li>
+    <li>When the alarm is acknowledged or ends, the tile is taken off (<code>remove</code>) or the usual layout is loaded again (<code>load_layout</code>).</li>
+  </ol>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Where the integration runs</th><th>How it connects</th></tr>
+    <tr><td>On the videowall computer</td><td><code>127.0.0.1:7820</code>, without a password. The simplest.</td></tr>
+    <tr><td>On another server</td><td><code>videowall-IP:7821</code> over TLS, with a user of its own (for example <code>alarms</code>, not an administrator) and the fingerprint of the videowall.</td></tr>
+    <tr><td>The alarm system can only send HTTP requests</td><td>A small HTTP → videowall gateway (example 3) on the videowall computer or on a server.</td></tr>
+  </table></div>
+  <h3>Example 1 · Minimal library in Python</h3>
+  <p>Without external dependencies (Python 3.8 or later). Save it as <code>videowall.py</code>; the following examples use it.</p>
+<pre class="code"><code>"""videowall.py — minimal client for the RPG-Wall control protocol."""
+import hashlib, json, socket, ssl, time
+
+
+class Videowall:
+    def __init__(self, sock, pending=b""):
+        self.sock, self.buf = sock, pending
+        self.state, self.catalog, self.layouts = None, [], None
+        self.sock.settimeout(0.2)
+        self.read(1.0)                       # hello, catalog, state and layouts arrive on connecting
+
+    # --- connection -----------------------------------------------------------------
+    @classmethod
+    def local(cls, port=7820):
+        """From the videowall computer itself."""
+        return cls(socket.create_connection(("127.0.0.1", port), timeout=5))
+
+    @classmethod
+    def remote(cls, host, user, password, fingerprint, port=7821):
+        """From another computer: TLS, certificate fingerprint and user."""
+        ctx = ssl.create_default_context()
+        ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE   # the fingerprint is checked by hand
+        s = ctx.wrap_socket(socket.create_connection((host, port), timeout=10))
+        der = s.getpeercert(binary_form=True)
+        if ":".join(f"{b:02X}" for b in hashlib.sha256(der).digest()) != fingerprint.upper():
+            s.close()
+            raise ConnectionError("the videowall fingerprint does not match: the password is not sent")
+        s.sendall((json.dumps({"user": user, "password": password}) + "\n").encode())
+        data = b""
+        while b"\n" not in data:
+            chunk = s.recv(4096)
+            if not chunk:
+                raise ConnectionError("the videowall closed the connection")
+            data += chunk
+        line, rest = data.split(b"\n", 1)
+        answer = json.loads(line)
+        if not answer.get("ok"):
+            raise ConnectionError(answer.get("error", "login refused"))
+        return cls(s, rest)
+
+    def close(self):
+        self.sock.close()
+
+    # --- commands and events --------------------------------------------------------
+    def command(self, **cmd):
+        self.sock.sendall((json.dumps(cmd) + "\n").encode())
+
+    def read(self, seconds=0.5):
+        """Reads events for a few seconds and keeps the last one of each type."""
+        self._process()
+        end = time.time() + seconds
+        while time.time() &lt; end:
+            try:
+                data = self.sock.recv(65536)
+            except (socket.timeout, TimeoutError):
+                continue
+            if not data:
+                raise ConnectionError("the videowall closed the connection")
+            self.buf += data
+            self._process()
+
+    def _process(self):
+        while b"\n" in self.buf:
+            line, self.buf = self.buf.split(b"\n", 1)
+            ev = json.loads(line)
+            kind = ev.get("event")
+            if kind == "state":
+                self.state = ev
+            elif kind == "catalog":
+                self.catalog = ev["entries"]
+            elif kind == "layouts":
+                self.layouts = ev
+            elif kind == "notice":
+                print("message from the videowall:", ev["message"])
+
+    # --- helpers --------------------------------------------------------------------
+    def source(self, name):
+        """The kind of a saved source (camera of the directory, page, desktop…)."""
+        for e in self.catalog:
+            if e["name"] == name:
+                return e["kind"]
+        raise KeyError(f"“{name}” is not in the catalog of the videowall")
+
+    def screen(self, i):
+        s = self.state["screens"][i]["screen"]
+        return {"x": s["x"], "y": s["y"], "width": s["width"], "height": s["height"]}
+
+    def tiles(self):
+        return self.state["tiles"] if self.state else []
+
+    def show(self, name, screen, whole=True, kind=None):
+        """Puts a source on a screen (whole, or in the central cell). Returns the id of the tile."""
+        before = {t["id"] for t in self.tiles()}
+        r = self.screen(screen)
+        self.command(cmd="place", name=name, kind=kind or self.source(name),
+                     x=r["x"] + r["width"] / 2, y=r["y"] + r["height"] / 2)
+        for _ in range(20):                  # waits for the state with the new tile
+            self.read(0.1)
+            new = [t for t in self.tiles() if t["id"] not in before and t["name"] == name]
+            if new:
+                tile = new[-1]["id"]
+                if whole:
+                    self.command(cmd="set_rect", tile=tile, rect=r)
+                    self.read(0.2)
+                return tile
+        raise TimeoutError("the videowall did not show the tile")
+
+    def remove(self, tile):
+        self.command(cmd="remove", tile=tile)
+        self.read(0.2)
+
+    def layout(self, name):
+        self.command(cmd="load_layout", name=name)
+        self.read(0.5)</code></pre>
+  <h3>Example 2 · Alarm from a script</h3>
+<pre class="code"><code>from videowall import Videowall
+import time
+
+videowall = Videowall.local()                        # on the videowall computer
+# videowall = Videowall.remote("192.168.10.20", "alarms", "long-password",
+#                    "B9:00:08:…")                   # from another server
+
+# The camera “North entrance” of the directory, on the whole second screen
+tile = videowall.show("North entrance", screen=1)
+
+time.sleep(120)                                      # or until the alarm is acknowledged
+videowall.remove(tile)                               # or: videowall.layout("principal")
+videowall.close()</code></pre>
+  <h3>Example 3 · HTTP gateway for alarm panels and VMS</h3>
+  <p>Many alarm panels, VMS, access controls, Node-RED and SCADA can make an HTTP request when an event is triggered. This gateway receives <code>POST /alarm</code> with a JSON and runs the videowall. Each zone has its camera and its monitor; when the end of the alarm arrives, or after 5 minutes, it is taken off.</p>
+<pre class="code"><code>"""gateway.py — POST /alarm {"zone": "north-entrance", "state": "active" | "end"}"""
+import json, threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from videowall import Videowall
+
+ZONES = {                       # zone → (source of the catalog, screen of the videowall)
+    "north-entrance": ("North entrance", 1),
+    "east-perimeter": ("East perimeter", 1),
+    "pump-room":      ("Pump room",      2),
+}
+DURATION = 300                  # maximum seconds on screen
+active, lock = {}, threading.Lock()
+
+
+def with_videowall(function):
+    videowall = Videowall.local()         # one connection per event: simple and robust
+    try:
+        return function(videowall)
+    finally:
+        videowall.close()
+
+
+def end(zone):
+    with lock:
+        tile = active.pop(zone, None)
+    if tile is not None:
+        with_videowall(lambda v: v.remove(tile))
+
+
+class Alarms(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if self.path != "/alarm":
+            return self.send_error(404)
+        data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        zone, state = data.get("zone"), data.get("state", "active")
+        if zone not in ZONES:
+            return self.send_error(400, "unknown zone")
+        if state == "end":
+            end(zone)
+        else:
+            with lock:
+                already = zone in active
+            if not already:
+                source, screen = ZONES[zone]
+                tile = with_videowall(lambda v: v.show(source, screen))
+                with lock:
+                    active[zone] = tile
+                threading.Timer(DURATION, end, args=[zone]).start()
+        self.send_response(204)
+        self.end_headers()
+
+
+ThreadingHTTPServer(("0.0.0.0", 8080), Alarms).serve_forever()</code></pre>
+<pre class="code"><code><span class="c"># Test</span>
+curl -X POST http://192.168.10.20:8080/alarm -d '{"zone":"north-entrance"}'
+curl -X POST http://192.168.10.20:8080/alarm -d '{"zone":"north-entrance","state":"end"}'</code></pre>
+  <div class="box box--warn"><b>Protect the gateway</b>
+    <p>This example has no authentication. Listen only on the security network, limit in the firewall which computers can call it (the alarm panel) or add a token in a header.</p></div>
+  <h3>Example 4 · Watch for cameras going down</h3>
+<pre class="code"><code>from videowall import Videowall
+videowall, warned = Videowall.local(), set()
+while True:
+    videowall.read(1.0)
+    for t in videowall.tiles():
+        if t["signal"] == "lost" and t["id"] not in warned:
+            warned.add(t["id"])
+            print("NO SIGNAL:", t["name"])         # here: e-mail, SNMP, message to the SCADA…
+        elif t["signal"] == "ok":
+            warned.discard(t["id"])</code></pre>
+  <h3>Example 5 · Layouts by timetable</h3>
+<pre class="code"><code><span class="c"># Linux: crontab -e  (day at 7:00, night at 22:00)</span>
+0 7  * * * (printf '%s\n' '{"cmd":"load_layout","name":"principal"}'; sleep 1) | nc 127.0.0.1 7820 &gt;/dev/null
+0 22 * * * (printf '%s\n' '{"cmd":"load_layout","name":"night"}'; sleep 1)     | nc 127.0.0.1 7820 &gt;/dev/null</code></pre>
+  <p>On Windows, create a task in the <b>Task Scheduler</b> that runs a PowerShell script like the one in the previous section, with the user that has the videowall open.</p>
+  <h3>Recommendations</h3>
+  <ul>
+    <li>Add the cameras to the directory and refer to them by name: if an IP or a password changes, it is corrected in one place.</li>
+    <li>Reserve a monitor (or a zone of the grid) for alarms, so as not to cover what the operator is watching.</li>
+    <li>Put something before the name that stands out on the videowall, such as “ALARM · North entrance” (<code>show(..., kind=videowall.source("North entrance"))</code> with another <code>name</code>).</li>
+    <li>Do not save the layout with the alarm tiles on; if it is saved, the layout will keep them.</li>
+    <li>For remote connections, create a user just for the integration, not an administrator, with a long password.</li>
+  </ul>
+</section>
+
+<section id="atajos">
+  <h2>Keyboard shortcuts</h2>
+  <p>They are used with the mouse over the videowall itself. On Windows, the keyboard ones (<kbd>Alt</kbd> and a letter or a number) work with any program in front since version 0.1.29.</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Shortcut</th><th>Action</th></tr>
+    <tr><td>Drag a video source</td><td>Move it; when dropped it snaps to the cell under the pointer. If it is smaller than its cell, it moves freely inside it.</td></tr>
+    <tr><td><kbd>Shift</kbd> when dropping</td><td>Free placement, without snapping.</td></tr>
+    <tr><td>Wheel</td><td>Make the source bigger or smaller.</td></tr>
+    <tr><td><kbd>Alt</kbd> + drag / <kbd>Alt</kbd> + wheel</td><td>The same over an application (without Alt, the mouse goes to the application). Linux.</td></tr>
+    <tr><td>Right button</td><td>Menu of the source: page, sound, stream, fill its screen or the whole videowall, back to one cell and take it off. It is closed with <kbd>Esc</kbd> or by clicking outside. Over an application, <kbd>Alt</kbd> + right button (Linux).</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>4</kbd></td><td>Cells of the screen under the pointer.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>S</kbd></td><td>Save the layout.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>O</kbd></td><td>Show or hide the operator interface.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>P</kbd></td><td>Open the <a href="#os-ajustes">computer settings</a> (RPG-Wall OS only).</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Q</kbd></td><td>Close the videowall. On Windows, <kbd>Alt</kbd>+<kbd>F4</kbd> does not close it, on purpose.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Backspace</kbd></td><td>Emergency exit, always (Linux).</td></tr>
+  </table></div>
+  <p>Shortcuts always have <kbd>Alt</kbd>: a single key does nothing on the videowall (<kbd>Esc</kbd> only closes the menu of a source).</p>
+</section>
+
+<section id="licencia">
+  <h2>Licence</h2>
+  <ul>
+    <li><b>Perpetual, per computer</b>, with no limit of monitors, cameras or operators. It covers all the versions released up to its “updates until” date.</li>
+    <li>Without a valid licence, the videowall works in full in <b>demo mode</b>: “DEMO” label on each monitor and on the operator bar. It is never locked.</li>
+  </ul>
+  <h3>Activate</h3>
+  <p>With each licence you get an <b>activation key</b> (<code>WUI-XXXX-XXXX-XXXX-XXXX-X</code>), one per computer. The first time it is used it is tied to that computer. It needs RPG-Wall 0.1.9 or later.</p>
+  <ol>
+    <li>In the operator, <b>Settings → Licence</b> → <b>Activate with a key</b>: type the key, or copy it and click <b>Paste</b>, and click <b>Activate</b>. The licence is requested over the internet from the operator's computer (that of the videowall needs no connection) and is installed by itself. The label disappears at once.</li>
+    <li>If the operator's computer has no internet either, a <b>QR code</b> appears: open it with your phone (or type the address on any computer), download the file <code>licencia.lic</code> and, in <b>Settings → Licence</b>, paste its contents and click <b>Install</b>, or <b>Open a file of the videowall…</b> to choose it in the folders of the videowall computer.</li>
+  </ol>
+  <p>It can only be installed from the interface of the videowall itself and by remote administrators. On the videowall also: <code>wallc --activate KEY</code> (it needs internet on the videowall computer), <code>wallc --license-request</code> (shows the code of the computer) and <code>wallc --set-license file.lic</code>.</p>
+  <h3>Hardware changes</h3>
+  <p>The computer is identified with several identifiers (Linux: installation identifier, disk and wired network card; Windows: motherboard and installation identifier). Changing one part does not invalidate the licence: if you activate again with the key, it recognises it as the same computer. Changing the computer or reinstalling the system may do so; in that case write to <a href="mailto:info@rpg-wall.eu">info@rpg-wall.eu</a> so that we release the key, and activate it again on the new computer.</p>
+  <h3>Updates</h3>
+  <p>A version released after the “updates until” date goes back to demo mode until it is renewed. Before updating, check the date in <b>Settings → Licence</b>. When you renew, click <b>Activate</b> again with the same key to receive the licence with the new date.</p>
+</section>
+
+<section id="ficheros">
+  <h2>Files and backups</h2>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>What</th><th>Linux</th><th>Windows</th></tr>
+    <tr><td>Configuration</td><td><code>~/.config/wall-monitors/</code> (or <code>$XDG_CONFIG_HOME/wall-monitors</code>)</td><td><code>%APPDATA%\wall-monitors\</code></td></tr>
+    <tr><td>Videowall log</td><td><code>videowall.log</code> and <code>videowall.anterior.log</code> in the configuration folder (besides the output of <code>wallc</code>)</td><td><code>videowall.log</code> and <code>videowall.anterior.log</code> in the configuration folder (<b>Settings → See the log…</b>)</td></tr>
+    <tr><td>Files uploaded to the videowall</td><td><code>~/.local/share/wall-monitors/archivos</code></td><td><code>%LOCALAPPDATA%\wall-monitors\archivos</code></td></tr>
+    <tr><td>Profiles of web pages and remote desktops</td><td><code>~/.local/share/wall-monitors/</code></td><td><code>%LOCALAPPDATA%\wall-monitors\</code></td></tr>
+  </table></div>
+  <p>The log has a limit of 10 MB: when it is reached, or when the videowall starts, the current one becomes <code>videowall.anterior.log</code> (replacing any there was) and a new one begins. It is written in Spanish.</p>
+  <p>If the videowall starts with <code>--config FOLDER</code>, everything in the following table goes in that folder.</p>
+  <p>Contents of the configuration folder:</p>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>File</th><th>Contents</th></tr>
+    <tr><td><code>layouts/*.json</code></td><td>Layouts. <code>principal.json</code> is the one loaded at start-up.</td></tr>
+    <tr><td><code>cameras.json</code></td><td>Camera directory (with their passwords).</td></tr>
+    <tr><td><code>documents.json</code>, <code>videos.json</code></td><td>Lists of documents and videos (absolute paths).</td></tr>
+    <tr><td><code>remotes.json</code></td><td>Remote desktops (with their passwords).</td></tr>
+    <tr><td><code>web.json</code></td><td>Web pages.</td></tr>
+    <tr><td><code>carousels.json</code></td><td>Carousels (with the passwords of their cameras).</td></tr>
+    <tr><td><code>monitors.json</code></td><td>Division of giant monitors into screens (Windows).</td></tr>
+    <tr><td><code>screens.json</code></td><td>Placement of the screens (RPG-Wall OS).</td></tr>
+    <tr><td><code>grids.json</code></td><td>Grid templates.</td></tr>
+    <tr><td><code>buttons.json</code></td><td>Buttons of the button panel.</td></tr>
+    <tr><td><code>walls.json</code></td><td>How the screens are shared out between <a href="#varios-videowalls">several videowalls</a>.</td></tr>
+    <tr><td><code>videowalls/N/</code></td><td>The layouts, grids and buttons of each secondary videowall.</td></tr>
+    <tr><td><code>idioma</code></td><td><a href="#idioma">Language</a> chosen for the videowall.</td></tr>
+    <tr><td><code>remote-users.json</code></td><td>Remote users (passwords derived with PBKDF2, never in clear).</td></tr>
+    <tr><td><code>remote-cert.der</code>, <code>remote-key.der</code></td><td>Certificate and key of the remote door.</td></tr>
+    <tr><td><code>licencia.lic</code></td><td>Licence installed.</td></tr>
+    <tr><td><code>wallui.json</code></td><td>Preferences of the operator: last videowall, user, trusted fingerprints, language and, if asked to, the password.</td></tr>
+    <tr><td><code>botonera.json</code></td><td>The same, for the button panel.</td></tr>
+  </table></div>
+  <h3>Backup and transfer</h3>
+  <p>On RPG-Wall OS, the backup is saved and restored from the settings, with a USB stick: see <a href="#os-copia">Backup and restore</a>. On the other systems:</p>
+  <ul>
+    <li>With the videowall closed, copy the whole configuration folder. Restoring it on the same computer leaves the videowall as it was.</li>
+    <li>To clone the configuration on another videowall, copy the layouts and the lists, but <b>not</b> <code>licencia.lic</code> (it belongs to each computer) or <code>remote-cert.der</code>/<code>remote-key.der</code> (each videowall must have its own certificate). Check the names of the screens in the layouts if the monitors are on other connectors.</li>
+    <li>The copy contains passwords of cameras and desktops: keep it in a protected place.</li>
+  </ul>
+</section>
+
+<section id="rendimiento">
+  <h2>Performance and sizing</h2>
+  <ul>
+    <li><b>GPU decoding.</b> The videowall chooses for each GPU the best decoder available (VA-API, NVDEC, Direct3D 11/12, Quick Sync…) and moves on to the next if one fails. Without hardware decoding, each 1080p camera uses one CPU core or more.</li>
+    <li><b>Zero-copy video</b> (Linux, Intel and AMD): with VA-API on the same GPU that draws the videowall, the video goes from the decoder to the screen without passing through the CPU. Measured: 4 1080p30 videos with 21 % of a core, compared with 233 % copying. The log shows it for each source: «→ dmabuf, sin copias» (zero-copy) or «→ memoria del sistema» (system memory). On Windows the video arrives in NV12 and the colour is converted on the GPU.</li>
+    <li><b>Secondary stream.</b> On videowalls with many small cameras, what saves the most: a 2880×1620 camera in a 960-pixel cell looks just as good with its secondary stream, at a fraction of the cost.</li>
+    <li><b>Several GPUs.</b> Each source can be decoded on a different GPU (<code>decode_gpu</code> in the layout) to share out the load.</li>
+    <li><b>Live picture for the operators.</b> It costs around 5 % of a core and is only generated if some operator asks for it and the videowall has changed.</li>
+    <li><b>Browsers.</b> Each web page is a browser with its own profile and its own memory. With many pages open, memory is the first limit (16 GB or more).</li>
+    <li><b>Monitoring.</b> The videowall notes in the log its memory and CPU use one minute after starting and every 10 minutes.</li>
+  </ul>
+  <h3>Diagnostic tool (Linux)</h3>
+<pre class="code"><code>wallprobe        <span class="c"># GPUs, outputs, decoders per GPU and capture cards</span>
+wallprobe -v     <span class="c"># with all the decoders</span>
+wallprobe --json <span class="c"># profile of the machine in JSON, for support</span></code></pre>
+</section>
+
+<section id="seguridad">
+  <h2>Security</h2>
+  <ul>
+    <li>Port 7820 only accepts connections from the computer itself and <b>asks for no password</b>: any program that runs on the videowall computer can run it. Use a system account dedicated to the videowall and do not install unrelated software on it.</li>
+    <li>Door 7821 is encrypted with TLS and asks for a user and a password. Each wrong password takes one second to be answered, to slow down attempts.</li>
+    <li>The passwords of the remote users are stored derived (PBKDF2). Those of cameras, remote desktops and pages with a user are stored as they are in the configuration files, because the videowall needs them to connect; in the log and in the interface they are shown as <code>***</code>.</li>
+    <li>On the cameras, use a view-only user, never the administration one.</li>
+    <li>Separate the camera network from the operation network if you can, and limit the remote door to the operation interface with <code>--remote IP:7821</code>.</li>
+    <li>Check the fingerprint of the certificate the first time you connect each workstation. A warning about a different fingerprint that has no explanation (a reinstallation) must be investigated before trusting it.</li>
+    <li>Delete the users of anyone who no longer needs access: they are disconnected at once.</li>
+  </ul>
+</section>
+
+<section id="problemas">
+  <h2>Problems and solutions</h2>
+  <p>First of all, look at the <b>videowall log</b> (see <a href="#ficheros">Files</a>): almost every problem appears there in plain language, in Spanish. On Linux, to see it live, start the videowall from a terminal (<code>wallc</code>); for more detail, <code>RUST_LOG=debug wallc</code>.</p>
+  <h3>Start-up and installation</h3>
+  <div class="fault"><h4>Windows warns “Windows protected your PC” or “Unknown publisher”</h4>
+    <p><span>Cause</span>The installer is not digitally signed yet.</p>
+    <p><span>Solution</span>“More info” → “Run anyway”. The same happens the first time RDP remote desktops are opened.</p></div>
+  <div class="fault"><h4>The videowall does not start: «no se pudo abrir el puerto de control 7820»</h4>
+    <p><span>Cause</span>Control port 7820 could not be opened: there is already a videowall open (perhaps from the automatic start) or another program uses the port.</p>
+    <p><span>Solution</span>Use that videowall or close it with <kbd>Alt</kbd>+<kbd>Q</kbd>, or from the RPG-Wall icon in the tray if it can be seen. If it is another program, start the videowall with <code>--port</code> and another number.</p></div>
+  <div class="fault"><h4>Linux: the videowall does not start or says there is no Wayland</h4>
+    <p><span>Cause</span>The session is X11.</p>
+    <p><span>Solution</span>Log out and choose the Wayland session (on Kubuntu, “Plasma (Wayland)”; on Ubuntu, the normal “Ubuntu” one).</p></div>
+  <div class="fault"><h4>Linux: when installing the operator, apt wants to remove the videowall (or dnf does not install it)</h4>
+    <p><span>Cause</span>The videowall package already has the operator interface, and the two cannot be installed at the same time.</p>
+    <p><span>Solution</span>The operator one is not needed on the videowall computer: cancel, or, if the videowall was removed, install its package again.</p></div>
+  <div class="fault"><h4>I do not know where the operator interface is</h4>
+    <p><span>Cause</span>It is minimized or was closed.</p>
+    <p><span>Solution</span>Look for the orange tab at the top in the centre of a monitor, press <kbd>Alt</kbd>+<kbd>O</kbd> with the mouse over the videowall, or click the tray icon, if it can be seen.</p></div>
+  <div class="fault"><h4>RPG-Wall has come up in the wrong language</h4>
+    <p><span>Cause</span>Until one is chosen, it uses that of the system.</p>
+    <p><span>Solution</span>Change it in <b>Settings → Idioma · Language</b> (see <a href="#idioma">Language</a>).</p></div>
+  <div class="fault"><h4>Windows: the taskbar has disappeared</h4>
+    <p><span>Cause</span>The videowall <a href="#barra-tareas">hides it</a> on its monitors while it is open.</p>
+    <p><span>Solution</span>It comes back when the videowall is closed.</p></div>
+  <div class="fault"><h4>I cannot close the videowall</h4>
+    <p><span>Solution</span><b>Close videowall</b> in the interface, <kbd>Alt</kbd>+<kbd>Q</kbd>, the tray menu or, on Linux, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Backspace</kbd>. On Windows, <kbd>Alt</kbd>+<kbd>F4</kbd> does not close it, on purpose. If on Windows it used to lock up with some application, install 0.1.29 or later.</p></div>
+  <h3>RPG-Wall OS</h3>
+  <div class="fault"><h4>I changed the network and the previous one has come back</h4>
+    <p><span>Cause</span>Nobody confirmed the change within 60 seconds.</p>
+    <p><span>Solution</span>Do it again and click <b>Yes, keep it</b> once you have checked that it works.</p></div>
+  <div class="fault"><h4>The computer has gone back to the previous version after updating</h4>
+    <p><span>Cause</span>The new version could not open the videowall in three starts.</p>
+    <p><span>Solution</span>Save the <a href="#os-informe">support report</a> and send it to us before updating again.</p></div>
+  <div class="fault"><h4>The USB stick cannot be written to</h4>
+    <p><span>Causes</span>The stick is write-protected, or it was taken out of a Windows computer without ejecting it.</p>
+    <p><span>Solution</span>Plug it into a Windows computer and eject it with <b>Safely Remove Hardware</b>, or use another one.</p></div>
+  <div class="fault"><h4>The USB stick does not appear, or its file does not appear</h4>
+    <p><span>Causes</span>The format is not FAT32, exFAT or NTFS, or the file is inside a folder.</p>
+    <p><span>Solution</span>Format it as exFAT and put the file outside any folder.</p></div>
+  <div class="fault"><h4>An internal web page shows as “not secure”</h4>
+    <p><span>Solution</span>Install the certificate of the authority of the organisation (see <a href="#os-navegadores">Browsers and certificates</a>). If the time of the computer is wrong, correct it too: certificates have dates.</p></div>
+  <h3>Monitors and screens</h3>
+  <div class="fault"><h4>The screens come out in a different order from the physical videowall</h4>
+    <p><span>Cause</span>The videowall copies the arrangement of the display settings of the system. On RPG-Wall OS, the first time it puts them all in one row.</p>
+    <p><span>Solution</span>On RPG-Wall OS, <kbd>Alt</kbd>+<kbd>P</kbd> → <a href="#os-pantallas">Screens</a>. On the others, put the monitors in order in the display settings of the system. On Windows, restart the videowall afterwards.</p></div>
+  <div class="fault"><h4>The videowalls do not appear at the top, in the operator or in the button panel</h4>
+    <p><span>Cause</span>They only appear if there is more than one, and version 0.1.33 or later is needed on the videowall and on that workstation.</p>
+    <p><span>Solution</span>Update both. If nobody has shared out the screens yet, it is done in <a href="#repartir-pantallas">Settings → Share out the screens…</a></p></div>
+  <div class="fault"><h4>A screen appears as “(no monitor)”</h4>
+    <p><span>Cause</span>The layout was made with the monitor on another connector (another cable, another GPU) or the monitor is off or disconnected.</p>
+    <p><span>Solution</span>Check the cable and the input of the monitor. If the change of connector is permanent, correct the name of the screen in the layout (<code>"name"</code>) or create a new layout.</p></div>
+  <div class="fault"><h4>Lines look broken or shifted when crossing the bezels</h4>
+    <p><span>Solution</span>Adjust <b>Bezels</b> (see <a href="#marcos">Bezel compensation</a>).</p></div>
+  <div class="fault"><h4>The picture is stretched or has black bars</h4>
+    <p><span>Cause</span>The video keeps its proportions by default.</p>
+    <p><span>Solution</span>Fit the tile to the proportions of the picture (16:9) or put <code>"stretch": true</code> on that source of the layout.</p></div>
+  <h3>Cameras</h3>
+  <div class="fault"><h4>The camera shows “NO SIGNAL · retrying”</h4>
+    <p><span>Causes</span>Wrong address or path, user or password, camera off, firewall, or the camera has reached its limit of simultaneous connections.</p>
+    <p><span>Solution</span>Try the same address with VLC or <code>ffplay</code> from the videowall computer. Look in the log for the line of that camera (the reason and the time of the next retry). Turn on <b>TCP</b>. Close other clients that are viewing that camera (recorder, browsers) if it allows few connections.</p></div>
+  <div class="fault"><h4>The picture arrives broken up, with grey or green patches</h4>
+    <p><span>Cause</span>Loss of UDP packets.</p>
+    <p><span>Solution</span>Turn on <b>TCP</b> on the camera. If it goes on, raise <code>latency_ms</code> to 500–1000 and check the network (duplex, saturated switch, wifi).</p></div>
+  <div class="fault"><h4>A lot of delay in the picture</h4>
+    <p><span>Solution</span>Lower <code>latency_ms</code> (200 ms by default). On the camera, reduce the GOP (keyframe interval) and turn off “smart” compression modes that lengthen the GOP.</p></div>
+  <div class="fault"><h4>The camera works in VLC but not on the videowall</h4>
+    <p><span>Cause</span>Some cameras use a non-standard RTSP.</p>
+    <p><span>Solution</span>The videowall retries by itself with ffmpeg («se prueba con ffmpeg» in the log). On Linux check that <code>ffmpeg</code> is installed (on Fedora, the full one from RPM Fusion).</p></div>
+  <div class="fault"><h4>The secondary stream is not used</h4>
+    <p><span>Solution</span>Check that the camera has a <b>Secondary</b> in the directory and that the tile is less than 1280 pixels wide. See whether the tile is fixed to “Main” (right click). The <b>SD</b> mark is shown when it uses the secondary one.</p></div>
+  <h3>Performance</h3>
+  <div class="fault"><h4>Very high CPU or jerky video</h4>
+    <p><span>Cause</span>Software decoding, or too many main streams.</p>
+    <p><span>Solution</span>Run <code>wallprobe</code> (Linux) and check that the GPU has an H.264/H.265 decoder. Install the drivers (Linux: VA-API, <code>intel-media-driver</code> for recent Intel; NVIDIA: the proprietary driver). Set up the secondary streams. Share out the cameras between GPUs with <code>decode_gpu</code>.</p></div>
+  <div class="fault"><h4>The computer runs out of memory</h4>
+    <p><span>Cause</span>Many web pages or remote desktops open.</p>
+    <p><span>Solution</span>Reduce the number of browsers on the videowall, group dashboards on a single page, or add memory. The log notes the use every 10 minutes.</p></div>
+  <h3>Remote operators</h3>
+  <div class="fault"><h4>“there is no videowall remote door there (port 7821?)”</h4>
+    <p><span>Cause</span>Wrong port. Up to 0.1.22, the connection box came with <code>127.0.0.1:7820</code> and, when only the IP was changed, 7820 stayed, which is that of the computer itself.</p>
+    <p><span>Solution</span>Use the IP of the videowall without a port, or with <code>:7821</code>. Since 0.1.23 it is corrected by itself.</p></div>
+  <div class="fault"><h4>It does not connect: timed out or connection refused</h4>
+    <p><span>Causes</span>Firewall, Windows network marked as Public, videowall started with <code>--no-remote</code>, or the door listens on another interface (<code>--remote</code>).</p>
+    <p><span>Solution</span>Check the <a href="#red">firewall</a>. Look in the videowall log for the line «remoto: operadores remotos en …» (if the port was taken, the videowall starts all the same and says so there). Check from the workstation: <code>Test-NetConnection 192.168.10.20 -Port 7821</code> (PowerShell) or <code>nc -vz 192.168.10.20 7821</code> (Linux).</p></div>
+  <div class="fault"><h4>“The videowall has no remote users”</h4>
+    <p><span>Solution</span>Create at least one in the interface of the videowall itself, <b>Settings → Users</b>.</p></div>
+  <div class="fault"><h4>“Wrong user or password”</h4>
+    <p><span>Solution</span>On the videowall, in <b>Settings → Users</b>, change the password of that user. If the workstation had the password remembered, type it again in <b>Settings → Change videowall…</b>.</p></div>
+  <div class="fault"><h4>Warning in red: the certificate of the videowall has changed</h4>
+    <p><span>Cause</span>The videowall was reinstalled from scratch, <code>remote-cert.der</code> and <code>remote-key.der</code> were deleted, or another computer is posing as the videowall.</p>
+    <p><span>Solution</span>Compare the new fingerprint with the one in the videowall log. If they match and there is an explanation, trust it again; if not, do not connect and investigate.</p></div>
+  <div class="fault"><h4>One more operator cannot get in</h4>
+    <p><span>Cause</span>There are already 32 remote operators, counting the button panels («ya hay 32 operadores» in the log).</p>
+    <p><span>Solution</span>Close operators that are not being used. The interface of the videowall itself does not count.</p></div>
+  <div class="fault"><h4>Orange warning “⚠ videowall X, interface Y”</h4>
+    <p><span>Solution</span>Install the same version on the videowall and on the workstations.</p></div>
+  <div class="fault"><h4>The thumbnail is slow or does not update</h4>
+    <p><span>Solution</span>On slow networks, turn off <b>Settings → Live picture</b>: the control goes on working and the network is left free. The picture is not sent while the interface is minimized.</p></div>
+  <div class="fault"><h4>It asks for at least one administrator when creating a user</h4>
+    <p><span>Cause</span>Up to version 0.1.14, the first remote user had to be an administrator.</p>
+    <p><span>Solution</span>Update the videowall to 0.1.15 or later, or create an administrator user first.</p></div>
+  <div class="fault"><h4>“Users” or “Licence” say that only an administrator can</h4>
+    <p><span>Solution</span>Log in with an administrator user or do it from the interface of the videowall itself.</p></div>
+  <h3>Web pages, remote desktops and applications</h3>
+  <div class="fault"><h4>The web page does not appear</h4>
+    <p><span>Cause</span>There is no compatible browser installed, or the chosen one is not there.</p>
+    <p><span>Solution</span>Install Chromium, Chrome, Brave or Firefox (on Windows, Edge is already there) or set “Automatic” on the page.</p></div>
+  <div class="fault"><h4>The page asks to log in every time, or I want to log out of it</h4>
+    <p><span>Solution</span>Log in once with the mouse and keyboard of the videowall: the profile of the page keeps it. To forget it, take the page off the videowall and delete its profile folder.</p></div>
+  <div class="fault"><h4>Remote desktop at “no signal · retrying”</h4>
+    <p><span>Causes</span>Computer off, Remote Desktop turned off, Windows Home (it does not allow RDP), port 3389/5900 closed in its firewall.</p>
+    <p><span>Solution</span>On the target, turn on <b>Settings → System → Remote Desktop</b>. Check the port from the videowall. As soon as it answers, the tile connects by itself.</p></div>
+  <div class="fault"><h4>RDP refuses the user with a company account</h4>
+    <p><span>Solution</span>Type the user with the domain, <code>DOMAIN\user</code> (it can be seen in <b>Settings → Accounts → Your info</b> on the target computer).</p></div>
+  <div class="fault"><h4>The remote desktop disappears from the videowall</h4>
+    <p><span>Cause</span>Someone logged in to that PC (Windows allows a single session) or it was turned off.</p>
+    <p><span>Solution</span>Put it back when the computer is free. For screens that are only watched, VNC with <b>View only</b> does not interfere with the user of the PC.</p></div>
+  <div class="fault"><h4>VNC: the videowall warns that the server is not compatible</h4>
+    <p><span>Cause</span>RealVNC Server with its own encryption.</p>
+    <p><span>Solution</span>In RealVNC: <b>Options → Security</b>, “VNC password” authentication and “Prefer off” encryption; or use TightVNC or UltraVNC. The videowall looks again every 30 s and connects by itself.</p></div>
+  <div class="fault"><h4>An application does not appear on the videowall</h4>
+    <p><span>Causes</span>Linux: it was already open on the desktop (it opens there). Browsers launched as an application: they share the profile with that of the desktop. Windows: it did not open a window within 45 s.</p>
+    <p><span>Solution</span>Close it on the desktop and open it from the catalog. For browsers, use a “Web page” source (automatic profile of its own) or add <code>--user-data-dir=…</code> to the command.</p></div>
+  <div class="fault"><h4>The menus of an application do not close when clicking outside (Linux)</h4>
+    <p><span>Solution</span>Close them with <kbd>Esc</kbd> or by choosing an option. It is a known limitation.</p></div>
+  <div class="fault"><h4>Copy and paste between the videowall and the desktop does not work (Linux)</h4>
+    <p><span>Causes</span>Up to version 0.1.17 the clipboard was not shared. Since 0.1.18 the text is shared, but not images or files.</p>
+    <p><span>Solution</span>Update the videowall to 0.1.18 or later.</p></div>
+  <h3>Carousels</h3>
+  <div class="fault"><h4>A source of the carousel never comes up</h4>
+    <p><span>Cause</span>It gives no picture (camera off, wrong password, file moved) and the carousel skips it.</p>
+    <p><span>Solution</span>Put it alone in a cell to see whether it connects. If you have corrected its details, take the carousel off the videowall and put it back.</p></div>
+  <div class="fault"><h4>“Carousel” does not appear in Sources, or it is not saved</h4>
+    <p><span>Cause</span>The videowall or the operator are earlier than 0.1.30.</p>
+    <p><span>Solution</span>Install the same version on both.</p></div>
+  <h3>Documents and videos</h3>
+  <div class="fault"><h4>A document or video goes to “NO SIGNAL”</h4>
+    <p><span>Cause</span>The file was moved, renamed or deleted (the lists keep the absolute path).</p>
+    <p><span>Solution</span>Put it back in its place or add it again from its current location.</p></div>
+  <div class="fault"><h4>PDFs are not shown (Linux)</h4>
+    <p><span>Solution</span>Install <code>poppler-utils</code> (<code>pdftoppm</code>).</p></div>
+  <div class="fault"><h4>I cannot find my files when adding a document from a remote workstation</h4>
+    <p><span>Cause</span>The browser goes through the <b>videowall</b> computer, which is the one that shows them.</p>
+    <p><span>Solution</span>Copy the files to the videowall computer (or to a shared folder mounted on it). Since version 0.1.29, use <a href="#subir">Upload file…</a>.</p></div>
+  <h3>Licence</h3>
+  <div class="fault"><h4>“DEMO” still appears after installing the licence</h4>
+    <p><span>Causes</span>The licence is for another computer, it was copied wrongly, or the version installed is later than its “updates until” date.</p>
+    <p><span>Solution</span><b>Settings → Licence</b> explains the reason. Check the date of the updates; if needed, ask for a renewal (and activate again with the key) or go back to the version covered.</p></div>
+  <div class="fault"><h4>It went back to “DEMO” after changing hardware or reinstalling</h4>
+    <p><span>Solution</span>Activate again with the key in <b>Settings → Licence</b>. If it answers that it is already active on another computer, write to <a href="mailto:info@rpg-wall.eu">info@rpg-wall.eu</a> so that we release it.</p></div>
+  <h3>Integration</h3>
+  <div class="fault"><h4>My system cannot connect to 7820 from another server</h4>
+    <p><span>Cause</span>7820 only listens on <code>127.0.0.1</code>.</p>
+    <p><span>Solution</span>Use door 7821 with TLS and a user (example <code>Videowall.remote</code>), or put the gateway on the videowall computer.</p></div>
+  <div class="fault"><h4>The commands do nothing</h4>
+    <p><span>Causes</span>Malformed JSON, the final line break is missing, the <code>cmd</code> field or the type of some field is wrong, or the <code>tile</code> no longer exists.</p>
+    <p><span>Solution</span>Look for «control: orden no válida» in the log. Each command must be on a single line ending in <code>\n</code>. The <code>id</code> of the tiles change when a layout is loaded: read them from the last <code>state</code>.</p></div>
+  <div class="fault"><h4>The alarm camera comes out in a cell and not on the whole screen</h4>
+    <p><span>Solution</span><code>place</code> puts it in the cell under the point. Then send <code>set_rect</code> with the rectangle of the screen (<code>show()</code> in the example does it).</p></div>
+  <div class="fault"><h4>The Stream Deck button does nothing</h4>
+    <p><span>Causes</span>The file was saved as <code>.cmd.txt</code>, the path of <code>wallui.exe</code> is not that of the installation, or the Stream Deck is on another computer.</p>
+    <p><span>Solution</span>Double click the <code>.cmd</code>: if the videowall changes, the fault is in the configuration of the button. Turn on “File name extensions” in File Explorer to see the real extension. See <a href="#botoneras">Button panel and Stream Deck</a>.</p></div>
+</section>
+
+<section id="opciones">
+  <h2>Start-up options</h2>
+  <h3>The videowall on Linux: <code>wallc</code></h3>
+  <div class="scroll"><table class="tbl tbl--wrap">
+    <tr><th>Option</th><th>What it does</th></tr>
+    <tr><td><code>--config FOLDER</code></td><td>Configuration folder (by default <code>~/.config/wall-monitors</code>), with the remote users, the certificate and the licence; also for <code>--set-remote-user</code>, <code>--license-request</code> and <code>--set-license</code>.</td></tr>
+    <tr><td><code>--layout FILE</code></td><td>Layout to load (by default <code>layouts/principal.json</code>). If it does not exist, it is created with the monitors detected.</td></tr>
+    <tr><td><code>--backend screens&#124;window&#124;drm</code></td><td><code>screens</code>: a full-screen window per monitor inside the desktop (the usual). <code>window</code>: the whole videowall reduced in a window, to prepare layouts. <code>drm</code>: without a desktop, for a dedicated PC (see <a href="#dedicado">Dedicated computer</a>). Tested with an Intel GPU and two monitors; with several GPUs, not yet.</td></tr>
+    <tr><td><code>--only CONNECTOR</code></td><td>Use only that monitor for the videowall (it can be repeated), for example <code>--only DP-1 --only DP-2</code>. The others are left for the desktop.</td></tr>
+    <tr><td><code>--app "COMMAND"</code></td><td>Launch one more application on the videowall (it can be repeated).</td></tr>
+    <tr><td><code>--port N</code></td><td>Local control port (by default 7820).</td></tr>
+    <tr><td><code>--remote IP:PORT</code></td><td>Address of the remote door (by default <code>0.0.0.0:7821</code>).</td></tr>
+    <tr><td><code>--no-remote</code></td><td>Do not open the remote door.</td></tr>
+    <tr><td><code>--no-operator</code></td><td>Do not open the operator interface on the videowall (it is run from other workstations).</td></tr>
+    <tr><td><code>--set-remote-user NAME</code></td><td>Create that remote user as an administrator (or change their password) and exit.</td></tr>
+    <tr><td><code>--autostart si&#124;no</code></td><td>Turn on (<code>si</code>) or off the start at login, and exit.</td></tr>
+    <tr><td><code>--dedicated si&#124;no&#124;estado</code></td><td>Open the videowall when the computer is turned on, without a desktop; go back to the usual start-up; or see how it is. With <code>sudo</code> for <code>si</code> and <code>no</code> (see <a href="#dedicado">Dedicated computer</a>).</td></tr>
+    <tr><td><code>--license-request</code></td><td>Show the state of the licence and the request code, and exit.</td></tr>
+    <tr><td><code>--set-license FILE</code></td><td>Install a <code>.lic</code> licence and exit.</td></tr>
+    <tr><td><code>--activate KEY</code></td><td>Request the licence of this computer with the activation key (it needs internet), install it and exit.</td></tr>
+    <tr><td><code>--cameras</code>, <code>--documents</code>, <code>--videos</code>, <code>--remotes</code>, <code>--grids</code>, <code>--web</code>, <code>--carousels</code></td><td>Use another file for each list.</td></tr>
+  </table></div>
+  <p>Environment variables: <code>RUST_LOG=debug</code> (detailed log), <code>RPG_WALL_LANG=en</code> (language, above the one chosen), <code>WALLC_BROWSER=firefox</code> (browser for pages on “Automatic”), <code>WALLC_NO_DMABUF=1</code> (turns off zero-copy video, to compare).</p>
+  <h3>The videowall on Windows: <code>videowall.exe</code></h3>
+  <p>It accepts <code>--config</code>, <code>--layout</code>, <code>--port</code>, <code>--remote</code>, <code>--no-remote</code>, <code>--no-operator</code>, <code>--set-remote-user</code>, <code>--license-request</code>, <code>--set-license</code> and <code>--activate</code>, with the same meaning. They are added in the properties of the shortcut or in the start-up task.</p>
+  <h3>The operator: <code>wallui</code> / <code>wallui.exe</code></h3>
+<pre class="code"><code>wallui                       <span class="c"># the last videowall used (or the local one, 127.0.0.1:7820)</span>
+wallui 192.168.10.20         <span class="c"># a videowall on the network, through door 7821</span>
+wallui 192.168.10.20:7831    <span class="c"># another door</span>
+wallui --layout=principal    <span class="c"># loads a layout on the videowall of this PC and ends (Stream Deck)</span>
+wallui --botonera            <span class="c"># the button panel; the same as the program wallui-botonera</span></code></pre>
+</section>
+
+<section id="glosario">
+  <h2>Glossary</h2>
+  <div class="scroll"><table class="tbl tbl--wrap">
+  <tr><th scope="row">Bezel</th><td>Frame of the monitor. Compensating it means making the picture go behind it.</td></tr>
+  <tr><th scope="row">dmabuf</th><td>Linux mechanism to share pictures between the decoder and the GPU without copying them.</td></tr>
+  <tr><th scope="row">Fingerprint</th><td>SHA-256 digest of the certificate of the videowall, which identifies the videowall to the operators.</td></tr>
+  <tr><th scope="row">GOP</th><td>Distance between complete frames of a video. A long GOP saves network but takes longer to show a picture when connecting.</td></tr>
+  <tr><th scope="row">NV12 / P010</th><td>Picture formats of video decoders, 8 and 10 bits.</td></tr>
+  <tr><th scope="row">RDP / VNC</th><td>Remote desktop protocols: RDP, from Windows; VNC, multi-platform.</td></tr>
+  <tr><th scope="row">RTSP / SRT</th><td>Live video streaming protocols used by IP cameras and encoders.</td></tr>
+  <tr><th scope="row">Secondary stream</th><td>Second stream of a camera, at a lower resolution.</td></tr>
+  <tr><th scope="row">TLS</th><td>Encryption of the connection between the remote operators and the videowall.</td></tr>
+  <tr><th scope="row">VA-API</th><td>Hardware video decoding interface of Intel and AMD on Linux.</td></tr>
+  <tr><th scope="row">Wayland</th><td>Modern graphics system of Linux, needed for the videowall.</td></tr>
+  </table></div>
+  <p class="note">Something missing from this manual? Write to us at <a href="mailto:info@rpg-wall.eu">info@rpg-wall.eu</a>.</p>
+</section>
+
+
+</main>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="brand brand--small"><img src="../assets/logo.svg" alt="" width="22" height="22"> RPG-Wall</span>
+    <span>© 2026 RPG-Wall. Technical manual, version 0.1.36.</span>
+  </div>
+</footer>
+
+</body>
+</html>

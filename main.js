@@ -26,7 +26,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
       link.href = asset.browser_download_url;
       link.title = asset.name;
       const size = document.createElement("small");
-      size.textContent = `${(asset.size / 1048576).toFixed(1).replace(".", ",")} MB`;
+      size.textContent = `${(asset.size / 1048576).toFixed(1).replace(".", document.documentElement.lang === "es" ? "," : ".")} MB`;
       link.querySelector("span").append(" ", size);
     });
   })

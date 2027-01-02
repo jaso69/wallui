@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RPG-Wall · Videowall control software</title>
+  <meta name="description" content="RPG-Wall runs a whole videowall from a single PC: cameras, capture cards, videos, documents, web pages, applications and remote desktops. Linux and Windows, not tied to any manufacturer. Perpetual licence per computer.">
+  <meta property="og:title" content="RPG-Wall · Videowall control software">
+  <meta property="og:description" content="One PC, several GPUs and capture cards, the whole videowall. Linux and Windows, perpetual licence with no limit of monitors or cameras.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.rpg-wall.eu/assets/capturas/en/muro.webp">
+  <link rel="canonical" href="https://www.rpg-wall.eu/en/">
+  <link rel="alternate" hreflang="es" href="https://www.rpg-wall.eu/">
+  <link rel="alternate" hreflang="en" href="https://www.rpg-wall.eu/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.rpg-wall.eu/en/">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../menu.js" defer></script>
+  <script src="../main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inicio">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#inicio"><img src="../assets/logo.svg" alt="" width="30" height="30"> RPG-Wall <span class="flag" role="img" aria-label="Made in Spain" title="Made in Spain"></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#funciones">Features</a>
+      <a href="#operador">Operator</a>
+      <a href="#botonera">Button panel</a>
+      <a href="#camaras">Cameras</a>
+      <a href="#fuentes">Sources</a>
+      <a href="#integracion">Integration</a>
+      <a href="#descargas">Downloads</a>
+      <a href="#licencia">Licence</a>
+      <a href="manual.html">Manual</a>
+      <a class="btn btn--small" href="#contacto">Contact</a>
+    </nav>
+    <a class="lang" href="../" hreflang="es" lang="es" aria-label="Español">ES</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav class="menu__panel" aria-label="Menu">
+        <a href="#funciones">Features</a>
+        <a href="#operador">The operator</a>
+        <a href="#botonera">Button panel</a>
+        <a href="#camaras">Cameras</a>
+        <a href="#fuentes">Sources</a>
+        <a href="#rejillas">Grids and bezels</a>
+        <a href="#salas">Several rooms</a>
+        <a href="#como">How it works</a>
+        <a href="#seguridad">Remote operation</a>
+        <a href="#integracion">Integration</a>
+        <a href="#sistema">RPG-Wall OS</a>
+        <a href="#descargas">Downloads</a>
+        <a href="#licencia">Licence</a>
+        <a href="#preguntas">Frequently asked questions</a>
+        <a href="manual.html">Technical manual</a>
+        <a href="#contacto">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="inicio" tabindex="-1">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__text">
+        <p class="eyebrow">Linux and Windows · not tied to any manufacturer</p>
+        <h1>Videowall<br>control software.</h1>
+        <p class="lead">A videowall has to be on all the time, and RPG-Wall is made for that. It is written in
+          Rust, a language that by design avoids most of the memory faults that crash other programs. And on
+          Linux it can run without a desktop: the computer turns on straight into the videowall, without the
+          load of all the processes that Windows drags along and that use up resources for nothing.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#descargas">Try the demo</a>
+        </div>
+        <ul class="chips" aria-label="Platforms">
+          <li>Linux (Wayland)</li><li>Windows</li><li>Intel · NVIDIA · AMD</li><li>Any capture card</li><li>In English and Spanish</li>
+        </ul>
+      </div>
+      <figure class="shot shot--hero">
+        <a href="../assets/capturas/en/muro.webp" title="See the full-size picture"><img src="../assets/capturas/en/muro.webp" width="1920" height="722"
+          alt="Videowall of 3×2 monitors: four SCADA screens on one monitor (single-line diagram, trends, alarms and air conditioning), a dashboard, a map, the state of the control network and a pumping diagram that takes up two screens"></a>
+        <figcaption>A videowall of 3×2 monitors driven by one PC: four SCADA screens in a 2×2 grid, a zoomed web
+          dashboard, a map, the state of the control network and a diagram over two monitors with the bezels
+          compensated. <span>Simulated screens for the demonstration.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band__in">
+      <div><strong>No limits</strong><span>on monitors or cameras</span></div>
+      <div><strong>No lock-in</strong><span>the GPU and capture card you have</span></div>
+      <div><strong>Perpetual licence</strong><span>one per computer, no fees</span></div>
+      <div><strong>Linux and Windows</strong><span>with installers for both</span></div>
+    </div>
+  </section>
+
+  <section id="funciones" class="section section--alt" style="border-top: 0">
+    <div class="wrap">
+      <h2>What RPG-Wall does</h2>
+      <p class="section__lead">Designed for control rooms, security centres, logistics, receptions and anywhere a
+        wall of screens has to show many things at once without complications.</p>
+      <div class="grid3">
+        <article class="card">
+          <h3>One PC drives the whole videowall</h3>
+          <p>Several GPUs and capture cards in the same computer. RPG-Wall detects the outputs, the monitors and the
+            video decoders of each card, and each source can be decoded on the GPU you choose to share out the
+            load.</p>
+        </article>
+        <article class="card">
+          <h3>Video on the graphics card</h3>
+          <p>H.264 and H.265 are decoded in hardware: VA-API on Linux, Direct3D 12 on Windows. On Linux, with Intel
+            or AMD, the video goes from the decoder to the screen without passing through the CPU.</p>
+        </article>
+        <article class="card">
+          <h3>Sources over several monitors</h3>
+          <p>A camera across a whole row, a 4K picture on a 2×2 block or a map on the whole videowall. The picture
+            keeps its proportions; web pages and applications get the full size.</p>
+        </article>
+        <article class="card">
+          <h3>Bezel compensation</h3>
+          <p>The picture goes behind the bezels, like a window with mullions, and lines that cross from one monitor
+            to another stay straight. It is set in pixels, horizontally and vertically, and the effect is seen at
+            once.</p>
+        </article>
+        <article class="card">
+          <h3>Videowall grids</h3>
+          <p>Besides the cells of each monitor, grids for the whole videowall of up to 12×12 with cells joined into
+            zones, which can cross bezels. Whatever you drop fills a zone and sticks to its edges.</p>
+        </article>
+        <article class="card">
+          <h3>Layouts</h3>
+          <p>Each arrangement is saved with its sources, cells, grid and bezels. Changing layout replaces the sources
+            without touching the monitors. The first start creates one with the monitors connected.</p>
+        </article>
+        <article class="card">
+          <h3>Operators on the network</h3>
+          <p>Run the videowall from another workstation, Linux or Windows, with the same interface. Connection
+            encrypted with TLS, users with a password and up to 32 remote operators at once, counting the button
+            panels.</p>
+        </article>
+        <article class="card">
+          <h3>Always running</h3>
+          <p>The videowall can start by itself at login, and sources that go down recover by themselves. On Linux, a
+            <a href="manual.html#dedicado">dedicated computer</a> turns on straight into the videowall, without a
+            desktop, and opens it again if it crashes.</p>
+        </article>
+        <article class="card">
+          <h3>Run from the videowall itself</h3>
+          <p>The interface floats over the videowall, can be moved and resized, and minimizes to a tab. With a mouse
+            on the videowall: dragging moves, the wheel makes bigger, the right button opens the menu of the source
+            and Alt+1…4 changes the cells.</p>
+        </article>
+        <article class="card">
+          <h3>Each application, in its cell</h3>
+          <p>Applications open inside the videowall, without a frame and fitted to their cell, and are used with the
+            mouse and the keyboard. On Windows, if one hangs, the rest of the videowall goes on working.</p>
+        </article>
+        <article class="card">
+          <h3>Files from your workstation</h3>
+          <p>The operator <a href="manual.html#subir">uploads to the videowall</a> an image, a PDF or a video from
+            their computer, or copies it from a USB stick. Ready for a visit, without touching the computer of the
+            monitors.</p>
+        </article>
+        <article class="card">
+          <h3>An interface to be seen from afar</h3>
+          <p>Big tabs and cards, and a size that can be set from 100 to 200 % on each workstation, to use it from
+            several metres away too. In <a href="manual.html#idioma">English or Spanish</a>, and with
+            <a href="manual.html#ayuda">step by step help</a> inside the program, also without internet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="operador" class="section">
+    <div class="wrap">
+      <h2>The operator sees everything, live</h2>
+      <p class="section__lead">The operator interface shows the videowall just as it is, with the real picture of
+        each screen, and on its left the catalog with everything that can be shown. You work by dragging: from the
+        catalog to the videowall, from one cell to another, from one monitor to several.</p>
+      <figure class="shot">
+        <a href="../assets/capturas/en/operador.webp" title="See the full-size picture"><img src="../assets/capturas/en/operador.webp" width="1440" height="810" loading="lazy"
+          alt="Operator interface: Videowall, Layouts, Grids, Sources and Settings tabs; source catalog on the left and live thumbnail of the videowall in the centre"></a>
+      </figure>
+      <ol class="callouts">
+        <li><b>Catalog with a search box.</b> Cameras grouped by zone, capture cards, documents, videos, web pages,
+          remote desktops, carousels and installed applications. A click on a saved source edits it; dragging it
+          puts it on the videowall.</li>
+        <li><b>Live thumbnail.</b> The real picture of the videowall about five times a second, with the name of each
+          source. It can be turned off if the network to the videowall is slow.</li>
+        <li><b>Move and swap.</b> Dragging a tile to another cell moves it; if the cell is taken, the two change
+          places. The red × or a right click takes them off.</li>
+        <li><b>Stretch to the pixel or over several monitors.</b> Pulling an edge or a corner, the source is fitted
+          to the pixel within its cell and, beyond it, takes up whole cells (“2×2 screens · 3840×2160”). Its width
+          and height can also be typed.</li>
+        <li><b>Layouts.</b> Save the arrangement of the videowall with a name and launch it with a click on its card
+          or from the icon in the system tray.</li>
+        <li><b>Grids and bezels.</b> In their tab, the cells of each monitor (1×1 to 4×4), the grids of the whole
+          videowall and the bezel compensation, all live.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="botonera" class="section" style="padding-top: 0">
+    <div class="wrap split split--media">
+      <div>
+        <h2>Button panel: one button and the videowall changes</h2>
+        <p class="section__lead">For people who only need to change the layout. A small, separate program, with one
+          big button per layout, on any workstation of the network.</p>
+        <ul class="ticks">
+          <li><b>Ready as soon as it opens.</b> Each saved layout has its button, with nothing to set up</li>
+          <li><b>You always know what is on.</b> The active layout lights up in green, whoever changes it; the others are grey</li>
+          <li><b>Your way.</b> Text, icon (a catalog of more than 400) and order of each button, and those not needed, hidden</li>
+          <li><b>The same on every workstation.</b> The buttons are saved on the videowall: they are set up once</li>
+          <li><b>On the tablet too.</b> App for Android tablets and phones, with the screen always on</li>
+          <li><b>No scares.</b> With a “Button panel only” user you change the layout and nothing else: no moving sources,
+            no viewing cameras, no closing the videowall</li>
+          <li><b>It tells you if something fails.</b> Without a connection, all the buttons turn red; it reconnects by itself</li>
+        </ul>
+        <p class="muted">For Windows, Ubuntu, Fedora and Android tablets or phones, in <a href="#descargas">Downloads</a>. Do you prefer
+          physical buttons? It works with a <a href="manual.html#stream-deck">Stream Deck</a> too.</p>
+      </div>
+      <figure class="shot shot--small">
+        <a href="../assets/capturas/en/botonera.webp" title="See the full-size picture"><img src="../assets/capturas/en/botonera.webp" width="720" height="488" loading="lazy"
+          alt="RPG-Wall button panel with one button per layout, grey except the one of the active layout, in green"></a>
+      </figure>
+    </div>
+  </section>
+
+  <section id="camaras" class="section" style="padding-top: 0">
+    <div class="wrap split">
+      <div>
+        <h2>Cameras: hundreds in the catalog, the right ones on the videowall</h2>
+        <p class="section__lead">In large installations there are many more cameras than screens. RPG-Wall keeps a
+          directory of cameras grouped by zones, from which the operator (or an alarm system) brings up those needed
+          at each moment.</p>
+      </div>
+      <ul class="ticks ticks--wide">
+        <li><b>Add them by hand or import them.</b> Name, zone, address and credentials from the interface, or a whole
+          list at once from a CSV or JSON file.</li>
+        <li><b>RTSP, SRT and HTTP.</b> Any IP camera or recorder that gives a standard stream, with adjustable latency
+          (200 ms by default, meant for surveillance) and transport over TCP when there is a firewall or NAT in
+          between.</li>
+        <li><b>Main and secondary stream, automatic.</b> A small tile uses the lower resolution stream and, when made
+          bigger, goes to the main one by itself: less network and less decoding with many cameras. The “Guess”
+          button fills in the path of the secondary for the usual manufacturers. It can also be fixed by hand.</li>
+        <li><b>Never a frozen picture.</b> If a camera goes down, its cell turns red with “NO SIGNAL · retrying” and the
+          videowall connects it again by itself as soon as it is back. A camera that stops sending pictures without
+          warning is restarted too.</li>
+        <li><b>Difficult cameras.</b> If a camera uses a non-standard RTSP, RPG-Wall tries again another way, without
+          the operator having to do anything.</li>
+        <li><b>Passwords out of sight.</b> In the interface and in the logs they are shown as ***.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="fuentes" class="section section--alt">
+    <div class="wrap">
+      <h2>Anything, on any screen</h2>
+      <p class="section__lead">Everything that can be shown is in the catalog. It is added once and is then at hand
+        for the operator.</p>
+      <ul class="sources sources--grid">
+        <li><span class="ico" aria-hidden="true">◉</span><div><b>IP cameras</b><p>RTSP, SRT or HTTP, with a directory by zones, automatic
+          secondary stream and reconnection by itself.</p></div></li>
+        <li><span class="ico" aria-hidden="true">▣</span><div><b>Capture cards and webcams</b><p>HDMI/SDI inputs of any brand the
+          system recognises, with the right proportions on SD signals too.</p></div></li>
+        <li><span class="ico" aria-hidden="true">▶</span><div><b>Local videos</b><p>MP4, MKV, MOV, AVI, WebM, TS… on a loop and with sound,
+          muted on each one with its loudspeaker. Decoded by the GPU: a 4K H.264 at 30 fps without effort.</p></div></li>
+        <li><span class="ico" aria-hidden="true">▤</span><div><b>PDF documents</b><p>Plans, procedures or rotas. The page is turned from the
+          tile and is saved with the layout.</p></div></li>
+        <li><span class="ico" aria-hidden="true">▧</span><div><b>Images</b><p>PNG, JPEG, WebP, GIF, BMP and SVG, centred and with their
+          proportions, for signage or reference photos.</p></div></li>
+        <li><span class="ico" aria-hidden="true">◍</span><div><b>Web pages</b><p>Dashboards and maps in a browser without bars or frame, with
+          sharp zoom to be read from afar and its own saved session.</p></div></li>
+        <li><span class="ico" aria-hidden="true">▦</span><div><b>Applications</b><p>Programs of the computer itself opened directly in a
+          cell, without borders, used with the mouse and keyboard of the videowall. On Linux, copied text is shared
+          with the desktop.</p></div></li>
+        <li><span class="ico" aria-hidden="true">⇄</span><div><b>Remote desktops</b><p>Other computers over RDP or VNC, made to fit the
+          cell, also in “view only” mode.</p></div></li>
+        <li class="sources__wide"><span class="ico" aria-hidden="true">↻</span><div><b>Carousels</b><p>Several of these sources <a href="manual.html#carruseles">in
+          turns in the same cell</a>: a round of cameras, or a web dashboard, a plan and a video, each one with its time. No
+          black when changing, and it can be paused or moved on by hand when something deserves attention.</p></div></li>
+      </ul>
+
+      <div class="detail">
+        <div>
+          <h3>Web pages that can be read from afar</h3>
+          <p>With the zoom at 150 %, the page is laid out as if the cell were smaller and drawn at full resolution: it
+            looks sharp, not blown up. Each page has its own profile, so logins and cookies are kept between starts.
+            It works with Edge, Chrome, Brave, Chromium and Firefox, or with the first one installed.</p>
+        </div>
+        <div>
+          <h3>Remote desktops that wait</h3>
+          <p>If the remote computer is off, the tile waits on the videowall and connects by itself as soon as it
+            answers: a layout with remote desktops recovers even if those computers start later. In RDP the desktop
+            takes the size of the cell and follows it when stretched.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rejillas" class="section">
+    <div class="wrap split split--media">
+      <div>
+        <h2>Grids made to fit the room</h2>
+        <p class="section__lead">Each monitor can have its cells, from 1×1 to 4×4, or the whole videowall a grid of its
+          own with joined zones: a top band for a map, a 2×2 block for the main camera and the rest in cells.</p>
+        <ul class="ticks">
+          <li>It is drawn by dragging the mouse over the cells you want to join</li>
+          <li>It is applied with a click, without moving what is already on</li>
+          <li>They are saved as templates for each kind of shift or incident</li>
+        </ul>
+      </div>
+      <figure class="shot shot--small">
+        <a href="../assets/capturas/en/rejillas.webp" title="See the full-size picture"><img src="../assets/capturas/en/rejillas.webp" width="590" height="556" loading="lazy"
+          alt="Videowall grid editor: a 4×4 grid with two joined 2×2 zones"></a>
+        <figcaption>Grid editor: a 4×4 with two 2×2 zones.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap split split--media split--rev">
+      <figure class="shot shot--small">
+        <a href="../assets/capturas/en/marcos.webp" title="See the full-size picture"><img src="../assets/capturas/en/marcos.webp" width="960" height="360" loading="lazy"
+          alt="A SCADA diagram over two monitors: the picture goes behind the bezel and the pipes stay straight"></a>
+        <figcaption>A SCADA diagram over two monitors, with the bezels compensated.</figcaption>
+      </figure>
+      <div>
+        <h2>Bezels that do not break the picture</h2>
+        <p class="section__lead">Without compensation, a picture that crosses several monitors looks broken and shifted
+          at each bezel. RPG-Wall separates the screens on the canvas by what the bezels cover, and the picture goes
+          on straight through them.</p>
+        <p class="muted">The value is worked out from the data sheet of the monitor (millimetres of bezel × width in
+          pixels ÷ millimetres of picture) or by eye, raising it with a picture with straight lines until they match.
+          It is saved with each layout.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="salas" class="section" style="padding-top: 0">
+    <div class="wrap">
+      <h2>Several rooms, a single computer</h2>
+      <p class="section__lead">A 3×2 in the main room and a 2×2 in the crisis room, with all the monitors on the same PC.
+        Share out the screens with a few clicks and each room will have its own videowall.</p>
+      <div class="grid2">
+        <figure class="shot shot--small">
+          <a href="../assets/capturas/en/salas-principal.webp" title="See the full-size picture"><img src="../assets/capturas/en/salas-principal.webp" width="1440" height="810" loading="lazy"
+            alt="Operator with two videowalls at the top, the main one and the crisis room; the main one is chosen, with 3×2 screens"></a>
+          <figcaption>The main room, a 3×2. <span>Simulated screens for the demonstration.</span></figcaption>
+        </figure>
+        <figure class="shot shot--small">
+          <a href="../assets/capturas/en/salas-crisis.webp" title="See the full-size picture"><img src="../assets/capturas/en/salas-crisis.webp" width="1440" height="810" loading="lazy"
+            alt="The same operator with the crisis room chosen, with 2×2 screens, other sources and another layout"></a>
+          <figcaption>The crisis room, a 2×2, one click away.</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks" style="margin-top: 28px">
+        <li><b>Each room, its own way.</b> Its own layouts, grids and buttons: changing one does not touch the other</li>
+        <li><b>Shared sources.</b> Cameras, web pages and videos are added once and work for all of them</li>
+        <li><b>The button panel of each room.</b> On the computer or on the tablet, it always opens on its own</li>
+        <li><b>A single licence.</b> That of the PC, however many videowalls it has</li>
+      </ul>
+      <p class="muted">New in version 0.1.33. <a href="manual.html#varios-videowalls">How they are shared out, in the manual</a>.</p>
+    </div>
+  </section>
+
+  <section id="como" class="section section--alt">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="section__lead">Two separate programs: the videowall, which draws the screens, and the operator, which
+        runs it. The videowall installer has both; on the other workstations the operator is enough.</p>
+      <ol class="steps">
+        <li>
+          <span class="steps__n" aria-hidden="true">1</span>
+          <h3>The videowall</h3>
+          <p>It is installed on the PC connected to the monitors. It opens a full-screen window on each monitor of the
+            videowall; the others are left free for the desktop. It can start by itself at login and, on Windows, it
+            hides the taskbar while it is open.</p>
+        </li>
+        <li>
+          <span class="steps__n" aria-hidden="true">2</span>
+          <h3>The operator</h3>
+          <p>The interface floats over the videowall itself or opens on any other computer of the network, Linux or
+            Windows. It warns if its version does not match that of the videowall.</p>
+        </li>
+        <li>
+          <span class="steps__n" aria-hidden="true">3</span>
+          <h3>The configuration</h3>
+          <p>Cameras, documents, videos, pages, remote desktops, carousels, grids and layouts are saved in readable JSON
+            files on the videowall computer: easy to copy to another installation.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="seguridad" class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Secure remote operation</h2>
+        <p class="section__lead">The control port of the videowall is never opened to the network. Remote operators come
+          in through a separate door, encrypted and with a user.</p>
+      </div>
+      <ul class="ticks ticks--wide">
+        <li><b>TLS encryption</b> through port 7821, with a certificate of the videowall's own. The first connection shows
+          its fingerprint; if one day it changes, the operator warns in red before sending the password.</li>
+        <li><b>Users with their permission</b> (administrator, operator or button panel only), managed from the interface itself. Passwords
+          are stored derived with PBKDF2, never in clear. Deleting a user disconnects them at once.</li>
+        <li><b>Protection against attempts</b>: each wrong password takes a while to be answered.</li>
+        <li><b>Files, from afar</b>: the remote operator chooses a document or a video from the folders of the
+          videowall computer, or uploads it from their own.</li>
+        <li><b>Protected installation on Windows</b>: the program goes in Program Files, with its firewall rule only for
+          private and domain networks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="integracion" class="section section--alt">
+    <div class="wrap split">
+      <div>
+        <h2>Integration with alarms and automation</h2>
+        <p class="section__lead">An open and simple protocol, one JSON line per command over TCP, lets an external
+          system run the videowall without anyone stepping in: a detector goes off and its camera takes up the centre
+          screen.</p>
+        <ul class="ticks">
+          <li>Place, move, stretch and take off sources</li>
+          <li>Load layouts and apply grids</li>
+          <li>Choose the stream of each camera</li>
+          <li>Add cameras, documents and pages</li>
+          <li>Receive the state of the videowall at every change</li>
+        </ul>
+      </div>
+      <pre class="code"><code><span class="c"># Alarm at dock 3: its camera, on the whole of screen 2</span>
+{"cmd":"place","name":"Dock 3",
+ "kind":{"uri":{"uri":"rtsp://10.0.0.53/stream1"}},
+ "x":2400,"y":500}
+
+<span class="c"># Stretch it over a block of 2×2 monitors</span>
+{"cmd":"set_rect","tile":7,
+ "rect":{"x":1920,"y":0,"width":3840,"height":2160}}
+
+<span class="c"># End of the alarm: back to the usual layout</span>
+{"cmd":"load_layout","name":"principal"}</code></pre>
+    </div>
+  </section>
+
+  <section id="sistema" class="section">
+    <div class="wrap">
+      <h2 class="os-title"><img src="../assets/logo.svg" alt="" width="48" height="48"> RPG-Wall OS</h2>
+      <p class="section__lead"><b>An operating system optimised for videowalls</b>, based on Ubuntu 26.04 LTS. It turns a
+        PC into a videowall controller: it is installed from a USB stick, turned on, and the videowall appears. No
+        desktop, and no packages or drivers to install. Designed for control rooms: it works with a closed network and
+        is maintained with a USB stick.</p>
+      <div class="grid3">
+        <article class="card">
+          <h3>Turn it on and that's it</h3>
+          <p>It starts straight into the videowall, in a few seconds and on every output. If something closes it, it
+            opens again by itself. The computer is run from the operator interface, on the videowall itself or from
+            another workstation.</p>
+        </article>
+        <article class="card">
+          <h3>One image for any computer</h3>
+          <p>The same image works for every PC: it has the Intel, AMD and NVIDIA drivers, and each computer uses its own
+            when it starts. No different versions depending on the hardware.</p>
+        </article>
+        <article class="card">
+          <h3>Datapath capture cards built in</h3>
+          <p>The driver of the Datapath Vision cards, such as the VisionSC-HD4+, is built in, with its firmware. Also,
+            any capture card or webcam that Linux recognises.</p>
+        </article>
+        <article class="card">
+          <h3>Hardware video</h3>
+          <p>Cameras and videos are decoded on the graphics card: VA-API on Intel and AMD, without passing through the
+            CPU, and NVDEC on NVIDIA.</p>
+        </article>
+        <article class="card">
+          <h3>Installed in minutes</h3>
+          <p>An installation USB stick prepares the disk you choose and writes the system, with no partitioning by hand.
+            Then each monitor shows its number and is dragged to its place.</p>
+        </article>
+        <article class="card">
+          <h3>Update without internet</h3>
+          <p>With a USB stick and a button, while the videowall goes on working. The layouts, the videos and the licence
+            are kept, and if the new version fails, the previous one comes back by itself.</p>
+        </article>
+        <article class="card">
+          <h3>Web pages and remote desktops</h3>
+          <p>Chromium and Firefox are included, and Chrome is installed with a button. It accepts the certificates of the
+            organisation for internal web pages. With RDP and VNC to see other computers.</p>
+        </article>
+        <article class="card">
+          <h3>Everything from the interface</h3>
+          <p>Screens, network, time, sound, turning off and restarting, without a terminal. A network change that is not
+            confirmed within a minute is undone by itself.</p>
+        </article>
+        <article class="card">
+          <h3>Backup and support</h3>
+          <p>The complete configuration is saved on a USB stick and recovered in minutes on a newly installed computer.
+            And a technical report, without passwords, so that we can help you.</p>
+        </article>
+      </div>
+      <div class="grid2" style="margin-top: 36px">
+        <figure class="shot shot--small">
+          <a href="../assets/capturas/os-pantallas.webp" title="See the full-size picture"><img src="../assets/capturas/os-pantallas.webp" width="1600" height="900" loading="lazy"
+            alt="Each monitor shows a giant number with its row, its column and its output, and the settings place them in 2×2"></a>
+          <figcaption>Identify the screens and drag them to their place.</figcaption>
+        </figure>
+        <figure class="shot shot--small">
+          <a href="../assets/capturas/os-mantenimiento.webp" title="See the full-size picture"><img src="../assets/capturas/os-mantenimiento.webp" width="1240" height="780" loading="lazy"
+            alt="Maintenance of RPG-Wall OS: update, backup and support report"></a>
+          <figcaption>Update, save a backup or prepare the support report.</figcaption>
+        </figure>
+      </div>
+      <div class="req">
+        <h3>Supported computers</h3>
+        <ul>
+          <li><b>PC:</b> 64-bit x86 with UEFI boot, wired network and a disk of 32 GB or more.</li>
+          <li><b>Intel:</b> integrated graphics from the 7th generation (Kaby Lake) and Intel Arc cards.</li>
+          <li><b>AMD:</b> current Radeon and Radeon PRO.</li>
+          <li><b>NVIDIA:</b> from the Turing generation: RTX 20, Quadro RTX, T400 and T1000, RTX A400 and A1000, RTX 30, 40 and 50 and RTX PRO.</li>
+          <li><b>Capture cards:</b> Datapath Vision and any other that works with Linux (V4L2).</li>
+        </ul>
+      </div>
+      <p style="margin-top: 28px"><a class="btn" href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20OS%20-%20Information">Ask for the image</a></p>
+      <p class="note"><a href="manual.html#rpg-wall-os">How it is installed and run, in the manual</a>. Its installer is in Spanish, and the interface, in
+        English or Spanish. The image is delivered on request: write to us at
+        <a href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20OS%20-%20Information">info@rpg-wall.eu</a>.</p>
+    </div>
+  </section>
+
+  <section id="descargas" class="section section--alt">
+    <div class="wrap">
+      <h2>Downloads</h2>
+      <p class="section__lead">Version <span data-release-version>(latest)</span>, in English and Spanish. Without a licence it works in demo mode.</p>
+      <div class="dl">
+        <div class="dl__col">
+          <h3><svg class="os os--windows" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z"/></svg>Windows</h3>
+          <a class="dl__item" data-asset="^videowall-[0-9][^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Videowall<i class="vh"> for Windows</i></b><span>For the PC of the monitors. It includes the operator.</span><em>.exe</em></a>
+          <a class="dl__item" data-asset="^videowall-operador-[^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Operator only<i class="vh"> for Windows</i></b><span>To run a videowall from another workstation.</span><em>.exe</em></a>
+          <a class="dl__item" data-asset="^videowall-botonera-[^/]*-instalador\.exe$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Button panel<i class="vh"> for Windows</i></b><span>One button per layout, for people who only change the layout.</span><em>.exe</em></a>
+        </div>
+        <div class="dl__col">
+          <h3><svg class="os os--ubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></svg>Ubuntu / <svg class="os os--kubuntu" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.257 14.292a.2065.2065 0 01.1097.2374l-.5765 1.5293a.2063.2063 0 01-.2033.155l-2.3369-.2283c-.0628.001-.1623-.008-.2776.1255-.0178.0207-.7472.9328-.9783 1.1832-.079.0708-.1067.1652-.0878.281l.5521 2.1962a.2064.2064 0 01-.098.2314l-1.513.8906a.2063.2063 0 01-.2556-.0418l-1.5494-1.7055c-.0516-.0555-.1551-.0994-.2271-.0759l-1.645.2391c-.0804.011-.1267.0635-.1603.1164l-.9938 2.0793a.2063.2063 0 01-.2353.089l-1.6687-.3945a.2065.2065 0 01-.1462-.1824.209.209 0 01.0105-.0815l.8812-3.244a.222.222 0 01.2828-.1373l.0033-.001a5.8423 5.8423 0 002.7168.2176c2.3222-.3696 4.1964-2.0953 4.756-4.3791l.011-.0407c.0277-.1194.1768-.1827.2963-.155 0 0 2.8684.9737 3.2936 1.0816a.2089.2089 0 01.0394.0143zM5.539 4.9898l.0001.0001a.2051.2051 0 01.0659.0489l2.392 2.3567a.222.222 0 01-.0186.3138l-.0008.0034A5.8422 5.8422 0 006.4594 9.976c-.8132 2.2063-.2244 4.685 1.494 6.29l.0353.0396c.0906.0827.0678.2335-.0148.3241 0 0-2.2452 2.0243-2.5472 2.3425a.2064.2064 0 01-.2924.007l-1.0521-1.2507a.2063.2063 0 01-.0358-.253l1.335-1.9253c.0297-.0553.0863-.1376.0262-.3035-.0092-.0256-.4482-1.108-.5536-1.432-.0232-.1035-.092-.1738-.2022-.214l-2.1789-.594a.2064.2064 0 01-.154-.1986l-.0368-1.7552a.2065.2065 0 01.1615-.2026l2.2384-.516c.0737-.0177.1625-.0866.1772-.1609l.5958-1.5517c.0298-.0755.0068-.1417-.023-.1968L4.111 6.5396a.2064.2064 0 01.0374-.2488l1.1602-1.2626a.2066.2066 0 01.2305-.0385zm10.4906-1.747a.2139.2139 0 01.0313.0147l1.5385.8455a.2065.2065 0 01.0947.2412l-.6793 2.198c-.0214.0727-.0062.1841.0508.234l1.046 1.2918c.0505.0636.1193.0767.182.0785l2.3-.2029a.2064.2064 0 01.1968.1567l.5134 1.6361a.2064.2064 0 01-.082.2189h-.0001a.205.205 0 01-.0753.0326l-3.244.8946a.222.222 0 01-.2624-.1729.012.012 0 01-.0025-.0024 5.8422 5.8422 0 00-1.201-2.4466c-1.5041-1.8073-3.9452-2.5368-6.1943-1.851l-.0402.0123c-.1169.0371-.248-.0597-.285-.1766 0 0-.6236-2.958-.7481-3.3786a.2063.2063 0 01.14-.2568l1.6093-.2858a.2063.2063 0 01.237.0955l.9929 2.1203c.033.0534.076.1436.2498.1744.0268.0048 1.1835.1658 1.5169.2366.1012.0316.1966.0073.2864-.068l1.6107-1.5916a.2064.2064 0 01.2177-.0486zM16.021.6955A11.9968 11.9968 0 007.794.763C1.5889 3.086-1.5582 9.9993.7647 16.2044c2.323 6.205 9.2362 9.3522 15.4413 7.0293 6.2051-2.3229 9.3522-9.2362 7.0293-15.4413A11.997 11.997 0 0016.021.6955z"/></svg>Kubuntu</h3>
+          <a class="dl__item" data-asset="^videowall_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Videowall<i class="vh"> for Ubuntu and Kubuntu</i></b><span>For the PC of the monitors. It includes the operator.</span><em>.deb</em></a>
+          <a class="dl__item" data-asset="^videowall-operador_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Operator only<i class="vh"> for Ubuntu and Kubuntu</i></b><span>To run a videowall from another workstation.</span><em>.deb</em></a>
+          <a class="dl__item" data-asset="^videowall-botonera_[^/]*_amd64\.deb$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Button panel<i class="vh"> for Ubuntu and Kubuntu</i></b><span>One button per layout, for people who only change the layout.</span><em>.deb</em></a>
+        </div>
+        <div class="dl__col">
+          <h3><svg class="os os--fedora" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671 0 .197.001.395-.03.619a1.002 1.002 0 0 1-1.137.893 1.002 1.002 0 0 1-.842-1.175 2.61 2.61 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672-.934 0-1.775.784-1.777 1.672.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093 0 0 .015 1.01-.016 1.776-.209 2.25-2.124 4.046-4.424 4.046-2.438 0-4.448-1.993-4.448-4.437.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.438 2.438 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407.23-1.848 1.883-3.256 3.754-3.256z"/></svg>Fedora</h3>
+          <a class="dl__item" data-asset="^videowall-[0-9][^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Videowall<i class="vh"> for Fedora</i></b><span>For the PC of the monitors. It includes the operator.</span><em>.rpm</em></a>
+          <a class="dl__item" data-asset="^videowall-operador-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Operator only<i class="vh"> for Fedora</i></b><span>To run a videowall from another workstation.</span><em>.rpm</em></a>
+          <a class="dl__item" data-asset="^videowall-botonera-[^/]*\.x86_64\.rpm$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Button panel<i class="vh"> for Fedora</i></b><span>One button per layout, for people who only change the layout.</span><em>.rpm</em></a>
+        </div>
+        <div class="dl__col dl__col--wide">
+          <h3><svg class="os os--android" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>Android</h3>
+          <a class="dl__item" href="https://play.google.com/store/apps/details?id=eu.rpgwall.botonera">
+            <b>Button panel<i class="vh"> for Android, on Google Play</i></b><span>One button per layout, on a tablet or a phone. It updates by itself.</span><em>Google Play</em></a>
+          <a class="dl__item" data-asset="^videowall-botonera-[^/]*\.apk$" href="https://github.com/jaso69/wallui/releases/latest">
+            <b>Button panel without Google Play<i class="vh"> for Android</i></b><span>For tablets without internet or without a Google account.</span><em>.apk</em></a>
+        </div>
+      </div>
+      <div class="req">
+        <h3>Requirements</h3>
+        <ul>
+          <li><b>Linux:</b> a Wayland session (the usual one on Ubuntu, Kubuntu and Fedora) or, on a dedicated computer, no desktop. The packages are installed with a double click (Discover or the App Center) or with apt or dnf, and bring GStreamer and ffmpeg by themselves. On the videowall PC the videowall package is enough: it has the operator.</li>
+          <li><b>Windows:</b> 64-bit Windows (tested on Windows 11). Everything needed is inside the installer, which is in Spanish.</li>
+          <li><b>Android:</b> Android 8 or later, on the same network as the videowall. The button panel is installed from <a href="https://play.google.com/store/apps/details?id=eu.rpgwall.botonera">Google Play</a> or, without internet, with the <code>.apk</code> (<a href="manual.html#android">how to do it</a>).</li>
+          <li><b>GPU:</b> Intel, NVIDIA or AMD; for many cameras, one with hardware video decoding.</li>
+          <li><b>Remote desktops:</b> on Linux, Remmina (installed as recommended); on Windows, the system's Remote Desktop and, for VNC, TightVNC.</li>
+          <li><b>Network:</b> remote operators come in through port 7821 of the videowall computer.</li>
+        </ul>
+        <p class="note">Installation, ports, integration with alarms and troubleshooting, in the
+          <a href="manual.html">technical manual</a>.</p>
+        <p class="note">The Windows installers are not signed yet: Windows may warn that it does not know the
+          publisher. Click “More info” → “Run anyway”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="licencia" class="section">
+    <div class="wrap">
+      <h2>A clear licence, no fees</h2>
+      <div class="grid2">
+        <div class="card card--plan">
+          <h3>Demo</h3>
+          <p class="price">Free</p>
+          <ul class="ticks">
+            <li>The complete program, with no features cut</li>
+            <li>It does not expire</li>
+            <li>“DEMO” watermark in the centre of each monitor</li>
+          </ul>
+          <a class="btn btn--ghost" href="#descargas">Download</a>
+        </div>
+        <div class="card card--plan card--hl">
+          <h3>Licence per computer</h3>
+          <p class="price">Perpetual</p>
+          <ul class="ticks">
+            <li>One licence per videowall PC, for ever</li>
+            <li>No limit of monitors or cameras</li>
+            <li>Remote operators need no licence</li>
+            <li>Updates included until the date shown on the licence</li>
+            <li>It is activated without reinstalling: paste the activation key and the watermark disappears at
+              once</li>
+            <li>Changing one part of the computer does not invalidate it</li>
+          </ul>
+          <a class="btn" href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20-%20Information">Ask for information</a>
+        </div>
+      </div>
+      <p class="note">With the licence you get an activation key (WUI-…) for each videowall PC. To activate it, open
+        Settings → Licence in the operator interface, paste it and click “Activate”. If the videowall has no internet
+        connection, it is activated from a phone with the QR code that appears then.</p>
+    </div>
+  </section>
+
+  <section id="preguntas" class="section section--alt">
+    <div class="wrap faq">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Do I need specific hardware?</summary>
+        <p>No. RPG-Wall uses whatever graphics and capture cards the computer has, of any brand. For a large videowall
+          a PC with several GPUs is enough; for many cameras, they should decode video in hardware. RPG-Wall is just
+          the program: we do not sell computers, but we will advise you if you need it.</p>
+      </details>
+      <details>
+        <summary>How many monitors and cameras does it support?</summary>
+        <p>The licence sets no limits. The limit is set by the hardware: outputs of the cards and decoding capacity. With
+          the automatic secondary stream, small cameras hardly load the computer.</p>
+      </details>
+      <details>
+        <summary>What happens if a camera or a remote computer goes down?</summary>
+        <p>The tile says so in red (“NO SIGNAL · retrying”) and the videowall recovers it by itself as soon as it is back.
+          The last picture is never left frozen, so that nobody mistakes a camera that is down for a quiet scene.</p>
+      </details>
+      <details>
+        <summary>Can I try it?</summary>
+        <p>Yes. The download is the complete program and does not expire; it only shows a “DEMO” watermark. When the
+          licence is installed it disappears without reinstalling anything.</p>
+      </details>
+      <details>
+        <summary>Which languages is it in?</summary>
+        <p>English and Spanish. It starts in the language of the system and is changed in the settings, at once. The
+          installers and the log are in Spanish.</p>
+      </details>
+      <details>
+        <summary>Can it be integrated with our alarm system?</summary>
+        <p>Yes, with the JSON protocol over TCP: your system places the camera of the alarm, stretches it, changes the
+          layout or goes back to the usual one. The commands are documented and are the same ones the interface itself
+          uses.</p>
+      </details>
+      <details>
+        <summary>Can someone without training use it?</summary>
+        <p>Yes, with the button panel: one big button per layout and nothing else. With a “Button panel only” user they
+          cannot change or spoil anything on the videowall.</p>
+      </details>
+      <details>
+        <summary>Does someone have to be in front of the videowall?</summary>
+        <p>No. It is run from any workstation of the network, and the videowall can start by itself with the computer and
+          load its layout. On Linux it can even do so without a desktop, as a
+          <a href="manual.html#dedicado">dedicated computer</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contacto" class="section section--cta">
+    <div class="wrap cta">
+      <h2>Do you have a videowall to run?</h2>
+      <p>Tell us how many monitors, which sources you want to show and where it is going to be run from.
+        We will send you information about the licence and, if you need it, advise you on the computer.</p>
+      <a class="btn btn--big" data-mail href="mailto:info@rpg-wall.eu?subject=RPG-Wall%20-%20Information">Write to us</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="brand brand--small"><img src="../assets/logo.svg" alt="" width="22" height="22"> RPG-Wall</span>
+    <span>© <span data-year>2026</span> RPG-Wall. Videowall control software.</span>
+  </div>
+</footer>
+
+</body>
+</html>
